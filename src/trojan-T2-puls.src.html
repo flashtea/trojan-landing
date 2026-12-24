@@ -37,6 +37,7 @@
   --leise:.72;
 }
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html{background:#000;color:#fff;-webkit-text-size-adjust:100%;scroll-behavior:smooth;
   scrollbar-color:#666 #000}
 body{font:500 17px/1.5 'Archivo',system-ui,sans-serif;position:relative;overflow-x:clip}
@@ -45,18 +46,19 @@ a{color:inherit}
 ul,ol{list-style:none;padding:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2,h3{font-weight:inherit;font-size:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+
+:focus-visible{outline:3px solid var(--tinte);outline-offset:5px}
 ::selection{background:#fff;color:#000}
 .nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sprung{position:fixed;left:var(--rand);top:12px;z-index:9;background:#fff;color:#000;padding:12px 18px;
   font-weight:700;transform:translateY(-200%)}
-.sprung:focus{transform:none}
+.sprung:focus{transform:none;outline:3px solid #000;outline-offset:-6px}
 
 /* ── Die Haut ── */
 .unterlage{display:none}
 html.haut .unterlage{display:block;position:absolute;inset:0;overflow:clip;z-index:0;pointer-events:none}
 .unterlage canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-main,header,footer{position:relative;z-index:1}
+main,footer{position:relative;z-index:1}
 html.haut .seite{mix-blend-mode:difference;color:#fff;position:relative;z-index:1}
 .seite{container-type:inline-size}
 
@@ -68,11 +70,14 @@ html.haut .seite{mix-blend-mode:difference;color:#fff;position:relative;z-index:
   --b:calc(100cqw - 2*var(--rand))}
 .z{display:block;white-space:nowrap;font-size:calc(var(--b)/var(--em));
   margin-left:calc(var(--lb)*-1em);line-height:.93}
+.name{display:block}
 html.haut .gross{color:transparent}
 html.haut .gross ::selection,html.haut .gross::selection{background:rgba(255,255,255,.35)}
 
+.schmal{display:none}
+
 /* ── Kopf ── */
-header{position:absolute;inset:0 0 auto;padding:0 var(--rand);height:84px;display:flex;align-items:center;gap:36px}
+header{position:absolute;z-index:2;inset:0 0 auto;padding:0 var(--rand);height:84px;display:flex;align-items:center;gap:36px}
 .marke{display:flex;align-items:center;min-height:44px}
 .marke img{height:30px;width:auto;filter:brightness(0) invert(1)}
 header nav{margin-left:auto;display:flex;gap:6px 30px;align-items:center}
@@ -100,15 +105,30 @@ html.haut .dunkel,html.haut .hell{--grund:#000;--tinte:#fff;background:none;colo
 .text{max-width:31em;text-wrap:pretty}
 .text+.text{margin-top:.9em}
 .bild{position:absolute}
-html.haut img.druck{opacity:0}
+html.haut img.druck{opacity:0;filter:none;mask:none}
+
+/* Stille Fassung: dasselbe Bild als Standfoto. Der Lichtstab, das Blau
+   dahinter und die beiden Ringe der gefallenen Hantel stehen als Verläufe da. */
+img.druck{filter:grayscale(.65) contrast(1.18) brightness(.66)}
+.ruhe img.druck{mask:linear-gradient(transparent,#000 22%,#000 68%,transparent 97%)}
+.coach img.druck{mask:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000 60%,transparent);mask-composite:intersect}
+.vier img.druck{mask:linear-gradient(transparent,#000 14%,#000 62%,transparent)}
+html:not(.haut) :is(.ruhe,.coach)::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:
+  linear-gradient(104deg,transparent calc(60% - 9px),rgba(160,190,255,.35) calc(60% - 1px),#fff 60%,#fff calc(60% + 1px),rgba(57,113,183,.42) calc(60% + 3px),transparent 92%)}
+html:not(.haut) .ruhe::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:
+  radial-gradient(circle at 17% 66%,transparent 31.8vmax,rgba(225,235,255,.55) 32vmax,transparent 32.2vmax,transparent 38vmax,rgba(225,235,255,.2) 38.1vmax,transparent 38.3vmax),
+  radial-gradient(circle at 50% 63.5%,transparent 28.8vmax,rgba(225,235,255,.55) 29vmax,transparent 29.2vmax,transparent 35vmax,rgba(225,235,255,.2) 35.1vmax,transparent 35.3vmax)}
+html:not(.haut) :is(.ruhe,.coach)::before,html:not(.haut) .ruhe::after{mask:linear-gradient(transparent 12%,#000 34%)}
+html:not(.haut) :is(.ruhe h1,.ruhe .vorn,.coach h2,.coach .neben){z-index:2}
 
 /* ── 1 · Ruhe ── */
-.ruhe{min-height:max(100svh,660px);display:grid;grid-template-rows:auto 1fr auto;overflow:clip}
-.ruhe .bild{inset:-9% 0 auto;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.ruhe .vorn{position:relative;grid-row:1;padding-top:124px;max-width:25em}
+.ruhe{min-height:max(100svh,540px);display:grid;grid-template-rows:auto 1fr auto;overflow:clip}
+.ruhe .bild{inset:-9% 0 auto;width:100%;height:109%;object-fit:cover;object-position:50% 50%}
+.ruhe .vorn{position:relative;grid-row:1;padding-top:clamp(84px,13.5svh,132px);max-width:25em}
 .club{font-weight:700;margin-bottom:.35em}
 .vorn .knoepfe{margin-top:20px}
-.ruhe h1{position:relative;grid-row:3;padding-bottom:calc(var(--rand)*.75)}
+.ruhe h1{position:relative;grid-row:3;padding-bottom:calc(var(--rand)*.75);
+  --b:min(100cqw - 2*var(--rand),max((100svh - 285px)*3.8,340px))}      /* flache Fenster: Höhe begrenzt */
 
 /* ── 2 · Last: die Woche ── */
 .woche{padding-top:clamp(120px,20vh,220px);padding-bottom:clamp(110px,18vh,200px)}
@@ -121,7 +141,7 @@ html.haut img.druck{opacity:0}
 .saite{grid-column:1/-1;grid-row:var(--r);align-self:end;height:0;margin:0 calc(var(--rand)*-1);
   border-bottom:2px solid var(--tinte)}
 html.haut .saite{border-color:transparent}
-.kurs{display:flex;flex-direction:column;justify-content:flex-end;text-align:left;width:100%;min-height:84px;padding:14px 10px 11px 0;
+.kurs{display:flex;flex-direction:column;justify-content:flex-end;text-align:left;width:100%;min-height:74px;padding:12px 10px 11px 0;
   line-height:1.2;position:relative}
 .kurs b{font-weight:700;font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .kurs span{font-size:15px;font-weight:600;margin-top:2px;overflow-wrap:break-word;hyphens:auto}
@@ -130,27 +150,29 @@ html.haut .saite{border-color:transparent}
 .kurs:hover::after{transform:scaleX(.25)}
 .kurs[aria-expanded=true]::after{transform:none}
 .leer{display:none}
-.info{margin-top:34px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:150px}
+.info{grid-column:1/-1;grid-row:var(--r);padding:24px 0 14px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .info .wann{grid-column:1/3;font-weight:700;padding-right:20px}
 .info .wann span{display:block;font-weight:500;opacity:var(--leise)}
 .info .was{grid-column:3/6}
 .info .was b{display:block;font-weight:700}
-.info .hin{grid-column:6/8;justify-self:end;align-self:start}
+.info .hin{grid-column:6/8;justify-self:end;align-self:start;margin-top:-15px}
 .stand{margin-top:26px;font-size:15px;opacity:var(--leise)}
+.stand+.stand{margin-top:4px}
 
 /* ── 3 · Coach ── */
 .coach{min-height:max(100svh,700px);overflow:clip;display:grid;align-content:end;padding-bottom:clamp(36px,6vh,64px)}
-.coach .bild{left:50%;top:0;height:100%;width:auto;max-width:none;aspect-ratio:909/768;transform:translateX(-50%);object-fit:cover}
+.coach .bild{right:0;top:0;height:100%;width:auto;max-width:74%;aspect-ratio:909/768;object-fit:cover}
 .coach h2,.coach .neben{position:relative}
-.coach .neben{margin-top:28px;display:flex;justify-content:space-between;gap:40px}
-.coach .neben p{max-width:22em}
+.coach .neben{margin-top:26px;max-width:max(26cqw - var(--rand) - 18px,210px)}     /* bleibt links neben dem Foto */
+.coach .neben p{max-width:19em}
+.coach .neben p+p{margin-top:.7em}
 
 /* ── 4 · Spitze: der Preis ── */
-.preis{padding-top:clamp(140px,26vh,280px);padding-bottom:clamp(110px,20vh,220px)}
+.preis{padding-top:clamp(84px,11vh,130px);padding-bottom:clamp(56px,7vh,80px)}
 .preis .drunter{margin-top:clamp(24px,5vh,56px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .preis .satz{grid-column:1/4;font-size:clamp(21px,1.9vw,28px);line-height:1.3;font-weight:600;text-wrap:balance}
 .preis .dazu{grid-column:4/8}
-.mehr{margin-top:22px}
+.mehr{margin-top:22px;max-width:640px}
 .mehr summary{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:700;cursor:pointer;list-style:none}
 .mehr summary::-webkit-details-marker{display:none}
 .mehr summary svg{width:18px;height:18px;transition:transform calc(var(--schlag)/2) cubic-bezier(.2,0,0,1)}
@@ -163,30 +185,32 @@ html.haut .saite{border-color:transparent}
 .tarife thead th{border:0;font-size:15px;opacity:var(--leise)}
 
 /* ── 5 · Coaches ── */
-.leute{padding-top:clamp(120px,20vh,220px);padding-bottom:0}
+.leute{padding-top:clamp(72px,9vh,100px);padding-bottom:0}
 .vier{margin:clamp(30px,5vh,60px) calc(var(--rand)*-1) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.vier figure{position:relative;height:clamp(420px,52vw,860px);overflow:clip}
+.vier figure{position:relative;height:clamp(420px,47vw,880px);overflow:clip}
 .vier img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .vier figcaption{position:absolute;left:0;right:0;bottom:0;container-type:inline-size;padding-bottom:26px}
-.vier .gross{--b:calc(100cqw - 48px);padding-left:24px}
-.vier small{display:block;font-size:15px;font-weight:600;padding:2px 24px 0;min-height:1.6em}
+.vier .gross{--b:calc(100cqw - 2*var(--rand));padding-left:var(--rand)}
+.vier small{display:block;font-size:15px;font-weight:600;padding:2px var(--rand) 0;min-height:1.6em}
 
 /* ── 6 · Lösen ── */
-.los{padding-top:clamp(150px,28vh,300px);padding-bottom:clamp(130px,24vh,260px)}
+.los{padding-top:clamp(80px,10vh,120px);padding-bottom:clamp(72px,10vh,110px)}
 .los .drunter{margin-top:clamp(28px,5vh,56px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:start}
 .los .text{grid-column:1/4}
 .los .knoepfe{grid-column:4/8;justify-content:flex-end}
 .los .knopf{min-height:84px;padding:0 44px;font-size:21px}
 
 /* ── Fuss ── */
-footer{padding:90px var(--rand) 34px;font-size:16px}
+footer{padding:72px var(--rand) 34px;font-size:16px}
 .fuss{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:30px 0}
+.fuss p{text-wrap:balance}
 .fuss div:nth-child(1){grid-column:1/4}
 .fuss div:nth-child(2){grid-column:4/6}
 .fuss div:nth-child(3){grid-column:6/8}
 .fuss a{display:flex;align-items:center;min-height:44px;text-decoration:none;width:fit-content}
 .fuss a:hover{text-decoration:underline;text-underline-offset:4px}
-.fuss img{height:32px;width:auto;filter:brightness(0) invert(1);margin-bottom:18px}
+.fuss img{height:32px;width:auto;margin-bottom:18px}
+html.haut .fuss img{filter:brightness(0) invert(1)}
 .recht{margin-top:60px;display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;font-size:15px}
 .recht span{margin-right:auto}
 .recht a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
@@ -195,16 +219,21 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
 @media (max-width:760px){
   .z{display:contents}
   .w{display:block;white-space:nowrap;font-size:calc(var(--b)/var(--em));margin-left:calc(var(--lb)*-1em);line-height:.86}
+  .breit{display:none!important}
+  .satz .schmal{display:inline}
   header{height:72px}
   header nav a{display:none}
   .marke img{height:26px}
   .ruhe{grid-template-rows:1fr auto auto;min-height:max(100svh,600px);padding-bottom:22px}
-  .ruhe .bild{inset:0 0 auto;height:78%;object-position:61% 50%}
+  /* Das Foto endet knapp unter der Überschrift, nie mitten in ihr. */
+  .ruhe .bild{grid-row:1/3;inset:0 0 auto;height:calc(100% + 12px);object-position:61% 50%}
   .ruhe h1{grid-row:2;padding-bottom:0}
-  .ruhe .vorn{grid-row:3;padding-top:16px}
-  .vorn .knoepfe{margin-top:14px}
+  html:not(.haut) :is(.ruhe,.coach)::before,html:not(.haut) .ruhe::after{mask:linear-gradient(transparent 10%,#000 26%,#000 62%,transparent 74%)}
+  .ruhe .vorn{grid-row:3;padding-top:28px}
+  .vorn .knoepfe{margin-top:14px;gap:10px 22px}
+  .vorn .knopf{padding:0 22px}
 
-  .woche{padding-top:120px;padding-bottom:110px}
+  .woche{padding-top:120px;padding-bottom:70px}
   .plan{display:block;position:relative;margin-top:34px;padding-top:86px}
   .tag{display:block}
   .pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:absolute;top:0;
@@ -215,7 +244,7 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
   .pad[aria-pressed=true]::before{transform:none}
   .pad{isolation:isolate}
   .pad[aria-pressed=true]{color:var(--grund)}
-  .pad.frei{opacity:.5}
+  .pad.frei{opacity:.6}
   .tag h3{display:none;padding:0 0 6px;font-size:19px}
   .tag h3 span{display:inline}
   .kurse{display:none}
@@ -236,9 +265,12 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
   .info .hin{margin-top:6px}
 
   .coach{min-height:max(112svh,720px)}
-  .coach .bild{height:74%}
-  .coach .neben{display:block;margin-top:18px}
-  .coach .neben p+p{margin-top:.8em}
+  .coach{grid-template-rows:1fr auto auto}
+  .coach h2{grid-row:2}
+  .coach .neben{grid-row:3}
+  .coach .bild{grid-row:1/3;height:calc(100% + 16px);width:100%;max-width:none;aspect-ratio:auto}
+  .coach .neben{max-width:none;margin-top:34px}
+  .coach .neben p{max-width:none}
   .preis .drunter,.los .drunter{display:block}
   .preis .dazu{margin-top:18px}
   .vier{grid-template-columns:1fr 1fr}
@@ -246,8 +278,10 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
   .vier .gross{--b:calc(100cqw - 28px);padding-left:14px}
   .vier small{padding:0 14px;font-size:14px}
   .vier figcaption{padding-bottom:14px}
-  .los .knoepfe{margin-top:26px}
+  .los .knoepfe{margin-top:26px;justify-content:flex-start}
   .los .knopf{width:100%}
+  .recht{gap:0 24px;margin-top:34px}
+  .recht span{order:2;margin:0;width:100%}
   .fuss{display:block}
   .fuss div+div{margin-top:22px}
 }
@@ -275,7 +309,7 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
 
 <main>
 <section class="dunkel ruhe" data-grund="1">
-  <img class="druck bild" src="__PH_HERO__" alt="Die Halle von Trojan Performance: Kursgruppe vor dem Rack, Kettlebells, Hantelscheiben, Zuschauer auf der Galerie" fetchpriority="high" data-saum="0 .02 0 .42">
+  <img class="druck bild" src="__PH_HERO__" alt="Die Halle von Trojan Performance: Kursgruppe vor dem Rack, Kettlebells, Hantelscheiben, Zuschauer auf der Galerie" fetchpriority="high" data-saum=".2 0 0 .34">
   <div class="vorn">
     <p class="club">Offizieller HYROX Training Club</p>
     <p>Sieben Tage die Woche Kurse, in jeder Einheit ein Coach mit dir auf der Fläche.</p>
@@ -297,13 +331,14 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
     <p class="wann"></p><div class="was"><b></b><p></p></div>
     <a class="leise-link hin" href="#los">Probetraining buchen</a>
   </div>
+  <p class="stand" id="hinweis" hidden>Tipp einen Kurs an, dann steht dort, was dich erwartet.</p>
   <p class="stand" id="stand" hidden>Buchungssystem nicht erreichbar, gespeicherter Stand.</p>
   <noscript><p class="text">Der Wochenplan kommt direkt aus dem Buchungssystem und braucht dafür JavaScript.
     Ohne hilft ein Anruf: <a href="tel:+4367682277302">+43&nbsp;676&nbsp;8227&nbsp;7302</a>.</p></noscript>
 </section>
 
 <section class="dunkel coach" data-grund="1">
-  <img class="druck bild" src="__PH_VORMACHEN__" alt="Coach von hinten mit der Langhantel über dem Kopf, die Gruppe macht die Bewegung mit" loading="lazy" data-saum=".3 .04 .3 .3">
+  <img class="druck bild" src="__PH_VORMACHEN__" alt="Coach von hinten mit der Langhantel über dem Kopf, die Gruppe macht die Bewegung mit" loading="lazy" data-saum=".16 0 .26 .3">
   <h2 class="gross druck" data-gewicht=".7">
     <span class="z" style="--em:12.345;--lb:0.074"><span class="w" style="--em:5.326;--lb:0.074">In jedem </span><span class="w" style="--em:6.622;--lb:0.074">Kurs steht </span></span>
     <span class="z" style="--em:6.684;--lb:0.036"><span class="w" style="--em:6.684;--lb:0.036">ein Coach.</span></span></h2>
@@ -314,9 +349,9 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
 </section>
 
 <section class="hell preis" id="preis" data-grund="2">
-  <h2 class="gross druck" data-gewicht="1.6" data-last="1" aria-label="150 € im Monat"><span class="z" style="--em:3.364;--lb:0.070"><span class="w" style="--em:2.263;--lb:0.070">150 </span><span class="w" style="--em:0.781;--lb:0.010">€</span></span></h2>
+  <h2 class="gross druck" data-gewicht="1.6" data-last="1" aria-label="150 € im Monat"><span class="z" style="--em:3.364;--lb:0.070"><span class="w" style="--em:2.263;--lb:0.070">150 </span><span class="w breit">€</span></span><span class="z schmal"><span class="w" style="--em:7.044;--lb:0.010">€ im Monat</span></span></h2>
   <div class="drunter">
-    <p class="satz">im Monat, für drei Einheiten pro Woche. Keine Einschreibgebühr.</p>
+    <p class="satz"><span class="breit">im Monat, für</span><span class="schmal">Für</span> drei Einheiten pro Woche. Keine Einschreibgebühr.</p>
     <div class="dazu">
       <p class="text">Wenn du neu anfängst, empfehlen wir genau das: zwei Einheiten für die Kraft, eine für die Ausdauer.
         Wir sind nicht das billigste Gym der Stadt, dafür sparen wir nicht an Betreuung und nicht an Platz im Kurs.</p>
@@ -354,10 +389,10 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
     <span class="z" style="--em:8.938;--lb:0.008"><span class="w" style="--em:2.609;--lb:0.008">Vier </span><span class="w" style="--em:6.009;--lb:0.045">Coaches.</span></span>
     <span class="z" style="--em:12.256;--lb:0.024"><span class="w" style="--em:7.331;--lb:0.024">Zwei davon </span><span class="w" style="--em:4.520;--lb:0.074">Brüder.</span></span></h2>
   <div class="vier">
-    <figure><img class="druck" src="__PH_COACHMIKE__" alt="Porträt von Coach Mike" loading="lazy" data-saum=".12 .1 .12 .3" data-schonen><figcaption><span class="gross druck name"><span class="z" style="--em:2.974;--lb:0.074"><span class="w" style="--em:2.974;--lb:0.074">Mike</span></span></span><small>Gründer</small></figcaption></figure>
-    <figure><img class="druck" src="__PH_COACHDOMINIK__" alt="Porträt von Coach Dominik" loading="lazy" data-saum=".12 .1 .12 .3" data-schonen><figcaption><span class="gross druck name"><span class="z" style="--em:5.139;--lb:0.074"><span class="w" style="--em:5.139;--lb:0.074">Dominik</span></span></span><small>Gründer</small></figcaption></figure>
-    <figure><img class="druck" src="__PH_COACHDIEGO__" alt="Porträt von Coach Diego" loading="lazy" data-saum=".12 .1 .12 .3" data-schonen><figcaption><span class="gross druck name"><span class="z" style="--em:3.605;--lb:0.074"><span class="w" style="--em:3.605;--lb:0.074">Diego</span></span></span><small></small></figcaption></figure>
-    <figure><img class="druck" src="__PH_COACHBENNI__" alt="Porträt von Coach Benni" loading="lazy" data-saum=".12 .1 .12 .3" data-schonen><figcaption><span class="gross druck name"><span class="z" style="--em:3.551;--lb:0.074"><span class="w" style="--em:3.551;--lb:0.074">Benni</span></span></span><small></small></figcaption></figure>
+    <figure><img class="druck" src="__PH_COACHMIKE__" alt="Porträt von Coach Mike" loading="lazy" data-saum=".1 .06 .06 .06" data-schonen><figcaption><span class="gross druck name"><span class="z" style="--em:2.974;--lb:0.074"><span class="w" style="--em:2.974;--lb:0.074">Mike</span></span></span><small>Gründer</small></figcaption></figure>
+    <figure><img class="druck" src="__PH_COACHDOMINIK__" alt="Porträt von Coach Dominik" loading="lazy" data-saum=".1 .06 .06 .06" data-schonen><figcaption><span class="gross druck name"><span class="z" style="--em:5.139;--lb:0.074"><span class="w" style="--em:5.139;--lb:0.074">Dominik</span></span></span><small>Gründer</small></figcaption></figure>
+    <figure><img class="druck" src="__PH_COACHDIEGO__" alt="Porträt von Coach Diego" loading="lazy" data-saum=".1 .06 .06 .06" data-schonen><figcaption><span class="gross druck name"><span class="z" style="--em:3.605;--lb:0.074"><span class="w" style="--em:3.605;--lb:0.074">Diego</span></span></span><small></small></figcaption></figure>
+    <figure><img class="druck" src="__PH_COACHBENNI__" alt="Porträt von Coach Benni" loading="lazy" data-saum=".1 .06 .06 .06" data-schonen><figcaption><span class="gross druck name"><span class="z" style="--em:3.551;--lb:0.074"><span class="w" style="--em:3.551;--lb:0.074">Benni</span></span></span><small></small></figcaption></figure>
   </div>
 </section>
 
@@ -376,7 +411,7 @@ footer{padding:90px var(--rand) 34px;font-size:16px}
 </section>
 </main>
 
-<footer class="dunkel" data-grund="1">
+<footer class="hell" data-grund="2">
   <div class="fuss">
     <div><img src="__LOGO__" alt="Trojan Performance" width="451" height="123" loading="lazy">
       <p>Performance Center in Klagenfurt am Wörthersee.<br>Erster offizieller HYROX Training Club in Kärnten.</p></div>
@@ -472,42 +507,49 @@ void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2
 
 /* Rechteck in Seitenkoordinaten; Zeile 0 der Zielfläche ist oben. */
 const VS_FLAECHE=`#version 300 es
-uniform vec4 uKasten; uniform vec4 uFenster; out vec2 vUv; out vec2 vSeite;
-void main(){ vec2 e=vec2(gl_VertexID&1,gl_VertexID>>1); vUv=e; vSeite=uKasten.xy+e*uKasten.zw;
-  gl_Position=vec4((vSeite-uFenster.xy)/uFenster.zw*2.-1.,0,1); }`;
+uniform vec4 uKasten; uniform vec4 uFenster; out vec2 vUv;
+void main(){ vec2 e=vec2(gl_VertexID&1,gl_VertexID>>1); vUv=e;
+  gl_Position=vec4((uKasten.xy+e*uKasten.zw-uFenster.xy)/uFenster.zw*2.-1.,0,1); }`;
 
 /* Foto: lineares Licht, kühl entsättigt, Lichter über 1 aufgezogen. */
 const FS_FOTO=`#version 300 es
-precision highp float; in vec2 vUv; uniform sampler2D uBild; uniform vec4 uSchnitt,uSaum; uniform float uHell; out vec4 o;
+precision highp float; in vec2 vUv; uniform sampler2D uBild; uniform vec4 uSchnitt; uniform float uHell; out vec4 o;
 void main(){
   vec3 c=texture(uBild,uSchnitt.xy+vUv*uSchnitt.zw).rgb;
   float l=dot(c,vec3(.2126,.7152,.0722));
   c=mix(vec3(l)*vec3(.86,.98,1.16),c,.42);
+  c.g=min(c.g,max(c.r,c.b)*1.01);                 /* der Kunstrasen gehört nicht in die Palette */
   c=pow(c,vec3(1.12))*1.12; c*=1.+5.*pow(l,5.);
-  vec4 s=vec4(vUv.x/max(uSaum.w,1e-4),vUv.y/max(uSaum.x,1e-4),(1.-vUv.x)/max(uSaum.y,1e-4),(1.-vUv.y)/max(uSaum.z,1e-4));
-  s=smoothstep(0.,1.,s);
-  o=vec4(c*uHell*s.x*s.y*s.z*s.w,0);
+  o=vec4(c*uHell,0);
 }`;
 
-/* Schrift: Deckung aus der Textur. uMaske blendet aus, was davor steht. */
+/* Schrift: Deckung aus der Textur */
 const FS_SCHRIFT=`#version 300 es
-precision highp float; in vec2 vUv; in vec2 vSeite; uniform sampler2D uBild,uFrei; uniform vec4 uFreiKasten;
-uniform float uDecke,uLod,uMitFrei; uniform vec4 uFarbe; out vec4 o;
-void main(){ float a=(uLod<0.?texture(uBild,vUv).r:textureLod(uBild,vUv,uLod).r)*uDecke;
-  if(uMitFrei>.5){ vec2 f=(vSeite-uFreiKasten.xy)/uFreiKasten.zw; if(all(greaterThan(f,vec2(0)))&&all(lessThan(f,vec2(1)))) a*=1.-texture(uFrei,f).a; }
+precision highp float; in vec2 vUv; uniform sampler2D uBild; uniform float uDecke,uLod; uniform vec4 uFarbe; out vec4 o;
+/* Im Fall unscharf: Scheibe aus zwölf Proben, damit keine Kacheln stehen */
+float weich(){ vec2 t=exp2(uLod)/vec2(textureSize(uBild,0)); float a=0.;
+  for(int i=0;i<12;i++){ float r=sqrt((float(i)+.5)/12.), w=float(i)*2.39996; a+=textureLod(uBild,vUv+r*t*vec2(cos(w),sin(w))*1.1,max(uLod-1.,0.)).r; } return a/12.; }
+void main(){ float a=(uLod<0.?texture(uBild,vUv).r:uLod<8.5?weich():0.)*uDecke;
   o=uFarbe*a; }`;
+
+const FS_SCHILD=`#version 300 es
+precision highp float; in vec2 vUv; uniform vec2 uMass; uniform float uWeich,uWert; out vec4 o;
+void main(){ vec2 r=min(vUv,1.-vUv)*uMass, t=smoothstep(0.,1.,min(r/(uWeich*.78),1.)); o=vec4(min(t.x*t.y*1.06,1.)*uWert); }`;
 
 /* Saite: ein Band aus vielen Stücken, dessen Punkte auf der Haut liegen und
    mitschwingen. Wird eine angeschlagen, kommt die gezupfte Saite dazu. */
 const VS_SAITE=`#version 300 es
 precision highp float; precision highp sampler2D;
-uniform vec4 uKasten,uFenster,uZupf; uniform sampler2D uFeld; uniform vec4 uGitter; uniform float uDicke,uHub; out float vQ;
+uniform vec4 uKasten,uFenster,uZupf; uniform sampler2D uWelle; uniform vec4 uGitter; uniform float uDicke,uHub; out float vQ;
+float hoehe(vec2 p){ ivec2 g=textureSize(uWelle,0); vec2 q=(p-uGitter.xy)/uGitter.zw*vec2(g)-.5; ivec2 i=clamp(ivec2(floor(q)),ivec2(0),g-2); vec2 f=clamp(q-vec2(i),0.,1.);
+  return mix(mix(texelFetch(uWelle,i,0).r,texelFetch(uWelle,i+ivec2(1,0),0).r,f.x),mix(texelFetch(uWelle,i+ivec2(0,1),0).r,texelFetch(uWelle,i+1,0).r,f.x),f.y); }
 void main(){ int i=gl_VertexID>>1; float t=float(i)/240.; vQ=float(gl_VertexID&1)*2.-1.;
   vec2 p=uKasten.xy+vec2(t*uKasten.z,0);
-  float h=textureLod(uFeld,(p-uGitter.xy)/uGitter.zw,0.).z;
+  float h=hoehe(p);
   float z=0.; if(uZupf.y>0.) for(int n=1;n<14;n++){ float k=float(n)*3.14159265;
     z+=sin(k*uZupf.x)*sin(k*t)/float(n*n)*cos(float(n)*uZupf.z*sqrt(1.+.0016*float(n*n)))*exp(-uZupf.w*float(n)*.3); }
-  p.y+=clamp(h*uHub,-26.,26.)+z*uZupf.y+vQ*(uDicke*.5+1.);
+  float a=clamp(h*uHub,-26.,26.)+z*uZupf.y;
+  p.y+=(a<0.?-7.*(1.-exp(a/7.)):a)+vQ*(uDicke*.5+1.);      /* nach oben gedämpft: dort steht der Kursname */
   gl_Position=vec4((p-uFenster.xy)/uFenster.zw*2.-1.,0,1); }`;
 const FS_SAITE=`#version 300 es
 precision highp float; in float vQ; uniform float uDicke,uPx; out vec4 o;
@@ -536,10 +578,16 @@ void main(){
 
 const FS_FELD=`#version 300 es
 precision highp float; precision highp sampler2D;
-uniform sampler2D uZ,uStoff; uniform float uMass,uRelief; out vec4 o;
-float h(ivec2 p){ p=clamp(p,ivec2(0),textureSize(uZ,0)-1); return texelFetch(uZ,p,0).r+uRelief*clamp(texelFetch(uStoff,p,0).r,0.,1.); }
-void main(){ ivec2 p=ivec2(gl_FragCoord.xy); vec2 z=texelFetch(uZ,p,0).rg;
-  o=vec4(vec2(h(p+ivec2(1,0))-h(p-ivec2(1,0)),h(p+ivec2(0,1))-h(p-ivec2(0,1)))/(2.*uMass),z); }`;
+uniform sampler2D uZ,uStoff; uniform float uMass; out vec4 o;
+ivec2 g;
+float h(ivec2 p){ return texelFetch(uZ,clamp(p,ivec2(0),g-1),0).r; }
+void main(){ ivec2 p=ivec2(gl_FragCoord.xy); g=textureSize(uZ,0);
+  /* Die Haut spannt sich über den Buchstaben: ihre Neigung kommt aus einem
+     weiten Umkreis, nicht aus der Kante. Das gibt Rundung statt Fase. */
+  vec2 r=vec2(0);
+  for(int j=-3;j<4;j++) for(int i=-3;i<4;i++)
+    r+=vec2(i,j)*exp(-float(i*i+j*j)/5.)*clamp(texelFetch(uStoff,clamp(p+ivec2(i,j),ivec2(0),g-1),0).r,0.,1.);
+  o=vec4(vec2(h(p+ivec2(1,0))-h(p-ivec2(1,0)),h(p+ivec2(0,1))-h(p-ivec2(0,1)))/(2.*uMass),r/8.56); }`;
 
 const FS_BILD=`#version 300 es
 precision highp float; precision highp sampler2D;
@@ -548,9 +596,10 @@ uniform vec4 uFenster;            /* Seite: x,y,Breite,Höhe der Leinwand */
 uniform vec4 uSicht;              /* Seite: x,y,Breite,Höhe des Fensters */
 uniform vec4 uGitter;             /* Seite: Ursprung und Ausdehnung des Wellengitters */
 uniform vec2 uGroesse;            /* Leinwand in Pixeln */
-uniform vec2 uStab; uniform float uPx,uTiefe,uC,uBasis,uGlanz;
+uniform vec2 uStab; uniform float uRelief,uStaerke,uPx,uTiefe,uC,uBasis,uGlanz;
 uniform int uFn; uniform vec4 uF[6]; uniform vec4 uFz[6];
 uniform int uBn; uniform float uB[8]; /* ruhige Fassung: feste Grenzen */
+uniform int uPn; uniform vec4 uP[6],uPs[6]; /* Fotos: Kasten und Kehrwert der Säume (oben, rechts, unten, links) */
 out vec4 o;
 
 /* Bikubisch: ohne das sähe man in den Lichtlinien das Gitter. */
@@ -562,30 +611,45 @@ vec4 feld(vec2 seite){
         +b.y*(a.x*textureLod(uFeld,vec2(u.x,v.y),0.)+b.x*textureLod(uFeld,vec2(v.x,v.y),0.));
 }
 
-/* x belichtet, y hell, z Alter-Blitz: was die Fronten hinter sich lassen */
-vec3 zustand(vec2 s,float stoer){
-  vec3 z=vec3(step(.5,uBasis),step(1.5,uBasis),0);
-  for(int i=0;i<uBn;i++) z.y=s.y>uB[i]?1.-z.y:z.y;
+/* x belichtet, y hell, z Nachleuchten, w die Lichtkante selbst */
+vec4 zustand(vec2 s,float fest,float stoer,float schild){
+  vec4 z=vec4(step(.5,uBasis),step(1.5,uBasis),0,0);
+  for(int i=0;i<uBn;i++) z.y=fest>uB[i]?1.-z.y:z.y;
   for(int i=0;i<uFn;i++){
-    float d=uF[i].z-distance(s,uF[i].xy)+stoer, t=smoothstep(-uFz[i].x,uFz[i].x,d);
+    float d=uF[i].z-distance(s,uF[i].xy)+stoer*(1.-schild), b=uFz[i].x*(1.-.8*schild), t=smoothstep(-b,b,d);   /* unter Text schärfer */
+    float neu=max(abs(step(.5,uF[i].w)-z.x),abs(step(1.5,uF[i].w)-z.y));
+    vec2 raus=normalize(s-uF[i].xy+.001);
+    z.w=max(z.w*(1.-t),neu*exp(-d*d/2.6)*uFz[i].w*(.06+.94*pow(max(dot(raus,vec2(.86,-.5)),0.),3.)));
     z.x=mix(z.x,step(.5,uF[i].w),t); z.y=mix(z.y,step(1.5,uF[i].w),t);
-    z.z=max(z.z*(1.-t),exp(-max(d,0.)/uC*uFz[i].y)*t*uFz[i].z);
+    z.z=max(z.z*(1.-t),exp(-max(d,0.)/uC*uFz[i].y)*t*uFz[i].z*(1.-.9*schild));
   }
   return z;
 }
 
+/* Wo liegt ein Foto?  x als Abzug mit gerader Kante, y im Dunkeln auslaufend */
+vec2 blatt(vec2 p){
+  vec2 r=vec2(0);
+  for(int i=0;i<uPn;i++){ vec2 a=p-uP[i].xy, b=uP[i].zw-a;
+    vec4 t=smoothstep(0.,1.,vec4(a.y,b.x,b.y,a.x)*uPs[i]);
+    r=max(r,clamp(min(min(a.x,a.y),min(b.x,b.y))*uPx+1.,0.,1.)*vec2(1.,t.x*t.y*t.z*t.w)); }
+  return r;
+}
+
 /* Der Raum über der Haut: schwarz, darin ein einziger langer Lichtstab mit
    einem Reflektor dahinter, und tief gegenüber ein blaues Fenster. */
-vec3 raum(vec2 q,float rau){
+vec3 raum(vec2 q,float rau,float schild,float raumlicht){
   /* 14 Grad aus der Senkrechten — die Kante des Keils aus dem ersten Puls */
   const vec2 quer=vec2(.9703,.2419), laengs=vec2(-.2419,.9703);
-  vec2 d=q-uStab; float u=dot(d,quer), w=dot(d,laengs), k=rau*rau;
-  float lang=smoothstep(1.9,.6,abs(w));
-  float stab=pow(k/(u*u+k),1.15)*lang;
+  vec2 d=q-uStab; float u=dot(d,quer), w=dot(d,laengs), pixel=fwidth(u)*.55, k=rau*rau+min(pixel*pixel,.02), voll=pow(rau*rau/k,.30);
+  float lang=smoothstep(-.52,-.30,w)*smoothstep(1.6,.5,w);
+  float kern=k/(u*u+k), hof=.0036/(u*u+.0036);
+  float stab=(kern*kern*voll*(1.-schild)+.012*hof*(1.-.5*schild))*lang;   /* Kern nie schmaler als ein Bildpunkt */
+  stab*=.72+.28*sin(w*7.+1.3)*sin(w*3.1);          /* die Röhre brennt nicht überall gleich hell */
   float schirm=smoothstep(-.004,.012,u)*exp(-u*1.5)*smoothstep(1.3,-.9,w);
   float b=dot(q-vec2(-1.15,.25),normalize(vec2(-.95,.3)));
   float fenster=exp(-b*b*7.)*smoothstep(1.5,.2,abs(q.y));
-  return vec3(.93,.97,1.)*stab*38.+vec3(.15,.33,.74)*schirm*1.9+vec3(.05,.17,.5)*fenster*6.;
+  return vec3(.93,.97,1.)*stab*uStaerke+raumlicht*(vec3(.15,.33,.74)*schirm*1.9+vec3(.05,.17,.5)*fenster*2.6
+    +vec3(.11,.16,.26)*smoothstep(.95,2.1,length(q*vec2(1.,1.25)))*5.);   /* der übrige Raum: nur geneigte Flächen sehen ihn */
 }
 
 vec3 aces(vec3 c){
@@ -598,7 +662,8 @@ vec3 aces(vec3 c){
 void main(){
   vec2 fp=vec2(gl_FragCoord.x,uGroesse.y-gl_FragCoord.y), seite=uFenster.xy+fp/uPx;
   vec4 f=feld(seite); vec4 korn=texture(uKorn,fp/256.);
-  float schonen=textureLod(uStoff,(seite-uGitter.xy)/uGitter.zw,0.).b;
+  vec2 gu=(seite-uGitter.xy)/uGitter.zw;
+  vec4 stoff=textureLod(uStoff,gu,0.); float schonen=stoff.b, weit=smoothstep(0.,.55,stoff.a), schild=smoothstep(.42,.86,stoff.a), knopf=smoothstep(.92,.99,stoff.a);
   vec2 s=f.xy; float steil=length(s);
 
   /* Brechung: der Druck liegt unter der Oberfläche. Weich begrenzt, damit
@@ -606,32 +671,53 @@ void main(){
   vec2 zug=s*uTiefe/(1.+steil*.9)*(1.-.82*schonen);
   float bunt=smoothstep(.10,.55,steil)*.34*(1.-schonen);
   vec2 uv=(seite-uFenster.xy)/uFenster.zw, zu=zug/uFenster.zw;
-  vec4 r=textureLod(uDruck,uv+zu*(1.-bunt),0.), g=textureLod(uDruck,uv+zu,0.), b=textureLod(uDruck,uv+zu*(1.+bunt),0.);
-  vec3 foto=vec3(r.r,g.g,b.b), tinte=clamp(vec3(r.a,g.a,b.a),0.,1.);
+  vec3 tinte=clamp(vec3(textureLod(uDruck,uv+zu*(1.-bunt),0.).a,textureLod(uDruck,uv+zu,0.).a,textureLod(uDruck,uv+zu*(1.+bunt),0.).a),0.,1.);
+  /* Fotos liegen flacher als die Schrift: Menschen bekommen nur einen Hauch ab. */
+  zu*=.42; bunt*=.6;
+  vec3 foto=vec3(textureLod(uDruck,uv+zu*(1.-bunt),0.).r,textureLod(uDruck,uv+zu,0.).g,textureLod(uDruck,uv+zu*(1.+bunt),0.).b);
+  vec4 z=zustand(seite+zug*.6*(1.-schild),seite.y,dot(s,vec2(26.,18.)),schild);
 
-  vec3 z=zustand(seite+zug*.6,f.z*2.);
-
-  /* Relief: der Lichtstab von rechts oben, das blaue Licht von links unten */
-  vec3 n=normalize(vec3(-s-(korn.xy-.5)*.011,1.));
+  /* Oberfläche: Welle, erhabene Schrift, und die leichte Unruhe einer grossen
+     gespannten Haut, an der man auch im Stand sieht, dass sie eine ist. */
+  vec2 w=seite/uSicht.w*6.2832;
+  vec2 ruhe=vec2(sin(w.y*.83+w.x*.4+.6)+.45*sin(w.y*1.9-w.x*.8+1.7),sin(w.x*.93-w.y*.5+.9)+.4*sin(w.x*1.7+w.y*1.2))*.0042;
+  ruhe+=vec2(sin(w.y*9.+1.7*sin(w.x*5.)),sin(w.x*8.+1.4*sin(w.y*6.+1.)))*.00042;
+  /* Schrift ist im Stand fast glatt. Erst wenn eine Welle durchläuft, wölbt
+     sie sich. In der Spiegelung biegt sie den Lichtstab nur um ein paar
+     Pixel, sonst zöge jeder Umriss seine eigene Lichtlinie. */
+  vec2 kante=f.zw*(.05+uRelief*smoothstep(.03,.45,steil)), biegung=f.zw*.0045;
+  vec2 rauh=(korn.xy-.5)*.0009;
+  vec3 n=normalize(vec3(-(s+kante+ruhe)-rauh,1.)), ns=normalize(vec3(-(s+biegung+ruhe)-rauh,1.));
   const vec3 K=vec3(.62,-.36,.697), B=vec3(-.66,.38,.648);
   float ek=max(dot(n,K),0.)/K.z, eb=max(dot(n,B),0.)/B.z;
-  vec3 licht=vec3(1.,.985,.96)*ek*.80+vec3(.13,.21,.42)*eb*1.0;
+  vec3 licht=vec3(.94,.905,.85)*ek+vec3(.06,.095,.15)*eb;     /* im Stand genau 1 */
+  licht=mix(licht,vec3(1.),schild*.85);
 
-  vec2 pv=(seite-uSicht.xy-uSicht.zw*.5)/min(length(uSicht.zw),1e5)*1.18;
-  float fall=1.-.34*smoothstep(-.1,.75,dot(pv,normalize(vec2(-.5,.85)))+.25);
+  /* Ein Stab leuchtet nicht überall gleich: nah hell, zum Rand hin fallend. */
+  vec2 pv=(seite-uSicht.xy-uSicht.zw*.5)/length(uSicht.zw)*1.18;
+  float nah=dot(pv-uStab*.57,vec2(.9703,.2419)); nah=1./(1.+nah*nah*8.);
+  float hoehe=1.-.45*smoothstep(-.1,.6,pv.y);
 
-  vec3 dunkel=foto*mix(.012,1.,z.x)*(1.+z.z*vec3(1.6,2.6,4.6))+vec3(.0016,.0021,.0030);
-  dunkel=mix(dunkel,vec3(.70,.73,.77)*(1.+z.z*vec3(.4,.7,1.3)),tinte*z.x);
-  vec3 hell=vec3(.80,.815,.84)*fall*mix(1.,.93,clamp(dot(foto,vec3(.33))*2.,0.,1.));
-  hell=mix(hell,vec3(.006,.0065,.008),tinte);
-  vec3 farbe=mix(dunkel,hell,z.y)*licht*mix(1.,1.0,z.y);
+  /* Ein Foto bleibt stehen, egal welcher Grund es umgibt. Im Dunkeln läuft es
+     ins Schwarz aus, auf Weiss liegt es als heller Abzug mit gerader Kante. */
+  vec2 bl=blatt(seite+zug*.42);
+  float grund=z.y*(1.-bl.x);                       /* so hell ist es unter der Tinte */
+  float schatten=clamp(textureLod(uStoff,gu+vec2(7.,-6.)/uGitter.zw,0.).r,0.,1.);
+  vec3 ding=foto*(1.-.55*schatten);
+  ding=mix(ding,vec3(dot(ding,vec3(.3,.6,.1))),schild); ding/=1.+ding*17.*schild;   /* Lichter unter Text gestaucht */
+  vec3 schwarz=vec3(.0016,.0021,.0030), weiss=vec3(1.,1.014,1.035)*(1.28+.92*nah);
+  vec3 satt=ding*mix(.012,1.,z.x)*(1.+z.z*vec3(1.6,2.6,4.6))+schwarz, abzug=mix(ding*1.75+.016,ding,schild);
+  vec3 farbe=mix(mix(schwarz,weiss,z.y),mix(satt,abzug,z.y),mix(bl.y,bl.x,z.y));
+  vec3 tinteWeiss=vec3(.90,.965,1.02)*(2.35+1.5*nah*hoehe)*(1.+z.z*vec3(.3,.5,.9))*mix(z.x,1.,z.y);
+  farbe=mix(farbe,mix(tinteWeiss,vec3(.0045,.005,.0062),grund),tinte*mix(z.x,1.,z.y))*licht;
 
   /* Spiegelung */
-  vec3 auge=normalize(vec3(-pv/1.5,1.)), rr=reflect(-auge,n);
+  vec3 auge=normalize(vec3(-pv/1.5,1.)), rr=reflect(-auge,ns);
   vec2 q=pv+rr.xy/max(rr.z,.12)*1.15;
-  float fr=.04+.96*pow(1.-max(dot(auge,n),0.),5.);
-  vec3 glanz=raum(q,.0052+.003*korn.z)*fr*uGlanz;
-  farbe+=glanz*mix(1.,.55,z.y);
+  float fr=.04+.96*pow(1.-max(dot(auge,ns),0.),5.);
+  farbe+=raum(q,mix(.0019,.010,grund*(1.-tinte.g)),max(weit,schonen),1.-.8*grund*tinte.g)*fr*uGlanz*mix(1.,.6,grund);
+  farbe+=vec3(.75,.88,1.)*z.w*(1.-schild);
+  farbe*=1.-knopf*(1.-grund);
 
   farbe=aces(farbe*1.22);
   farbe=mix(farbe*12.92,1.055*pow(max(farbe,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,farbe));
@@ -663,7 +749,7 @@ function hautAufziehen(){
     return {p,u};
   };
   let P;
-  const programme=()=>{ P={foto:bau(VS_FLAECHE,FS_FOTO),schrift:bau(VS_FLAECHE,FS_SCHRIFT),saite:bau(VS_SAITE,FS_SAITE),
+  const programme=()=>{ P={foto:bau(VS_FLAECHE,FS_FOTO),schrift:bau(VS_FLAECHE,FS_SCHRIFT),saite:bau(VS_SAITE,FS_SAITE),schild:bau(VS_FLAECHE,FS_SCHILD),
     welle:bau(VS_VOLL,FS_WELLE),feld:bau(VS_VOLL,FS_FELD),bild:bau(VS_VOLL,FS_BILD)}; gl.bindVertexArray(gl.createVertexArray()); };
 
   /* ── Flächen ── */
@@ -687,9 +773,12 @@ function hautAufziehen(){
   const fest=+new URLSearchParams(location.search).get('guete')||0;
   const m={}; let guete=fest||1, druck,stoff,feld,welle=[],korn;
   function massnehmen(){
-    m.W=wurzel.clientWidth; m.H=innerHeight; m.seite=wurzel.scrollHeight;
+    const b0=wurzel.clientWidth;
+    /* Auf dem Telefon gilt die grösste gesehene Höhe, sonst würde die Leinwand
+       bei jedem Ein- und Ausfahren der Adressleiste neu angelegt. */
+    m.H=telefon()&&m.W===b0?Math.max(m.H,innerHeight):innerHeight; m.W=b0;
     m.rand=telefon()?90:120;
-    m.px=Math.min(devicePixelRatio||1,telefon()?1.5:1.75)*guete;
+    m.px=Math.min(devicePixelRatio||1,telefon()?1.5:1.75,Math.sqrt(3.4e6/(m.W*(m.H+2*m.rand))))*guete;
     m.diag=Math.hypot(m.W,m.H);
     m.c=m.diag*.78;                    /* Seitenpixel je Sekunde */
     m.masche=m.c/300;                  /* Seitenpixel je Gitterzelle */
@@ -730,7 +819,23 @@ function hautAufziehen(){
     schonen:'schonen' in el.dataset?1:0,licht:+(el.dataset.licht||1)}));
   const schriften=$('.gross.druck').map(el=>({el,gewicht:+(el.dataset.gewicht||0),last:+(el.dataset.last||0),
     da:el.closest('.ruhe,.vier')?1:0, faellt:0, land:-1e9}));
-  const saiten=[]; let abschnitte=[];
+  const saiten=[]; let abschnitte=[], schilde=[];
+  /* Text gewinnt immer: unter jeder Zeile im DOM liegt die Haut ruhig und
+     ohne Glanz. Knöpfe bekommen ihre ganze Fläche. */
+  function schildemessen(sy=scrollY){
+    schilde=[]; const be=document.createRange();
+    /* Kopfzeile und Einstieg liegen auf dem Foto: je eine weiche Fläche statt
+       eines Flecks pro Zeile. */
+    for(const el of $('header nav,.vorn')){ const q=el.getBoundingClientRect(); if(q.width) schilde.push([q.left,q.top+sy+(el.matches('.vorn')?parseFloat(getComputedStyle(el).paddingTop):0),q.width,q.height-(el.matches('.vorn')?parseFloat(getComputedStyle(el).paddingTop):0),.9,telefon()?40:130]); }
+    for(const el of $('.seite :is(p,h3,small,th,td,summary,nav a,.fuss a,.recht a,.recht span,.ton,.knopf,.leise-link,.kurs b,.kurs span,.pad,.marke,.was b)')){
+      if(!el.offsetParent||el.matches('header nav a,.ton,.vorn p,.vorn .leise-link')||el.closest('details:not([open])')&&!el.closest('summary')) continue;
+      const voll=el.matches('.knopf,.pad'), ganz=voll||el.matches('.marke'); let liste;
+      if(ganz) liste=[el.getBoundingClientRect()]; else { be.selectNodeContents(el); liste=[...be.getClientRects()].filter(q=>q.width>2&&q.height>4); }
+      if(!liste.length) continue;
+      if(!voll&&el.matches('p,summary')){ const l=Math.min(...liste.map(q=>q.left)),r=Math.max(...liste.map(q=>q.right)),o=Math.min(...liste.map(q=>q.top)),u=Math.max(...liste.map(q=>q.bottom)); liste=[{left:l,top:o,width:r-l,height:u-o}]; }
+      for(const q of liste) { schilde.push([q.left,q.top+sy,q.width,q.height,.9]); if(voll) schilde.push([q.left,q.top+sy,q.width,q.height,1]); }
+    }
+  }
 
   const textur=(quelle,intern,format)=>{
     const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
@@ -741,9 +846,12 @@ function hautAufziehen(){
     const af=gl.getExtension('EXT_texture_filter_anisotropic'); if(af) gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);
     return t;
   };
+  /* object-fit:cover und object-position von Hand */
+  function zuschnitt(b){ const nb=b.el.naturalWidth||3, nh=b.el.naturalHeight||2, [,,w,h]=b.kasten, k=Math.max(w/nb,h/nh),
+      [ox,oy]=getComputedStyle(b.el).objectPosition.split(' ').map(v=>parseFloat(v)/100), sb=w/k/nb, sh=h/k/nh; b.schnitt=[(1-sb)*ox,(1-sh)*oy,sb,sh]; }
   async function bildladen(b){
     if(b.tex||b.laedt) return; b.laedt=true;
-    try{ b.el.loading='eager'; await b.el.decode(); b.tex=textur(b.el,gl.SRGB8_ALPHA8,gl.RGBA); schmutzig=true; wecken(.2); }catch(_){}
+    try{ b.el.loading='eager'; await b.el.decode(); zuschnitt(b); b.tex=textur(b.el,gl.SRGB8_ALPHA8,gl.RGBA); schmutzig=true; eingefroren?zeichnen(0):wecken(.2); }catch(_){}   /* angehalten gibt es keinen Takt, der es nachholt */
     b.laedt=false;
   }
 
@@ -760,9 +868,9 @@ function hautAufziehen(){
         l=Math.min(l,q.left); r=Math.max(r,q.right); o=Math.min(o,grund-fs*.78); u=Math.max(u,grund+fs*.24); } }
     if(!zeichen.length){ s.kasten=null; return; }
     s.kasten=[l-LUFT,o-LUFT,r-l+2*LUFT,u-o+2*LUFT];
-    const marke=zeichen.map(z=>[z[0],(z[1]-l).toFixed(1),(z[2]-o).toFixed(1),z[3].toFixed(2)]).join()+m.px;
+    const f=Math.min(fest?m.px:m.px/guete,4096/s.kasten[2],4096/s.kasten[3]);
+    const marke=zeichen.map(z=>[z[0],(z[1]-l).toFixed(1),(z[2]-o).toFixed(1),z[3].toFixed(2)]).join()+f.toFixed(3);
     if(marke===s.marke) return; s.marke=marke;
-    const f=Math.min(m.px*(fest?1:1/guete),4096/s.kasten[2],4096/s.kasten[3]);
     const c=document.createElement('canvas'); c.width=Math.ceil(s.kasten[2]*f); c.height=Math.ceil(s.kasten[3]*f);
     const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,c.width,c.height); x.fillStyle='#fff'; x.scale(f,f); x.textBaseline='alphabetic';
     for(const [t,zx,zy,fs] of zeichen){ x.font=`900 ${fs}px Breit`; x.fillText(t,zx-s.kasten[0],zy-s.kasten[1]); }
@@ -772,15 +880,12 @@ function hautAufziehen(){
   let schmutzig=true;
   function messen(){
     const sy=scrollY; massnehmen();
-    for(const b of bilder){ const q=b.el.getBoundingClientRect(), st=getComputedStyle(b.el);
-      b.kasten=[q.left,q.top+sy,q.width,q.height];
-      const nb=b.el.naturalWidth||+b.el.getAttribute('width')||3, nh=b.el.naturalHeight||2, k=Math.max(q.width/nb,q.height/nh);
-      const [ox,oy]=st.objectPosition.split(' ').map(v=>parseFloat(v)/100), sb=q.width/k/nb, sh=q.height/k/nh;
-      b.schnitt=[(1-sb)*ox,(1-sh)*oy,sb,sh]; }
+    for(const b of bilder){ const q=b.el.getBoundingClientRect(); b.kasten=[q.left,q.top+sy,q.width,q.height]; zuschnitt(b); }
     for(const s of schriften) schriftzeichnen(s,sy);
     abschnitte=$('[data-grund]').map(el=>{ const q=el.getBoundingClientRect(); return {el,oben:q.top+sy,unten:q.bottom+sy,ziel:+el.dataset.grund,
       titel:schriften.find(s=>s.el.closest('[data-grund]')===el&&s.gewicht)}; });
-    saitenmessen(sy);
+    for(const a of abschnitte) a.ab=a.oben-(a.titel&&a.titel.last?m.H*.24:0);      /* der Preis greift früher zu */
+    saitenmessen(sy); schildemessen(sy);
     schmutzig=true;
   }
   function saitenmessen(sy=scrollY){
@@ -798,8 +903,8 @@ function hautAufziehen(){
      Welle und das tiefe Nachgeben des Bodens. */
   function schlag(x,y,kraft,{still=false,verzug=0}={}){
     const t=uhr+verzug;
-    quellen.push({x,y,t,k:kraft*5200,r:9+7*kraft,T:.075+.03*kraft,tau:.055+.05*kraft});
-    quellen.push({x,y,t,k:kraft*1500,r:34+26*kraft,T:.34,tau:.12,einmal:true});
+    quellen.push({x,y,t,k:kraft*230000,r:9+7*kraft,T:.085+.03*kraft,tau:.05+.045*kraft});
+    quellen.push({x,y,t,k:kraft*24000,r:34+26*kraft,T:.34,tau:.12,einmal:true});
     wecken(still?1.9:3.6+verzug);
     if(!still){ herz={x,y,n:0,am:t+TAKT/1000}; ton(x,kraft,verzug); }
   }
@@ -811,6 +916,10 @@ function hautAufziehen(){
     while(fronten.length>6) basis=fronten.shift().ziel;
     schmutzig=true; wecken(2);
   }
+  /* Die Front läuft mit der Welle. Nach einer guten Sekunde eilt sie davon,
+     damit auch steht, wohin jemand inzwischen gesprungen ist. */
+  const radius=a=>a*m.c*(1+7*Math.max(0,a-1.15)**2);
+  const gesehen=()=>basis>0||fronten.length>0&&uhr-fronten[0].t>.8;
   function wecken(s=0){ wachBis=Math.max(wachBis,uhr+s); if(!laeuft&&!tot&&!eingefroren&&!document.hidden){ letzter=0; laeuft=requestAnimationFrame(takt); } }
 
   /* ── Schritt 1 und 2: Druck und Stoff ── */
@@ -823,12 +932,12 @@ function hautAufziehen(){
     for(const b of bilder){
       if(sicht(b.kasten,m.H)) bildladen(b);
       if(!b.tex||!sicht(b.kasten)) continue;
-      binde(0,b.tex); kasten(u.uKasten,b.kasten); kasten(u.uSchnitt,b.schnitt); gl.uniform4fv(u.uSaum,b.saum); gl.uniform1f(u.uHell,b.licht);
+      binde(0,b.tex); kasten(u.uKasten,b.kasten); kasten(u.uSchnitt,b.schnitt); gl.uniform1f(u.uHell,b.licht);
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE);
     const setzen=(imStoff)=>{
-      gl.useProgram(P.schrift.p); u=P.schrift.u; gl.uniform1i(u.uBild,0); gl.uniform1i(u.uFrei,1); gl.uniform1f(u.uMitFrei,0);
+      gl.useProgram(P.schrift.p); u=P.schrift.u; gl.uniform1i(u.uBild,0);
       if(imStoff) gl.uniform4f(u.uFenster,gx,gy,gb,gh); else gl.uniform4f(u.uFenster,0,oben,m.W,m.hoch);
       for(const s of schriften){
         if(!s.tex||!s.da&&!s.faellt||!sicht(s.kasten,200)) continue;
@@ -844,19 +953,22 @@ function hautAufziehen(){
     };
     gl.colorMask(false,false,false,true); setzen(false);
     /* Saiten */
-    gl.useProgram(P.saite.p); u=P.saite.u; gl.uniform4f(u.uFenster,0,oben,m.W,m.hoch); gl.uniform1i(u.uFeld,0); binde(0,feld.t);
-    gl.uniform4f(u.uGitter,gx,gy,gb,gh); gl.uniform1f(u.uDicke,2); gl.uniform1f(u.uHub,.9); gl.uniform1f(u.uPx,m.px);
+    gl.useProgram(P.saite.p); u=P.saite.u; gl.uniform4f(u.uFenster,0,oben,m.W,m.hoch); gl.uniform1i(u.uWelle,0); binde(0,welle[0].t);
+    gl.uniform4f(u.uGitter,gx,gy,gb,gh); gl.uniform1f(u.uDicke,2); gl.uniform1f(u.uHub,ruhig?.11:.9);   /* im Standbild hängen die Saiten fast gerade, sonst schnitten sie für immer durch Uhrzeiten */ gl.uniform1f(u.uPx,m.px);
     for(const s of saiten){ if(s.y<oben-40||s.y>oben+m.hoch+40) continue;
       const a=uhr-s.zupf; gl.uniform4f(u.uKasten,s.x,s.y,s.b,0);
       gl.uniform4f(u.uZupf,s.x0,a<2.4?s.hub*Math.exp(-a*2.6):0,a*2*Math.PI*2.5,a*2.2);
       gl.drawArrays(gl.TRIANGLE_STRIP,0,482); }
     gl.colorMask(true,true,true,true);
     ziel(stoff.f,stoff.b,stoff.h); gl.clear(gl.COLOR_BUFFER_BIT); setzen(true);
-    gl.useProgram(P.schrift.p); u=P.schrift.u; gl.uniform4f(u.uFarbe,0,0,1,0); gl.uniform1f(u.uLod,9); gl.uniform1f(u.uDecke,1);
-    for(const b of bilder) if(b.schonen&&weissTex&&sicht(b.kasten)){ binde(0,weissTex); kasten(u.uKasten,b.kasten); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
-    gl.disable(gl.BLEND);
+    /* Schilde: das stärkste gilt, benachbarte Zeilen stapeln sich nicht */
+    gl.useProgram(P.schild.p); u=P.schild.u; gl.uniform4f(u.uFenster,gx,gy,gb,gh); gl.blendEquation(gl.MAX);
+    gl.colorMask(false,false,true,false);          /* Gesichter: b */
+    for(const b of bilder) if(b.schonen&&sicht(b.kasten)){ const [x,y,w,h]=b.kasten; gl.uniform4f(u.uKasten,x,y,w,h*.62); gl.uniform2f(u.uMass,w,h*.62); gl.uniform1f(u.uWeich,Math.min(60,w*.25)); gl.uniform1f(u.uWert,1); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    gl.colorMask(false,false,false,true);
+    for(const k of schilde) if(sicht(k,k[5]||60)){ const w=k[5]||(k[4]===1?7:60); gl.uniform4f(u.uKasten,k[0]-w,k[1]-w,k[2]+2*w,k[3]+2*w); gl.uniform2f(u.uMass,k[2]+2*w,k[3]+2*w); gl.uniform1f(u.uWeich,w); gl.uniform1f(u.uWert,k[4]); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    gl.colorMask(true,true,true,true); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND);
   }
-  let weissTex;
 
   /* ── Schritt 3: Welle ── */
   let vRoll=0, ruck=0;
@@ -882,7 +994,7 @@ function hautAufziehen(){
 
   /* ── Ein Bild ── */
   let obenAlt=-1e9;
-  const Ff=new Float32Array(24), Fz=new Float32Array(24);
+  const Ff=new Float32Array(24), Fz=new Float32Array(24), Pk=new Float32Array(24), Ps=new Float32Array(24);
   function zeichnen(dt){
     const sy=Math.max(0,scrollY), oben=sy-m.rand;
     if(oben!==obenAlt){ cv.style.transform=`translate3d(0,${oben}px,0)`; schmutzig=true; obenAlt=oben; }
@@ -894,20 +1006,23 @@ function hautAufziehen(){
     schmutzig=false;
     wellen(dt,schub);
     let u=P.feld.u; gl.useProgram(P.feld.p); ziel(feld.f,feld.b,feld.h); binde(0,welle[0].t); binde(1,stoff.t);
-    gl.uniform1i(u.uZ,0); gl.uniform1i(u.uStoff,1); gl.uniform1f(u.uMass,m.masche); gl.uniform1f(u.uRelief,1.4*m.masche/3.7); gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.uniform1i(u.uZ,0); gl.uniform1i(u.uStoff,1); gl.uniform1f(u.uMass,m.masche); gl.drawArrays(gl.TRIANGLES,0,3);
 
     /* erledigte Fronten gehen in den Grund über */
     while(fronten.length){ const f=fronten[0]; let weit=0;
       for(const x of [0,m.W]) for(const y of [sy-m.rand,sy+m.H+m.rand]) weit=Math.max(weit,Math.hypot(x-f.x,y-f.y));
-      if((uhr-f.t)*m.c>weit+m.c*1.1){ basis=f.ziel; fronten.shift(); } else break; }
+      if(radius(uhr-f.t)>weit+m.c*1.1){ basis=f.ziel; fronten.shift(); } else break; }
     u=P.bild.u; gl.useProgram(P.bild.p); ziel(null,cv.width,cv.height);
     binde(0,druck.t); binde(1,feld.t); binde(2,stoff.t); binde(3,korn);
     gl.uniform1i(u.uDruck,0); gl.uniform1i(u.uFeld,1); gl.uniform1i(u.uStoff,2); gl.uniform1i(u.uKorn,3);
     gl.uniform4f(u.uFenster,0,oben,m.W,m.hoch); gl.uniform4f(u.uSicht,0,sy,m.W,m.H); gl.uniform4f(u.uGitter,m.gx,m.gy,gb,gh);
-    gl.uniform2f(u.uGroesse,cv.width,cv.height); gl.uniform1f(u.uPx,m.px); gl.uniform1f(u.uTiefe,telefon()?46:72); gl.uniform1f(u.uC,m.c); gl.uniform1f(u.uGlanz,1); gl.uniform2f(u.uStab,telefon()?.18:.30,0);
+    gl.uniform2f(u.uGroesse,cv.width,cv.height); gl.uniform1f(u.uPx,m.px); gl.uniform1f(u.uTiefe,telefon()?46:72); gl.uniform1f(u.uC,m.c); gl.uniform1f(u.uGlanz,1); gl.uniform1f(u.uRelief,.62); gl.uniform1f(u.uStaerke,170); gl.uniform2f(u.uStab,telefon()?.18:.30,0);
     gl.uniform1f(u.uBasis,ruhig?1:basis); gl.uniform1i(u.uFn,fronten.length);
-    fronten.forEach((f,i)=>{ Ff.set([f.x,f.y,(uhr-f.t)*m.c,f.ziel],i*4); Fz.set([f.breite,5.2,f.blitz,0],i*4); });
+    fronten.forEach((f,i)=>{ Ff.set([f.x,f.y,radius(uhr-f.t),f.ziel],i*4); Fz.set([f.breite,5.2,f.blitz,1.1*Math.exp(-(uhr-f.t)*.9)],i*4); });
     if(fronten.length){ gl.uniform4fv(u.uF,Ff); gl.uniform4fv(u.uFz,Fz); }
+    let fn=0; for(const b of bilder){ const k=b.kasten; if(!b.tex||fn>5||k[1]+k[3]<oben-60||k[1]>oben+m.hoch+60) continue;
+      Pk.set(k,fn*4); Ps.set([1/Math.max(1e-3,b.saum[0]*k[3]),1/Math.max(1e-3,b.saum[1]*k[2]),1/Math.max(1e-3,b.saum[2]*k[3]),1/Math.max(1e-3,b.saum[3]*k[2])],fn++*4); }
+    gl.uniform1i(u.uPn,fn); if(fn){ gl.uniform4fv(u.uP,Pk); gl.uniform4fv(u.uPs,Ps); }
     if(ruhig){ const g=abschnitte.slice(1).filter((a,i)=>a.ziel!==abschnitte[i].ziel).map(a=>a.oben); gl.uniform1i(u.uBn,g.length); gl.uniform1fv(u.uB,new Float32Array(g.concat(Array(8).fill(1e9)).slice(0,8))); }
     else gl.uniform1i(u.uBn,0);
     /* Im Stand reicht ein schmaler Rand, in Fahrt braucht es den ganzen. */
@@ -919,20 +1034,23 @@ function hautAufziehen(){
   let syAlt=scrollY, wechselAb=0;
   function fallen(s){ s.faellt=1e-4; s.start=uhr; }
   function gewichte(dt){
-    const sy=scrollY;
+    /* Wer diese Linie überschreitet, bestimmt den Grund. Überschriften landen
+       schon, sobald sie im Bild sind; der Preis wartet, bis er dran ist, damit
+       sein Aufschlag und der Wechsel ein Ereignis bleiben. */
+    const sy=scrollY, linie=sy+m.H*.6, dort=[...abschnitte].reverse().find(a=>a.ab<=linie);
     for(const s of schriften){
       if(s.da||!s.kasten) continue;
-      const mitte=s.kasten[1]+s.kasten[3]/2;
-      if(!s.faellt&&basis>0&&mitte<sy+m.H*.86&&mitte>sy-s.kasten[3]) fallen(s);
+      const mitte=s.kasten[1]+s.kasten[3]/2, ab=abschnitte.find(q=>q.titel===s), dran=ab===dort;
+      if(!s.faellt&&gesehen()&&(s.last?ab.ab<=linie:s.kasten[1]+Math.min(s.kasten[3]*.5,m.H*.07)<sy+m.H*.97)&&mitte>sy-s.kasten[3]) fallen(s);
       if(s.faellt){ const dauer=(s.last?.52:.36), a=(uhr-s.start)/dauer; s.faellt=Math.min(1,Math.max(1e-4,a*a));
         if(a>=1){ s.da=1; s.land=uhr; schmutzig=true;
           const x=s.kasten[0]+s.kasten[2]*(s.last?.5:.34), y=mitte;
-          schlag(x,y,s.gewicht*.55); const ab=abschnitte.find(q=>q.titel===s); if(ab) grundwechsel(ab.ziel,x,y); } }
+          schlag(x,y,s.gewicht*.55); if(ab&&dran){ grundwechsel(ab.ziel,x,y); wechselAb=uhr+SCHLAG/1000; } } }
     }
-    /* Abschnitt über der Fenstermitte bestimmt den Grund, höchstens ein
+    /* Der Abschnitt auf der Linie bestimmt den Grund, höchstens ein
        Wechsel je Schlag — sonst würde schnelles Scrollen flackern. */
-    if(basis>0&&uhr>wechselAb){
-      const mitte=sy+m.H*.55, ab=abschnitte.find(a=>mitte>=a.oben&&mitte<a.unten), jetzt=fronten.length?fronten[fronten.length-1].ziel:basis;
+    if(gesehen()&&uhr>wechselAb){
+      const ab=dort, jetzt=fronten.length?fronten[fronten.length-1].ziel:basis;
       if(ab&&ab.ziel!==jetzt){ const t=ab.titel;
         if(t&&!t.da){ if(!t.faellt) fallen(t); }
         else { const x=t?t.kasten[0]+t.kasten[2]*.34:m.W*.3, y=Math.min(sy+m.H*1.02,Math.max(sy-m.H*.02,t?t.kasten[1]+t.kasten[3]/2:ab.oben+60));
@@ -950,7 +1068,7 @@ function hautAufziehen(){
   /* ── Regler ── */
   let mittel=16, geprueft=0;
   function regeln(ms){ if(fest||ms>400) return; mittel+=(ms-mittel)*.06; if(++geprueft<50) return;
-    if(mittel>23&&guete>.5){ guete=Math.max(.5,guete*.84); geprueft=0; mittel=16; m.zeile=m.zeile; massnehmen(); schmutzig=true; } }
+    if(mittel>23&&guete>.5){ guete=Math.max(.5,guete*.84); geprueft=0; mittel=16; massnehmen(); schmutzig=true; } }
 
   function schritt(dt){
     uhr+=dt;
@@ -980,13 +1098,13 @@ function hautAufziehen(){
   }
 
   async function los(){
-    programme(); kornbauen(); weissTex=textur(new ImageData(new Uint8ClampedArray([255,255,255,255]),1,1),gl.RGBA8,gl.RGBA);
+    programme(); kornbauen();
     await Promise.all([document.fonts.load('900 100px Breit','TROJAN'),document.fonts.load('600 16px Archivo'),bilder[0].el.decode().catch(()=>{})]);
     wurzel.classList.add('haut'); messen();
     bilder[0].tex=textur(bilder[0].el,gl.SRGB8_ALPHA8,gl.RGBA);
     if(scrollY>m.H*.6||ruhig){ basis=1; }
     if(ruhig){
-      schriften.forEach(s=>s.da=1); auftakt(); eingefroren=true; fronten.length=0; basis=1;
+      eingefroren=true; schriften.forEach(s=>s.da=1); auftakt(); fronten.length=0; basis=1;
       zeichnen(0); uhr=1.45; wellen(1.45,0); schmutzig=true; zeichnen(0); fertig();
       addEventListener('scroll',()=>requestAnimationFrame(()=>zeichnen(0)),{passive:true}); return;
     }
@@ -998,7 +1116,7 @@ function hautAufziehen(){
   addEventListener('scroll',()=>wecken(.1),{passive:true});
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ cancelAnimationFrame(laeuft); laeuft=0; } else wecken(.5); });
   let maus=false;
-  addEventListener('pointerdown',e=>{ maus=e.pointerType==='mouse'; if(maus&&!ruhig&&basis) schlag(e.clientX,e.clientY+scrollY,e.target.closest('a,button,summary')?.42:.3); });
+  addEventListener('pointerdown',e=>{ if(e.clientX>=m.W) return; maus=e.pointerType==='mouse'; if(maus&&!ruhig&&basis) schlag(e.clientX,e.clientY+scrollY,e.target.closest('a,button,summary')?.42:.3); });
   addEventListener('click',e=>{ if(ruhig||!basis) return;
     if(e.detail===0){ const q=e.target.getBoundingClientRect(); schlag(q.left+q.width/2,q.top+q.height/2+scrollY,.42); }
     else if(!maus) schlag(e.clientX,e.clientY+scrollY,e.target.closest('a,button,summary')?.34:.26); });
@@ -1006,43 +1124,49 @@ function hautAufziehen(){
   let zx=0,zy=0,zt=0;
   addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||ruhig||!basis) return; const t=performance.now(), d=Math.hypot(e.clientX-zx,e.clientY-zy);
     if(t-zt<34||d<5) return; zx=e.clientX; zy=e.clientY; zt=t;
-    quellen.push({x:zx,y:zy+scrollY,t:uhr,k:Math.min(d,60)*9,r:26,T:.12,tau:.05,einmal:true}); if(quellen.length>14) quellen.shift(); wecken(1.6); },{passive:true});
+    const alt=quellen.filter(q=>q.leise); if(alt.length>2) quellen.splice(quellen.indexOf(alt[0]),1);
+    quellen.push({x:zx,y:zy+scrollY,t:uhr,k:Math.min(d,60)*60,r:26,T:.12,tau:.05,einmal:true,leise:true}); wecken(1.6); },{passive:true});
 
+  /* Ändert sich nur die Höhe (Aufklappen, Kurswahl), wird noch im selben Bild
+     nachgemessen; bei neuer Breite erst, wenn das Ziehen aufhört. */
   let neu; const nachmessen=()=>{ clearTimeout(neu); neu=setTimeout(()=>{ if(tot) return; messen(); eingefroren?zeichnen(0):wecken(.3); },90); };
   addEventListener('resize',nachmessen);
-  new ResizeObserver(nachmessen).observe(document.querySelector('main'));
-  cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); tot=true; cancelAnimationFrame(laeuft); laeuft=0; wurzel.classList.remove('haut'); });
-  cv.addEventListener('webglcontextrestored',()=>location.reload());
+  new ResizeObserver(()=>{ if(tot||!m.W) return; if(m.W!==wurzel.clientWidth) return nachmessen(); messen(); if(eingefroren||!laeuft) zeichnen(0); wecken(.3); }).observe(document.querySelector('main'));
+  /* Grafikspeicher weg: die stille Fassung übernimmt und bleibt. */
+  cv.addEventListener('webglcontextlost',()=>{ tot=true; cancelAnimationFrame(laeuft); laeuft=0; wurzel.classList.remove('haut'); });
 
   /* Prüfhaken: hält die Zeit an und rechnet genau so viele Millisekunden weiter. */
   window.__zeit=(ms,neuAnfang)=>{ eingefroren=true; cancelAnimationFrame(laeuft); laeuft=0; if(neuAnfang) auftakt();
     for(let r=ms;r>0;r-=20) schritt(Math.min(r,20)/1000); if(!ms) schritt(0); gl.finish(); return Math.round(uhr*1000); };
   window.__weiter=()=>{ eingefroren=false; wecken(1); };
 
-  return {los,schlag,messen:nachmessen,sofort:()=>{ messen(); wecken(.3); },
+  return {los,schlag,messen:nachmessen,sofort(){ if(tot||!m.W) return; messen(); eingefroren?zeichnen(0):wecken(.3); },
     zupfen(el,x){ const s=saiten.find(q=>q.el===el); if(s){ s.zupf=uhr; s.x0=Math.min(.98,Math.max(.02,x/m.W)); s.hub=telefon()?15:24; wecken(2.4); } }};
 }
 /* ══ Ton ══ Nur auf Wunsch. Ein dumpfer Aufprall: fallender Sinus, der Gummi
    des Bodens als gefiltertes Rauschen, ein Rest Stahl von den Scheiben. */
 let klang=null;
-function ton(x,kraft,verzug=0){
-  if(!klang||klang.c.state!=='running') return;
-  const {c,aus,rausch}=klang, t=c.currentTime+verzug+.004, g=Math.min(1,.25+kraft*.8);
+function ton(x,kraft,verzug=0){ if(klang&&klang.c.state==='running') aufprall(klang,x,kraft,verzug); }
+function aufprall({c,aus,rausch},x,kraft,verzug){
+  const t=c.currentTime+verzug+.004, g=Math.min(1,.25+kraft*.8);
   const pan=c.createStereoPanner(); pan.pan.value=Math.max(-.7,Math.min(.7,(x/innerWidth-.5)*1.3)); pan.connect(aus);
   const huelle=(spitze,dauer,an=.003)=>{ const v=c.createGain(); v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(spitze,t+an); v.gain.exponentialRampToValueAtTime(.0001,t+dauer); v.connect(pan); return v; };
-  const tief=c.createOscillator(); tief.frequency.setValueAtTime(118,t); tief.frequency.exponentialRampToValueAtTime(36,t+.16);
-  tief.connect(huelle(.95*g,.35+.55*kraft)); tief.start(t); tief.stop(t+1);
+  const tief=c.createOscillator(); tief.frequency.setValueAtTime(94,t); tief.frequency.exponentialRampToValueAtTime(34,t+.13);
+  tief.connect(huelle(.8*g,.35+.55*kraft)); tief.start(t); tief.stop(t+1);
   const r=c.createBufferSource(); r.buffer=rausch; const f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=.6;
-  f.frequency.setValueAtTime(1500+2200*kraft,t); f.frequency.exponentialRampToValueAtTime(120,t+.12); r.connect(f); f.connect(huelle(.7*g,.16,.001)); r.start(t); r.stop(t+.3);
-  for(const [hz,a,d] of [[412,.05,.42],[663,.035,.34],[1187,.022,.22],[1919,.012,.15]]){ const o=c.createOscillator(); o.frequency.value=hz*(1+Math.random()*.008); o.connect(huelle(a*kraft,d,.002)); o.start(t); o.stop(t+.6); }
+  f.frequency.setValueAtTime(1500+2200*kraft,t); f.frequency.exponentialRampToValueAtTime(120,t+.12); r.connect(f); f.connect(huelle(.36*g,.14,.001)); r.start(t); r.stop(t+.3);
+  for(const [hz,a,d] of [[412,.034,.42],[663,.024,.34],[1187,.015,.22],[1919,.008,.15]]){ const o=c.createOscillator(); o.frequency.value=hz*(1+Math.random()*.008); o.connect(huelle(a*kraft,d,.002)); o.start(t); o.stop(t+.6); }
+}
+function klangkette(c){
+  const aus=c.createDynamicsCompressor(); aus.threshold.value=-14; aus.ratio.value=5; aus.attack.value=.002; aus.release.value=.2;
+  const satt=c.createWaveShaper(); satt.curve=Float32Array.from({length:1025},(_,i)=>Math.tanh((i/512-1)*1.6)*.86); satt.oversample='2x'; aus.connect(satt); satt.connect(c.destination);   /* sättigt weich statt zu klirren */
+  const rausch=c.createBuffer(1,c.sampleRate*.3,c.sampleRate), d=rausch.getChannelData(0); let b=0; for(let i=0;i<d.length;i++){ b=.82*b+.18*(Math.random()*2-1); d[i]=b*2.6; }
+  return {c,aus,rausch};
 }
 (()=>{ const k=document.getElementById('ton'), AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; k.hidden=false;
   k.addEventListener('click',async()=>{
     if(klang&&k.getAttribute('aria-pressed')==='true'){ k.setAttribute('aria-pressed','false'); k.textContent='Ton an'; klang.c.suspend(); return; }
-    if(!klang){ const c=new AC(), aus=c.createDynamicsCompressor(); aus.threshold.value=-14; aus.ratio.value=5; aus.attack.value=.002; aus.release.value=.2;
-      const laut=c.createGain(); laut.gain.value=.9; aus.connect(laut); laut.connect(c.destination);
-      const rausch=c.createBuffer(1,c.sampleRate*.3,c.sampleRate), d=rausch.getChannelData(0); let b=0; for(let i=0;i<d.length;i++){ b=.82*b+.18*(Math.random()*2-1); d[i]=b*2.6; }
-      klang={c,aus,rausch}; }
+    klang=klang||klangkette(new AC());
     await klang.c.resume(); k.setAttribute('aria-pressed','true'); k.textContent='Ton aus';
     const q=k.getBoundingClientRect(); ton(q.left+q.width/2,.6);
   }); })();
@@ -1059,10 +1183,15 @@ if(haut) haut.los().catch(e=>{ console.info('Haut:',e.message); still(); }); els
   const KURZ=['Mo','Di','Mi','Do','Fr','Sa','So'], MONAT=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   const el=(t,k,x)=>{ const e=document.createElement(t); if(k) e.className=k; if(x!=null) e.textContent=x; return e; };
   const p=await ladePlan();
-  document.getElementById('stand').hidden=p.live;
+  document.getElementById('stand').hidden=p.live; document.getElementById('hinweis').hidden=false;
   const tage=Array.from({length:7},(_,i)=>new Date(p.von.getFullYear(),p.von.getMonth(),p.von.getDate()+i));
-  const zeiten=[...new Set(p.termine.map(t=>t.zeit))].sort();
-  const knoepfe=[]; let offen=null;
+  /* Breit: eine Saite je Beginnzeit. Laufen zwei Kurse gleichzeitig, bekommt
+     die Zeit so viele Reihen übereinander wie nötig, die Saite liegt unten.
+     Unter jeder Saite bleibt eine leere Reihe frei, dort klappt die
+     Beschreibung auf. */
+  const zeiten=[...new Set(p.termine.map(t=>t.zeit))].sort(), gleich=(t,z)=>p.termine.filter(u=>u.zeit===z&&u.schluessel===t.schluessel);
+  const unten={}; let reihe=1; for(const z of zeiten){ unten[z]=reihe+=Math.max(...p.termine.filter(t=>t.zeit===z).map(t=>gleich(t,z).length)); reihe++; }
+  let offen=null;
   tage.forEach((d,i)=>{
     const liste=p.termine.filter(t=>t.datum.toDateString()===d.toDateString()), name=TAGE[(d.getDay()+6)%7], datum=`${d.getDate()}. ${MONAT[d.getMonth()]}`;
     const tag=el('div','tag'); tag.style.setProperty('--s',i+1);
@@ -1071,31 +1200,37 @@ if(haut) haut.los().catch(e=>{ console.info('Haut:',e.message); still(); }); els
     const kopf=el('h3','',name+' '); kopf.append(el('span','',datum));
     const ul=el('ul','kurse');
     for(const t of liste){
-      const li=el('li'); li.style.setProperty('--r',2+zeiten.indexOf(t.zeit));
+      const li=el('li'); const g=gleich(t,t.zeit); li.style.setProperty('--r',unten[t.zeit]-(g.length-1-g.indexOf(t))); li.dataset.unten=unten[t.zeit];
       const k=el('button','kurs'); k.type='button'; k.setAttribute('aria-expanded','false'); k.setAttribute('aria-controls','info');
       k.append(el('b','',t.zeit),el('span','',t.name.replace('/','/\u200b')));
-      k.addEventListener('click',()=>waehlen(k,t,name,datum,true)); knoepfe.push([k,t,name,datum]); li.append(k); ul.append(li);
+      k.addEventListener('click',()=>waehlen(k,t,name,datum)); li.append(k); ul.append(li);
     }
     tag.append(pad,kopf,ul); if(!liste.length) tag.append(el('p','leer','Keine Kurse an diesem Tag.'));
     plan.append(tag);
   });
-  zeiten.forEach((z,i)=>{ const s=el('i','saite'); s.setAttribute('aria-hidden','true'); s.style.setProperty('--r',2+i); s.dataset.r=2+i; plan.append(s); });
+  zeiten.forEach(z=>{ const s=el('i','saite'); s.setAttribute('aria-hidden','true'); s.style.setProperty('--r',unten[z]); s.dataset.r=unten[z]; plan.append(s); });
 
   function tagwaehlen(tag){
     plan.querySelectorAll('.tag').forEach(t=>{ const an=t===tag; t.classList.toggle('an',an); t.querySelector('.pad').setAttribute('aria-pressed',an); });
     if(schmal.matches) schliessen(); haut&&haut.sofort();
   }
   function schliessen(){ if(offen) offen.setAttribute('aria-expanded','false'); offen=null; info.hidden=true; }
-  function waehlen(k,t,name,datum,mitSchlag){
-    if(offen===k&&schmal.matches){ schliessen(); haut&&haut.sofort(); return; }
+  function waehlen(k,t,name,datum){
+    if(offen===k){ schliessen(); haut&&haut.sofort(); return; }
     if(offen) offen.setAttribute('aria-expanded','false'); offen=k; k.setAttribute('aria-expanded','true');
     const i=kursInfo(t.name), plaetze=t.plaetze||(i&&i.plaetze), w=info.querySelector('.wann');
     w.textContent=`${name}, ${datum}`; w.append(el('span','',`${t.zeit}–${t.ende}, ${t.dauer} Minuten`+(plaetze?`, ${plaetze} Plätze`:'')));
-    info.querySelector('.was b').textContent=t.name; info.querySelector('.was p').textContent=i?i.text:'';
-    schmal.matches?k.parentNode.append(info):plan.after(info); info.hidden=false;
-    if(haut){ haut.sofort(); if(mitSchlag){ const q=k.getBoundingClientRect(), r=schmal.matches?k.parentNode:plan.querySelector(`.saite[data-r="${k.parentNode.style.getPropertyValue('--r')}"]`); haut.zupfen(r,q.left+30); } }
+    info.querySelector('.was b').textContent=t.name; info.querySelector('.was p').textContent=i?i.text+(i.vorlaeufig?' (Beschreibung vorläufig.)':''):'';
+    k.closest(schmal.matches?'li':'.tag').append(info);   /* auch die Tabulatorfolge führt gleich dorthin */
+    info.style.setProperty('--r',+k.parentNode.dataset.unten+1); info.hidden=false;
+    if(haut){ haut.sofort(); const q=k.getBoundingClientRect(), r=schmal.matches?k.parentNode:plan.querySelector(`.saite[data-r="${k.parentNode.dataset.unten}"]`); haut.zupfen(r,q.left+30); }
   }
-  const aufteilen=()=>{ schliessen(); tagwaehlen(plan.querySelector('.tag')); if(!schmal.matches){ const [k,t,n,d]=knoepfe[0]; waehlen(k,t,n,d,false); } };
+  /* Escape klappt zu, was gerade offen ist, und lässt den Fokus dort, wo es
+     aufgeklappt wurde. */
+  addEventListener('keydown',e=>{ if(e.key!=='Escape') return; const mehr=document.getElementById('mehr');
+    if(mehr.open&&(mehr.contains(document.activeElement)||!offen)){ mehr.open=false; mehr.querySelector('summary').focus(); }
+    else if(offen){ const k=offen; schliessen(); haut&&haut.sofort(); k.focus(); } });
+  const aufteilen=()=>{ schliessen(); tagwaehlen(plan.querySelector('.tag')); };
   schmal.addEventListener('change',aufteilen); aufteilen();
 })();
 
