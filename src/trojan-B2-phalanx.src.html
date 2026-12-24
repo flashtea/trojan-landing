@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trojan Performance — Nie allein auf der Fläche</title>
+<meta name="description" content="In jedem Kurs steht ein Coach mit dir auf der Fläche. Offizieller HYROX Training Club in Klagenfurt, Sebastiangasse 1. Drei Einheiten pro Woche 150 € im Monat, Probetraining 15 €.">
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/phalanx-ii/mann-s.webp" as="image" fetchpriority="high">
+<link rel="preload" href="../assets/phalanx-ii/mann-b.webp" as="image">
+<style>
+/* ── Prismenwender ────────────────────────────────────────────────────────
+   Sieben Plakate auf einer Tafel aus drehbaren Lamellen. Alles sitzt auf dem
+   Raster dieser Lamellen: 14 stehende auf breiten Schirmen (zwei je Wochentag),
+   10 liegende auf dem Telefon.
+
+   --b  ein Hundertstel der Breite    --v  ein Hundertstel der Plakathöhe
+   --s  Breite einer Lamelle          --rest  was die Leiste des Browsers am
+                                              Telefon unten verdecken kann      */
+@font-face{font-family:'Archivo Wdth';src:url('../assets/fonts/archivo-wdth.woff2') format('woff2');
+  font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:block}
+:root{
+  --papier:#EFEFEC; --papier2:#E3E3DF; --tinte:#0B0B0B; --blau:#3971B7; --blau2:#0D3283; --grau:#5A5D62;
+  --kopf:56px; --b:1vw;
+  --hoch:calc(100vh - var(--kopf)); --rest:0px;
+  --v:calc(var(--hoch)/100); --s:calc(var(--b)*100/14);
+  --rand:calc(var(--b)*1.25);
+}
+@supports(height:100lvh){:root{--hoch:calc(100lvh - var(--kopf));--rest:calc(100lvh - 100svh)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--papier2)}
+body{font-family:'Archivo Wdth',Archivo,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.42;font-weight:500;
+  color:var(--tinte);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+img{display:block;max-width:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+ul,ol{list-style:none}
+:focus-visible{outline:4px solid var(--blau);outline-offset:3px;box-shadow:0 0 0 3px var(--papier)}
+.sprung{position:fixed;left:0;top:-80px;z-index:50;background:var(--blau);color:#fff;font-weight:700;padding:16px 22px}
+.sprung:focus{top:0}
+
+/* Plakatschrift. Die Zeilenhöhe ist genau die Versalhöhe, damit Buchstaben auf
+   Kanten stehen können. font-stretch setzt das Skript so, dass jede Zeile ihre
+   Lamellen exakt füllt; die Werte hier sind der Stand ohne Skript. */
+.f{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.686;white-space:nowrap;letter-spacing:-.008em;
+  font-size:calc(var(--gr)*var(--k,1));display:block}
+.f>span{display:inline-block;position:relative;top:.009em}
+.hohl{color:var(--papier);-webkit-text-stroke:var(--strich,.035em) var(--tinte);paint-order:stroke fill}
+
+.kopf{position:fixed;inset:0 0 auto 0;height:var(--kopf);z-index:20;background:var(--papier);
+  display:grid;grid-template-columns:repeat(14,1fr);align-items:stretch;border-bottom:3px solid var(--tinte)}
+.kopf a{display:flex;align-items:center;text-decoration:none;font-weight:700;font-size:15px}
+.kopf .marke{grid-column:1/4;padding-left:var(--rand)}
+.kopf .marke img{height:26px;width:auto}
+.kopf .club{grid-column:4/8;align-self:center;font-weight:700;font-size:15px}
+.kopf nav{grid-column:8/12;display:flex;justify-content:flex-end;gap:calc(var(--s)*.12)}
+.kopf nav a{padding:0 14px;min-width:44px;box-shadow:inset 0 0 0 var(--papier)}
+.kopf nav a:hover{box-shadow:inset 0 -5px 0 var(--tinte)}
+.kopf nav a[aria-current]{box-shadow:inset 0 -5px 0 var(--blau)}
+.kopf .ruf{grid-column:12/15;background:var(--blau);color:#fff;justify-content:space-between;padding:0 var(--rand)}
+.kopf .ruf:hover{background:var(--tinte)}
+.pf{width:22px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:3}
+
+/* ── Halterung: ein Plakat klebt, während sich die Tafel dreht ───────────── */
+.mast{position:relative;z-index:1}
+.blatt{position:relative;overflow:hidden;min-height:max(var(--hoch),560px);background:var(--papier)}
+.dreht .mast{scroll-margin-top:calc(var(--kopf) - var(--weg))}
+.dreht .mast+.mast{margin-top:calc(-1*(var(--hoch) + var(--weg)))}
+.dreht .mast.vorn{z-index:2}
+.dreht .mast::after{content:'';display:block;height:calc(var(--halt) + var(--weg))}
+.dreht .mast:last-child::after{display:none}
+.dreht .mast+.mast .lauf::after{content:'';display:block;height:var(--weg)}
+.dreht .blatt{position:sticky;top:var(--kopf)}
+.dreht .lauf{position:sticky;top:calc(var(--kopf) + var(--hoch) - var(--lh))}
+.dreht{--weg:calc(var(--hoch)*.66);--halt:calc(var(--hoch)*.3)}
+.dreht #anfang{--halt:0px}
+html:not(.dreht) .mast+.mast .blatt{border-top:3px solid var(--tinte)}
+html:not(.dreht) .mast{scroll-margin-top:var(--kopf)}
+main{padding-top:var(--kopf)}
+.fugen{position:absolute;inset:0;pointer-events:none;z-index:9}
+
+/* ── Die Tafel ───────────────────────────────────────────────────────────── */
+.tafel{position:fixed;left:0;top:var(--kopf);width:100%;height:var(--hoch);overflow:hidden;z-index:0;pointer-events:none;
+  background:linear-gradient(#E9E9E6,#CFCFCB)}
+.tafel.an{z-index:5}
+.werk{position:absolute;inset:0;pointer-events:none}
+.schacht,.rahmen{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+.schacht{background:#0d0e10}
+.rahmen{box-shadow:0 0 0 2px #7d8084,0 0 0 11px #c9cbcc,0 0 0 13px #8d9093,0 30px 60px 10px rgba(11,11,11,.35)}
+.seite{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden;will-change:transform;background:var(--papier)}
+.druck{position:absolute;inset:0;overflow:hidden}
+.druck>*{position:absolute!important;top:0!important}
+.ton,.glanz,.wurf,.kante{position:absolute;inset:0;opacity:0;will-change:opacity}
+.seite.fuge::after{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(11,11,11,.2)}
+.glanz{background:linear-gradient(100deg,rgba(255,255,255,.35),#fff 45%,rgba(255,255,255,.3))}
+/* alt dreht nach links weg, neu kommt von rechts: Grat und Tal liegen entgegengesetzt */
+.alt .ton{background:linear-gradient(90deg,#000,rgba(0,0,0,.75))} .neu .ton{background:linear-gradient(270deg,#000,rgba(0,0,0,.75))}
+.alt .wurf{background:linear-gradient(90deg,#000,transparent 75%)} .neu .wurf{background:linear-gradient(270deg,#000,transparent 75%)}
+.kante{background:linear-gradient(#fff,#b9bcc0)} .alt .kante{left:auto;width:2px} .neu .kante{right:auto;width:2px}
+
+/* ── Knöpfe ──────────────────────────────────────────────────────────────── */
+.knopf{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:52px;padding:0 20px;
+  background:var(--kn,var(--tinte));color:var(--ks,#fff);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.knopf:hover{background:var(--knh,var(--blau));color:var(--ksh,#fff)}
+.knopf.leer{background:none;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
+.knopf.leer:hover{background:var(--tinte);color:var(--papier);box-shadow:inset 0 0 0 3px var(--tinte)}
+
+/* ── 1  Nie allein auf der Fläche ────────────────────────────────────────── */
+.b1{--stange:27.4;--gr:calc(var(--v)*37.2)}
+.b1 h1{position:absolute;inset:0}
+.b1 .nie,.b1 .allein{position:absolute;bottom:calc(100% - var(--v)*var(--stange) - .5px)}
+.b1 .nie{left:calc(var(--rand)*.8);width:calc(var(--s)*7 - var(--rand)*1.6)}
+.b1 .allein{left:calc(var(--s)*7 + var(--rand)*.2);width:calc(var(--s)*7 - var(--rand)*1.2);--strich:.026em}
+.stange{position:absolute;left:0;right:0;top:calc(var(--v)*var(--stange));height:calc(var(--v)*1.8);background:var(--tinte)}
+.b1 .grund{position:absolute;left:0;right:0;bottom:0;top:calc(var(--v)*78);background:var(--blau)}
+.rang{position:absolute;inset:0}
+.rang img{position:absolute;height:calc(var(--v)*62);width:auto;top:calc(var(--v)*(var(--stange) + .9) - var(--v)*62*.0838);
+  left:calc(var(--s)*(1 + 2*var(--i)));transform:translateX(-47.2%)}
+.b1 .boden{position:absolute;left:calc(var(--rand)*.8);width:calc(var(--s)*9.6 - var(--rand));bottom:calc(var(--v)*3.6);color:var(--papier);--gr:calc(var(--v)*18)}
+.b1 .wort{position:absolute;left:calc(var(--s)*10);right:var(--rand);bottom:calc(var(--v)*3.6);color:#fff}
+.b1 .wort p{margin-bottom:14px;max-width:30em}
+.zwei{display:flex;gap:10px;flex-wrap:wrap}
+.b1 .zwei{flex-wrap:nowrap}
+.b1 .club2{display:none}
+
+/* ── 2  Die Woche ────────────────────────────────────────────────────────── */
+.b2 h2{position:absolute;left:calc(var(--rand)*.9);top:calc(var(--v)*3.4);width:calc(var(--s)*9 - var(--rand));--gr:calc(var(--v)*10.5)}
+.b2 .stand{position:absolute;right:var(--rand);top:calc(var(--v)*3.1);width:calc(var(--s)*4 - var(--rand)*2);font-size:15px;line-height:1.35}
+.b2 .stange{--stange:27.4}
+.tage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.tag{position:relative;display:grid}
+.tag>*{grid-area:1/1;min-width:0}
+.tag .rs{visibility:hidden}
+.tag.auf .rs{visibility:visible}.tag.auf .vs{visibility:hidden}
+.vs{padding:0 calc(var(--rand)*.7)}
+.tag h3{position:absolute;left:calc(var(--rand)*.7);right:calc(var(--rand)*.7);bottom:calc(100% - var(--v)*27.4)}
+.tag .wt{display:block;font-weight:700;font-size:16px;line-height:1;margin-bottom:9px}
+.tag .zahl{--gr:calc(var(--v)*19)}
+.tag.frei .zahl{color:var(--papier);-webkit-text-stroke:.024em var(--tinte);paint-order:stroke fill}
+.tag.bald h3{color:var(--blau)}
+.kurse{margin-top:calc(var(--v)*30.6)}
+.kurs{display:block;width:100%;padding:9px 0 10px;min-height:44px;border-bottom:1px solid rgba(11,11,11,.28);line-height:1.18;font-size:16px}
+.kurs b{display:block;font-weight:800;font-stretch:75%;font-size:25px;line-height:1;font-variant-numeric:tabular-nums}
+.kurs span{display:block;margin-top:3px;font-weight:600;font-stretch:88%}
+.kurs:hover{color:var(--blau);border-bottom-color:currentColor}
+.keine{padding:10px 0;color:var(--grau);font-size:16px}
+.rs{background:var(--blau);color:#fff;padding:calc(var(--rand)*1) calc(var(--rand)*.7);display:flex;flex-direction:column;gap:12px}
+.rs h4{font-weight:900;font-stretch:62%;font-size:clamp(30px,calc(var(--s)*.4),52px);line-height:.92;text-transform:uppercase;overflow-wrap:anywhere;hyphens:auto}
+.rs .wann{font-weight:800;font-stretch:75%;font-size:22px;line-height:1.1}
+.rs p{font-size:16px;line-height:1.36}
+.rs .knopf{padding:0 14px;font-size:16px;width:100%;gap:8px;--kn:#fff;--ks:var(--tinte);--knh:var(--tinte)}
+.rs .zu{margin-top:auto;min-height:44px;font-weight:700;display:flex;align-items:center;gap:10px}
+.rs .zu:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.rs :focus-visible{outline-color:#fff;box-shadow:none}
+
+/* ── 3  Der Grund ────────────────────────────────────────────────────────── */
+.b3{background:var(--blau);color:var(--papier)}
+.b3 .stange{--stange:27.4}
+
+/* ── Telefon und Hochformat: liegende Lamellen ───────────────────────────── */
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  :root{--kopf:52px;--s:calc(var(--hoch)/10);--rand:16px}
+  .kopf{grid-template-columns:1fr auto}
+  .kopf .marke{grid-column:1}.kopf .club,.kopf nav{display:none}
+  .kopf .ruf{grid-column:2;gap:14px;padding:0 16px}
+  .kopf .marke img{height:23px}
+}
+</style>
+</head>
+<body>
+<a class="sprung" href="#plan">Zum Wochenplan</a>
+<header class="kopf">
+  <a class="marke" href="#anfang"><img src="__LOGO__" alt="Trojan Performance" width="120" height="26"></a>
+  <p class="club">Offizieller HYROX Training Club</p>
+  <nav aria-label="Seite"><a href="#plan">Woche</a><a href="#preis">Preis</a><a href="#coaches">Coaches</a></nav>
+  <a class="ruf" href="#probe">Probetraining <svg class="pf" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h19M13 1l6 6-6 6"/></svg></a>
+</header>
+
+<main>
+<section class="mast" id="anfang" data-von=".5"><div class="lauf"><div class="blatt b1">
+  <i class="grund"></i>
+  <h1><span class="nie f" data-f><span>Nie</span></span> <span class="allein hohl f" data-f><span>allein</span></span>
+    <span class="boden f" data-f><span>auf der Fläche.</span></span></h1>
+  <i class="stange"></i>
+  <div class="rang">
+    <img src="../assets/phalanx-ii/mann-s.webp" alt="" width="648" height="1408" style="--i:0">
+    <img src="../assets/phalanx-ii/mann-s.webp" alt="" width="648" height="1408" style="--i:1">
+    <img src="../assets/phalanx-ii/mann-s.webp" alt="" width="648" height="1408" style="--i:2">
+    <img src="../assets/phalanx-ii/mann-b.webp" alt="Eine Reihe Trainierender von hinten, alle an derselben Langhantel über dem Kopf, in der Mitte der Coach" width="648" height="1408" style="--i:3">
+    <img src="../assets/phalanx-ii/mann-s.webp" alt="" width="648" height="1408" style="--i:4">
+    <img src="../assets/phalanx-ii/mann-s.webp" alt="" width="648" height="1408" style="--i:5">
+    <img src="../assets/phalanx-ii/mann-s.webp" alt="" width="648" height="1408" style="--i:6">
+  </div>
+  <div class="wort">
+    <p class="club2">Offizieller HYROX Training Club</p>
+    <p>In jedem Kurs steht ein Coach mit dir auf der Fläche.</p>
+    <div class="zwei"><a class="knopf" href="#probe">Probetraining buchen</a><a class="knopf leer" href="#plan">Die Woche</a></div>
+  </div>
+</div></div></section>
+
+<section class="mast" id="plan" data-von="0"><div class="lauf"><div class="blatt b2">
+  <h2 class="f" data-f><span>Passt das in deine Woche?</span></h2>
+  <p class="stand" id="stand">Der Wochenplan kommt aus dem Buchungssystem. Ohne JavaScript erreichst du uns unter <a href="tel:+4367682277302">+43 676 8227 7302</a>.</p>
+  <i class="stange"></i>
+  <ol class="tage" id="tage"></ol>
+</div></div></section>
+
+<section class="mast" id="grund" data-von=".7"><div class="lauf"><div class="blatt b3">
+  <i class="stange"></i>
+  <h2>In jedem Kurs steht ein Coach.</h2>
+</div></div></section>
+<section class="mast" id="preis"><div class="lauf"><div class="blatt b4"></div></div></section>
+<section class="mast" id="coaches"><div class="lauf"><div class="blatt b5"></div></div></section>
+<section class="mast" id="probe"><div class="lauf"><div class="blatt b6"></div></div></section>
+</main>
+
+<div class="tafel" id="tafel" aria-hidden="true" inert></div>
+
+<script>
+/* ── Kurse aus dem Buchungssystem ─ Baustein zum Einfügen ───────────────────
+   Unterschied zu den ersten zweiundzwanzig Entwürfen: kein „Diese Woche ab
+   Montag", sondern sieben Tage ab dem nächsten Termin. Am Donnerstag vor
+   Weihnachten war der alte Plan leer, obwohl ab Montag dreizehn Kurse stehen.
+
+   ladePlan() → {live, von:Date, bis:Date, termine:[{datum:Date, tag:0–6 (0=Mo),
+     schluessel:'2026-12-28', zeit:'08:15', ende:'09:30', dauer:75, name, farbe,
+     plaetze}]}  — sortiert, nie leer, wirft nie.
+   Namen stammen aus fremder Quelle: nur mit textContent einsetzen. */
+const PLAN_STAND=[
+  [1,'06:00',75,'Performance'],[3,'06:00',75,'Performance'],
+  [0,'08:15',75,'FBB/Strength & Power'],[1,'08:15',75,'Performance'],
+  [2,'08:15',75,'FBB/Strength & Power'],[4,'08:15',75,'Performance'],
+  [5,'08:15',75,'FBB/Strength & Power'],[5,'09:30',75,'Community TeamWOD'],
+  [4,'09:45',45,'Mama reloaded'],[2,'10:00',45,'Mama reloaded'],[4,'10:45',45,'Mama reloaded'],
+  [2,'16:00',75,'Powercircle'],[4,'16:00',75,'FBB/Strength & Power'],
+  [0,'17:15',75,'Powercircle'],[0,'17:15',75,'Performance'],
+  [1,'17:15',75,'FBB/Strength & Power'],[2,'17:15',75,'Team-WOD'],
+  [3,'17:15',75,'Performance'],[4,'17:15',75,'Hyrox'],
+  [0,'18:30',75,'FBB/Strength & Power'],[1,'18:30',75,'Performance'],
+  [2,'18:30',75,'Hyrox'],[3,'18:30',75,'FBB'],[3,'18:30',75,'Powercircle']];
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+/* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
+const KURSINFO={
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
+ 'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
+ 'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+/* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
+   bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
+const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);
+async function ladePlan(){
+  const z=n=>String(n).padStart(2,'0'), T=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+  const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const jetzt=new Date(), heute=plus(jetzt,0);
+  const fenster=(liste,live)=>{
+    liste=liste.filter(e=>e.name&&e.beginn>jetzt).sort((a,b)=>a.beginn-b.beginn||a.name.localeCompare(b.name,'de'));
+    if(!liste.length) return null;
+    const von=plus(liste[0].beginn,0), bis=plus(von,7);
+    return {live,von,bis:plus(von,6),termine:liste.filter(e=>e.beginn<bis).map(e=>({datum:e.beginn,
+      tag:(e.beginn.getDay()+6)%7,schluessel:T(e.beginn),zeit:`${z(e.beginn.getHours())}:${z(e.beginn.getMinutes())}`,
+      ende:`${z(e.ende.getHours())}:${z(e.ende.getMinutes())}`,dauer:Math.round((e.ende-e.beginn)/6e4)||75,
+      name:e.name,farbe:e.farbe||null,plaetze:e.plaetze||null}))};
+  };
+  try{
+    const ab=new AbortController(), uhr=setTimeout(()=>ab.abort(),6000);
+    const r=await fetch(`https://gymkloud.com/api/public/course-event/trojan_performance?from=${T(heute)}T00:00:00.000Z&to=${T(plus(heute,21))}T00:00:00.000Z&groupNames=Kurse`,{signal:ab.signal});
+    clearTimeout(uhr); if(!r.ok) throw 0;
+    const f=fenster((await r.json()).map(e=>({beginn:new Date(e.startTime),ende:new Date(e.endTime),
+      name:(e.course&&e.course.name||'').trim(),farbe:/^#[0-9a-f]{6}$/i.test(e.course&&e.course.color)?e.course.color:null,
+      plaetze:e.maxParticipants})),true);
+    if(f) return f;
+  }catch(_){}
+  const l=[]; for(let i=0;i<14;i++){const d=plus(heute,i),t=(d.getDay()+6)%7;
+    PLAN_STAND.forEach(([tag,zeit,dauer,name])=>{if(tag!==t)return;const [h,m]=zeit.split(':').map(Number);
+      const b=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m);l.push({beginn:b,ende:new Date(+b+dauer*6e4),name})})}
+  return fenster(l,false);
+}
+
+/* ── Die Tafel ───────────────────────────────────────────────────────────────
+   Jedes Plakat ist gewöhnliches HTML und steht im Dokument. Dreht sich die Tafel,
+   liegen darüber Lamellen mit Abzügen der beiden beteiligten Plakate: jede Seite
+   einer Lamelle zeigt ihren Streifen. In Ruhe sieht man immer das Original —
+   scharf, auswählbar, bedienbar.
+
+   Gerechnet wird selbst (matrix3d je Seite) statt mit preserve-3d: so kennt das
+   Skript die Normale jeder Fläche und kann Licht und Schatten daraus ableiten. */
+const H=document.documentElement, $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)'), schmal=matchMedia('(max-width:820px),(max-aspect-ratio:1/1)');
+const masten=$$('.mast'), blaetter=masten.map(m=>$('.blatt',m)), tafel=$('#tafel');
+const klemm=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+let B=0,V=0,K=0,liegend=false,N=14,grenzen=[],weg=1,zonen=[];
+
+/* ---- Satz: jede Zeile füllt ihre Lamellen ---------------------------------
+   Zwischen den Schnitten der Schrift (62, 100, 125) wächst der Vorschub linear,
+   drei Messungen genügen also, um die passende Breite auszurechnen. */
+function setzen(wurzel=document){
+  const z=$$('[data-f]',wurzel).filter(e=>e.offsetWidth), t=z.map(e=>e.firstElementChild), soll=z.map(e=>e.clientWidth), m=z.map(()=>[]);
+  z.forEach(e=>e.style.removeProperty('--k'));
+  for(const w of [62,100,125]){ t.forEach(e=>e.style.fontStretch=w+'%'); t.forEach((e,i)=>m[i].push(e.offsetWidth)); }
+  t.forEach((e,i)=>{ const [a,b,c]=m[i],w=soll[i]; let x=62,k=1;
+    if(w<=a) k=w/a; else if(w<=b) x=62+38*(w-a)/(b-a); else if(w<c) x=100+25*(w-b)/(c-b); else x=125;
+    e.style.fontStretch=x.toFixed(2)+'%'; if(k<1) z[i].style.setProperty('--k',k.toFixed(4)); });
+}
+
+/* ---- Masse ----------------------------------------------------------------- */
+function messen(){
+  B=H.clientWidth; H.style.setProperty('--b',B/100+'px');
+  V=tafel.clientHeight; K=$('.kopf').offsetHeight; liegend=schmal.matches; N=liegend?10:14;
+  const L=liegend?V:B; grenzen=Array.from({length:N+1},(_,i)=>Math.round(i*L/N));
+  setzen();
+  const p=V/N;
+  blaetter.forEach((b,i)=>{
+    if(liegend){ b.style.minHeight=''; const h=b.offsetHeight; if(h>V+1) b.style.minHeight=Math.round(V+Math.ceil((h-V)/p)*p)+'px'; } else b.style.minHeight='';
+    let f=$(':scope>.fugen',b); if(!f){ f=document.createElement('i'); f.className='fugen'; b.append(f); }
+    const l=[], c='rgba(11,11,11,.2)', n=liegend?Math.round(b.offsetHeight/p):N;
+    for(let s=1;s<n;s++){ const x=Math.round(s*L/N); l.push(liegend?`linear-gradient(${c},${c}) 0 ${x}px/100% 1px no-repeat`:`linear-gradient(${c},${c}) ${x}px 0/1px 100% no-repeat`); }
+    f.style.background=l.join(',');
+  });
+  if(H.classList.contains('dreht')){
+    masten.forEach(m=>m.style.setProperty('--lh',$('.lauf',m).offsetHeight+'px'));
+    zonen=masten.map(m=>m.getBoundingClientRect().top+scrollY-K);
+    weg=$('.lauf',masten[1]).offsetHeight-blaetter[1].offsetHeight;
+  }
+  for(const s of saetze.values()) s.el.remove(); saetze.clear();
+}
+
+/* ---- Abzüge ----------------------------------------------------------------- */
+const saetze=new Map();
+function abzug(quelle,ort,g,quer,b,h,dy=0){
+  const el=document.createElement('div'), seiten=[], n=g.length-1; el.className='satz';
+  const muster=quelle.cloneNode(true);
+  muster.removeAttribute('id'); muster.style.cssText+=`;width:${b}px;height:${Math.max(h,quelle.offsetHeight)}px;min-height:0;visibility:visible`;
+  $$('[id]',muster).forEach(e=>e.removeAttribute('id')); $$('.fugen,.werk',muster).forEach(e=>e.remove());
+  $$('img',muster).forEach(e=>{e.loading='eager';e.alt=''});
+  for(let s=0;s<n;s++){
+    const x=g[s],w=g[s+1]-x, f=document.createElement('div'); f.className='seite'+(s?' fuge':'');
+    f.style.cssText=`width:${quer?b:w}px;height:${quer?w:h}px;z-index:${20-Math.round(Math.abs(s-(n-1)/2))};transform:translate(${quer?0:x}px,${quer?x:0}px)`;
+    const d=document.createElement('div'); d.className='druck'; const k=s?muster.cloneNode(true):muster;
+    d.append(k); f.append(d);
+    const teil=a=>{const e=document.createElement('i');e.className=a;f.append(e);return e};
+    seiten.push({el:f,bild:k,x,w,ton:teil('ton'),wurf:teil('wurf'),glanz:teil('glanz'),kante:teil('kante'),a:null}); el.append(f);
+  }
+  ort.append(el);
+  const S={el,seiten,dy:null,
+    richte(y){ if(y===S.dy) return; S.dy=y; seiten.forEach(q=>q.bild.style.transform=`translate(${quer?0:-q.x}px,${(quer?-q.x:0)-y}px)`); }};
+  S.richte(dy); return S;
+}
+function satz(i){
+  let s=saetze.get(i);
+  if(!s){ s=abzug(blaetter[i],werk.el,grenzen,liegend,B,V); saetze.set(i,s); }
+  return s;
+}
+
+/* ---- Bewegung ---------------------------------------------------------------- */
+// Eine Lamelle holt kurz aus, läuft an, schlägt an und federt nach — vor- wie rückwärts gleich.
+function kurve(u){
+  if(u<=0) return 0; if(u>=1) return 1;
+  const e=.17,a=.017;
+  if(u<e) return -a*Math.sin(Math.PI*u/e); if(u>1-e) return 1+a*Math.sin(Math.PI*(1-u)/e);
+  const x=(u-e)/(1-2*e), m=a*Math.PI/e*(1-2*e); return m*(x*x*x-2*x*x+x)+(3*x*x-2*x*x*x)+m*(x*x*x-x*x);
+}
+const mal=(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
+const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1];
+const RY=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]};
+const RX=a=>{const c=Math.cos(a),s=Math.sin(a);return [1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]};
+const css=m=>'matrix3d('+m.map(v=>Math.abs(v)<1e-7?0:+v.toFixed(7)).join()+')';
+const RAD=Math.PI/180, HELL=.36, LX=-.46, LY=-.6, LZ=.66;   // Licht von links oben vorn
+
+/* Stellt zwei Sätze auf Drehstand t (0 = A vorn, 1 = B vorn).
+   o: von = wo die Drehung beginnt (0–1), staffel, P = Augabstand, ox/oy = Fluchtpunkt, zurueck = Schritt nach hinten */
+function stelle(w,A,B_,t,o){
+  const {g,quer,b,h}=w, n=g.length-1, L=g[n], st=o.staffel, phi=[]; let akt=0;
+  const fern=Math.max(o.von,1-o.von)*L;
+  for(let s=0;s<n;s++){ const d=klemm((Math.abs((g[s]+g[s+1])/2-o.von*L)-(g[1]-g[0])/2)/(fern-(g[1]-g[0])/2||1)); phi[s]=120*kurve((t-d*st)/(1-st)); akt+=Math.sin(Math.PI*klemm(phi[s]/120))/n; }
+  // Kamera: Perspektive um den Fluchtpunkt, dann die ganze Tafel einen Schritt zurück
+  let M=mal(mal(T(o.ox,o.oy,0),[1,0,0,0,0,1,0,0,0,0,1,-1/o.P,0,0,0,1]),T(-o.ox,-o.oy,0));
+  if(o.zurueck){ const ne=o.neigung*akt; M=mal(M,mal(mal(T(b/2,h/2,-o.zurueck*akt),mal(RY(quer?0:ne),RX(quer?ne:-ne*.35))),T(-b/2,-h/2,0))); }
+  const tafelM=css(M); if(w.schacht){ if(w.rahmen) w.rahmen.style.transform=tafelM; w.schacht.style.transform=css(mal(M,T(0,0,-(g[1]-g[0])*.75))); }
+  const Lq=quer?LY:LX, ah=Math.atan2(Lq,LZ+1)/RAD, grund=Math.exp(-((ah/10)**2)), breit=g[1]-g[0], R=breit*.57735, r0=breit*.288675;
+  const hub=s=>s<0||phi[s]<=0||phi[s]>=120?0:Math.max(0,(R*Math.cos((60-phi[s])*RAD)-r0)/(R-r0));
+  for(let j=0;j<2;j++){ const S=j?B_:A; if(!S) continue;
+    for(let s=0;s<n;s++){ const q=S.seiten[s], a=j*120-phi[s], key=a.toFixed(2)+tafelM+j;
+      if(q.a===key) continue; q.a=key;
+      const r=q.w*.288675, m=mal(M,mal(quer?mal(T(0,q.x+q.w/2,-r),RX(-a*RAD)):mal(T(q.x+q.w/2,0,-r),RY(a*RAD)),quer?T(0,-q.w/2,r):T(-q.w/2,0,r)));
+      q.el.style.transform=css(m);
+      if(Math.abs(a)>115) continue;
+      const c=Math.cos(a*RAD), si=Math.sin(a*RAD), lam=Math.max(0,si*Lq+c*LZ)/LZ, I=HELL+(1-HELL)*lam;
+      q.ton.style.opacity=klemm(1-I).toFixed(3);
+      q.wurf.style.opacity=klemm(Math.abs(si)*.62+Math.max(0,hub(s-1)-hub(s))*.5*c).toFixed(3);
+      q.glanz.style.opacity=klemm((Math.exp(-(((a-ah)/10)**2))-grund)*.8).toFixed(3);
+      q.kante.style.opacity=klemm(Math.abs(si)*1.6).toFixed(3);
+    }
+  }
+}
+
+/* Die grosse Tafel */
+const werk={el:document.createElement('div'),schacht:document.createElement('i'),rahmen:document.createElement('i')};
+werk.el.className='werk'; werk.schacht.className='schacht'; werk.rahmen.className='rahmen';
+werk.el.append(werk.rahmen,werk.schacht); tafel.append(werk.el);
+let ruhe=0, dreh=null, tgt=0, richt=1, stau=0, yAlt=scrollY, letzte=-1e9, lauf=0, tAlt=0, klickVon=null;
+
+function stand(y){ for(let i=masten.length-1;i>0;i--) if(y>=zonen[i]) return i-1+klemm((y-zonen[i])/weg); return 0; }
+function versatz(i){ const b=blaetter[i]; return Math.round(klemm(K-b.getBoundingClientRect().top,0,b.offsetHeight-V)); }
+function zeige(i){ masten.forEach((m,k)=>m.classList.toggle('vorn',k===i));
+  $$('.kopf a[href^="#"]').forEach(a=>{ if(a.hash==='#'+masten[i].id) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current') }); }
+function optik(i,j){ const m=masten[Math.max(i,j)]; const von=klickVon??(liegend?(j>i?1:0):+(m.dataset.von??.5));
+  return {von,staffel:.52,P:liegend?V*1.25:Math.max(B,V)*1.05,ox:B/2,oy:V/2,zurueck:(liegend?V*.1:B*.085),neigung:(liegend?-5:-4)*RAD}; }
+
+function beginne(){
+  let a,b,t; if(tgt>ruhe){ a=ruhe; b=tgt-ruhe<=1?ruhe+1:Math.floor(tgt+1e-6); t=0; } else { b=ruhe; a=ruhe-tgt<=1?ruhe-1:Math.ceil(tgt-1e-6); t=1; }
+  const A=satz(a),Z=satz(b); A.richte(a===ruhe?versatz(a):blaetter[a].offsetHeight-V); Z.richte(b===ruhe?versatz(b):0);
+  for(const [i,s] of saetze) s.el.style.display=i===a||i===b?'':'none';
+  A.el.className='satz alt'; Z.el.className='satz neu'; [...A.seiten,...Z.seiten].forEach(q=>q.a=null);
+  dreh={a,b,t,v:0,A,Z,o:optik(a,b),von:ruhe}; Object.assign(werk,{g:grenzen,quer:liegend,b:B,h:V});
+  if(!liegend&&b-a===1&&tgt<ruhe) dreh.o.von=1-dreh.o.von;
+}
+function takt(jetzt){
+  lauf=0; const dt=Math.min(.034,(jetzt-tAlt)/1000||.016); tAlt=jetzt; let weiter=false;
+  if(H.dataset.halt!==undefined&&H.classList.contains('dreht')) return halteAn(+H.dataset.halt);
+  if(H.classList.contains('dreht')){
+    const p=stand(scrollY), still=jetzt-letzte>120;
+    if(still) tgt=richt>0?Math.ceil(p-.03):Math.floor(p+.03); else { tgt=richt>0?Math.max(tgt,p):Math.min(tgt,p); if(Math.abs(tgt-p)>1) tgt=p; weiter=true; }
+    if(!dreh&&Math.abs(tgt-ruhe)>.004) beginne();
+    if(dreh){ const d=dreh, z=d.b-d.a===1?klemm(tgt-d.a):(tgt>=d.b?1:tgt<=d.a?0:richt>0?1:0), eilt=tgt<d.a||tgt>d.b, om=eilt?11:7.5;
+      d.v=klemm(d.v+(om*om*(z-d.t)-2*om*d.v)*dt,-1.9,1.9); d.t+=d.v*dt;
+      stelle(werk,d.A,d.Z,klemm(d.t),d.o); tafel.classList.add('an'); zeige(z>.5?d.b:d.a);
+      if((z===0||z===1)&&Math.abs(d.t-z)<.003&&Math.abs(d.v)<.05){ ruhe=z?d.b:d.a; dreh=null; klickVon=null; tafel.classList.remove('an'); zeige(ruhe); vorheizen(); }
+      weiter=true; }
+  }
+  for(const [el,l] of kleine) weiter=kleinerTakt(el,l,dt)||weiter;
+  if(weiter) an();
+}
+function an(){ if(!lauf) lauf=requestAnimationFrame(takt); }
+/* Prüfhaken: <html data-halt="0.5"> hält die Tafel zwischen zwei Plakaten an */
+function halteAn(p){ const a=Math.min(Math.floor(p),masten.length-2); tgt=a+1; ruhe=a; if(!dreh||dreh.a!==a) beginne(); dreh.A.richte(blaetter[a].offsetHeight-V); dreh.Z.richte(0); stelle(werk,dreh.A,dreh.Z,p-a,dreh.o); tafel.classList.add('an'); }
+
+/* Die Nachbarn liegen in Ruhe fertig gedruckt hinter dem Original */
+let heiz=0;
+function vorheizen(){ clearTimeout(heiz); heiz=setTimeout(()=>{ if(dreh||!H.classList.contains('dreht')) return;
+  for(const i of [ruhe+1,ruhe,ruhe-1]) if(blaetter[i]){ const neu=!saetze.has(i), s=satz(i); s.el.style.display=''; if(!neu) s.seiten.forEach(q=>{ q.a=null; q.el.style.transform=`translate(${liegend?0:q.x}px,${liegend?q.x:0}px)`; }); s.richte(i<ruhe?blaetter[i].offsetHeight-V:0); }
+  for(const [i,s] of saetze) if(Math.abs(i-ruhe)>2){ s.el.remove(); saetze.delete(i); }
+},180); }
+function verwerfen(i){ const s=saetze.get(i); if(s&&!(dreh&&(dreh.a===i||dreh.b===i))){ s.el.remove(); saetze.delete(i); vorheizen(); } }
+
+/* ---- Kleine Wender: ein Tag, ein Coach, die Preise --------------------------- */
+const kleine=new Map();
+function wende(el,auf,{n=2,von=0,quer=liegend}={}){
+  const vs=$(':scope>.vs',el), rs=$(':scope>.rs',el), nr=masten.indexOf(el.closest('.mast'));
+  if(el.classList.contains('auf')===auf&&!kleine.has(el)) return;
+  if(!H.classList.contains('dreht')){ el.classList.toggle('auf',auf); return; }
+  let l=kleine.get(el);
+  if(!l){
+    const war=el.classList.contains('auf'), alt=el.offsetHeight; el.classList.toggle('auf',auf);
+    const b=el.offsetWidth,h=Math.max(alt,el.offsetHeight), L=quer?h:b, g=Array.from({length:n+1},(_,i)=>Math.round(i*L/n)); g[n]=L;
+    const w=document.createElement('div'); w.className='werk klein'; w.setAttribute('aria-hidden','true'); w.inert=true; w.style.height=h+'px';
+    const schacht=document.createElement('i'); schacht.className='schacht'; w.append(schacht);
+    const A=abzug(vs,w,g,quer,b,h), Z=abzug(rs,w,g,quer,b,h); A.el.classList.add('alt'); Z.el.classList.add('neu'); el.append(w);
+    l={w:{g,quer,b,h,schacht},el:w,A,Z,t:war?1:0,v:0,nr}; kleine.set(el,l);
+  } else el.classList.toggle('auf',auf);
+  const r=el.getBoundingClientRect(); l.z=auf?1:0; l.o={von,staffel:n>1?.38:0,P:Math.max(B,V)*1.05,ox:B/2-r.left,oy:K+V/2-r.top,zurueck:0};
+  stelle(l.w,l.A,l.Z,l.t,l.o); an();
+}
+function kleinerTakt(el,l,dt){ const om=7; l.v=klemm(l.v+(om*om*(l.z-l.t)-2*om*l.v)*dt,-2.2,2.2); l.t+=l.v*dt;
+  if(Math.abs(l.t-l.z)<.004&&Math.abs(l.v)<.06){ l.el.remove(); kleine.delete(el); verwerfen(l.nr); return false; }
+  stelle(l.w,l.A,l.Z,klemm(l.t),l.o); return true; }
+
+/* ---- Wochenplan ---------------------------------------------------------------- */
+const el=(t,k,x)=>{const e=document.createElement(t); if(k) e.className=k; if(x!=null) e.textContent=x; return e};
+function planZeichnen(P){
+  const ort=$('#tage'), tage=[]; for(let i=0;i<7;i++) tage.push(new Date(P.von.getFullYear(),P.von.getMonth(),P.von.getDate()+i));
+  const lang=d=>new Intl.DateTimeFormat('de-AT',{day:'numeric',month:'long'}).format(d);
+  ort.replaceChildren(...tage.map((d,i)=>{
+    const t=P.termine.filter(e=>e.datum.toDateString()===d.toDateString()), li=el('li','tag'+(t.length?'':' frei')+(i?'':' bald')), vs=el('div','vs'), rs=el('div','rs');
+    const h=el('h3'); h.setAttribute('aria-label',TAGE[(d.getDay()+6)%7]+', '+lang(d)); h.append(el('span','wt',TAGE[(d.getDay()+6)%7]));
+    const z=el('span','zahl f'); z.dataset.f=''; z.append(el('span','',d.getDate())); h.append(z); vs.append(h);
+    if(t.length){ const ul=el('ul','kurse'); t.forEach(e=>{ const l=el('li'), k=el('button','kurs'); k.type='button'; k.append(el('b','',e.zeit),el('span','',e.name)); k.setAttribute('aria-expanded','false');
+        k.addEventListener('click',()=>{ detail(rs,e,li,k); k.setAttribute('aria-expanded','true'); wende(li,true,{n:liegend?tagLamellen(li):2}); setTimeout(()=>$('.zu',rs).focus({preventScroll:true}),60); }); l.append(k); ul.append(l); }); vs.append(ul); }
+    else vs.append(el('p','kurse keine','Keine Kurse'));
+    li.append(vs,rs); return li; }));
+  const s=$('#stand');
+  s.textContent=P.live?`${lang(P.von)} bis ${lang(P.bis)}, direkt aus dem Buchungssystem. Tipp einen Kurs an, dann steht dort, was dich erwartet.`
+    :'Letzter bekannter Stand, das Buchungssystem antwortet gerade nicht. Aktuelle Zeiten unter ';
+  if(!P.live){ const a=el('a','','+43 676 8227 7302'); a.href='tel:+4367682277302'; s.append(a); }
+}
+const tagLamellen=li=>klemm(Math.round(li.offsetHeight/(V/N)),2,6);
+function detail(rs,e,li,k){
+  const i=kursInfo(e.name), p=e.plaetze||(i&&i.plaetze);
+  const auf=el('a','knopf','Probetraining'); auf.href='mailto:office@trojanperformance.at?subject='+encodeURIComponent(`Probetraining ${e.name}, ${TAGE[e.tag]} ${e.zeit}`);
+  const zu=el('button','zu','Zurück zum Tag'); zu.type='button';
+  const schliessen=()=>{ k.setAttribute('aria-expanded','false'); wende(li,false,{n:liegend?tagLamellen(li):2}); setTimeout(()=>k.focus({preventScroll:true}),60); };
+  zu.addEventListener('click',schliessen); rs.onkeydown=v=>{ if(v.key==='Escape') schliessen(); };
+  rs.replaceChildren(el('h4','',e.name),el('p','wann',`${TAGE[e.tag]}, ${e.zeit}–${e.ende}`),el('p','',`${e.dauer} Minuten${p?`, ${p} Plätze`:''}`),...(i?[el('p','',i.text)]:[]),auf,zu);
+}
+
+/* ---- Los ------------------------------------------------------------------------- */
+function einrichten(){
+  H.classList.toggle('dreht',!ruhig.matches);
+  for(const [e,l] of kleine) l.el.remove(); kleine.clear(); dreh=null; tafel.classList.remove('an');
+  messen(); ruhe=tgt=ruhig.matches?0:Math.round(stand(scrollY)); zeige(ruhe); vorheizen();
+}
+addEventListener('scroll',()=>{ const y=scrollY,d=y-yAlt; yAlt=y; if(!d) return;
+  if(Math.sign(d)!==richt){ stau+=Math.abs(d); if(stau>14){ richt=Math.sign(d); stau=0; } } else stau=0;
+  letzte=performance.now(); an(); },{passive:true});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ if(e.clientX) klickVon=klemm(e.clientX/B); }));
+// Mit der Tabulatortaste auf ein verdecktes Plakat: dorthin rollen, die Tafel dreht nach
+addEventListener('focusin',e=>{ const m=e.target.closest?.('.mast'), i=masten.indexOf(m); if(i<0||!H.classList.contains('dreht')||i===(dreh?(tgt>dreh.a?dreh.b:dreh.a):ruhe)) return;
+  const r=e.target.getBoundingClientRect(), b=blaetter[i]; scrollTo(0,zonen[i]+(i?weg:0)+klemm(r.top-b.getBoundingClientRect().top-V/2,0,b.offsetHeight-V)); });
+let uhr=0; const neu=()=>{ clearTimeout(uhr); uhr=setTimeout(()=>{ const i=ruhe; einrichten(); if(i!==ruhe&&H.classList.contains('dreht')) scrollTo(0,zonen[i]+(i?weg:0)); },160); };
+let altB=innerWidth,altH=innerHeight; addEventListener('resize',()=>{ if(innerWidth===altB&&(innerHeight===altH||schmal.matches&&Math.abs(innerHeight-altH)<160)) return; altB=innerWidth; altH=innerHeight; neu(); });
+ruhig.addEventListener('change',neu);
+(async()=>{
+  await Promise.race([document.fonts.load('900 40px "Archivo Wdth"'),new Promise(r=>setTimeout(r,2500))]);
+  einrichten(); H.dataset.bereit='';
+  planZeichnen(await ladePlan()); einrichten();
+  document.fonts.ready.then(()=>an());
+})();
+</script>
+</body>
+</html>

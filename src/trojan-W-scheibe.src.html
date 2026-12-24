@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trojan Performance, Klagenfurt: Keiner hebt allein</title>
+<meta name="description" content="Performance Center in Klagenfurt und offizieller HYROX Training Club. Sieben Tage die Woche, in jeder Einheit ein Coach mit dir auf der Fläche. Probetraining 15 €.">
+<meta name="theme-color" content="#d5001c">
+<link rel="preload" href="../assets/fonts/anybody-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/scheibe/ring.webp" as="image" type="image/webp">
+<script>
+/* Vor dem ersten Bild entscheiden, welche Fassung gebaut wird: „live" (gerendert,
+   Räume liegen übereinander) oder „still" (gestapelt, mit vorgerechneten Bildern).
+   Später umzuschalten hiesse, dem Leser den Boden unter den Füssen zu verschieben. */
+(function(){var h=document.documentElement;h.classList.add('js');
+ try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.createElement('canvas').getContext('webgl2'))h.classList.add('live')}catch(_){}
+})();
+</script>
+<style>
+@font-face{font-family:'Anybody';src:url('../assets/fonts/anybody-var.woff2') format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('../assets/fonts/instrument-sans-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
+
+/* ── Farben: der Code der Wettkampfscheiben ─ 25 rot, 20 blau, 15 gelb, 10 grün ── */
+:root{
+  --rot:#d5001c; --rot-h:#e01026; --rot-t:#a80014;
+  --blau:#0a47d1; --blau-h:#1558ea; --blau-t:#06329c;
+  --gelb:#ffc700; --gelb-h:#ffd429; --gelb-t:#eba900;
+  --gruen:#00803a; --gruen-h:#008740; --gruen-t:#005c28;
+  --weiss:#e4e3df; --weiss-h:#f4f3f0; --weiss-t:#c4c3be;
+  --schwarz:#0c0c0d;
+  --rand:clamp(20px,4.4vw,84px);
+  --zahl:'Anybody',Impact,'Arial Black',sans-serif;
+  --text:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--rot)}
+body{font:500 17px/1.45 var(--text);color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul,ol{list-style:none;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+::selection{background:#fff;color:#000}
+.sprung{position:fixed;left:var(--rand);top:-90px;z-index:60;background:#fff;color:#000;padding:13px 20px;border-radius:99px;font-weight:700}
+.sprung:focus{top:14px}
+
+/* ── Räume ─────────────────────────────────────────────────────────────────────
+   Jeder Raum ist eine Farbe. Still: schlicht untereinander. Live: der nächste
+   Raum liegt schon deckungsgleich über dem alten und wird freigelegt, während
+   eine Scheibe darüber hinweggeht. Zwei ineinandergesteckte sticky-Kästen
+   halten ihn am Anfang (.blatt) und am Ende (.halt) fest — ohne ein Scrollbild
+   abzufangen.  --vor/--nach: Weg der Übergänge, --stand: Zusatzhalt.          */
+.raum{position:relative}
+.blatt{position:relative;min-height:100vh;min-height:100svh;background:var(--g)}
+.grund{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 68% 30%,var(--gh),transparent 62%),
+  radial-gradient(150% 120% at 50% 40%,transparent 45%,var(--gt) 118%),var(--g)}
+.rot{--g:var(--rot);--gh:var(--rot-h);--gt:var(--rot-t)}
+.blau{--g:var(--blau);--gh:var(--blau-h);--gt:var(--blau-t)}
+.gelb{--g:var(--gelb);--gh:var(--gelb-h);--gt:var(--gelb-t);color:var(--schwarz)}
+.gruen{--g:var(--gruen);--gh:var(--gruen-h);--gt:var(--gruen-t)}
+.weiss{--g:var(--weiss);--gh:var(--weiss-h);--gt:var(--weiss-t);color:var(--schwarz)}
+.marke{position:absolute;top:0;height:1px;width:1px}
+
+.live .raum{--vor:0svh;--stand:0svh;--nach:0svh}
+.live .raum::after{content:'';display:block;height:var(--nach)}
+.live .halt{position:sticky;top:calc(100lvh - var(--h,100lvh) - var(--vor) - var(--stand))}
+.live .halt::after{content:'';display:block;height:calc(var(--vor) + var(--stand))}
+.live .blatt{position:sticky;top:0;min-height:100lvh}
+.live .grund{position:sticky;top:0;inset:auto;height:100lvh;margin-bottom:-100lvh}
+.live .raum+.raum{margin-top:calc(-1*(var(--vor) + 100lvh))}
+.live .marke{top:calc(var(--vor) + 2px)}
+.live .rot{--nach:180svh}
+.live .blau{--vor:180svh;--nach:170svh}
+.live .gelb{--vor:170svh;--stand:120svh;--nach:150svh}
+.live .gruen{--vor:150svh;--stand:70svh;--nach:170svh}
+.live .weiss{--vor:170svh;--stand:10svh}
+.live .verdeckt{visibility:hidden}
+
+#buehne{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:10;pointer-events:none;display:none}
+.live #buehne{display:block}
+.vorn{position:relative;z-index:20}
+
+/* ── Kopf: liegt unter der Leinwand, die Scheibe rollt auch über ihn ──────── */
+#kopf{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);
+  padding:max(14px,env(safe-area-inset-top)) var(--rand) 0;color:#fff;font-weight:600;font-size:16px}
+#kopf .logo{display:flex;align-items:center;min-height:48px;margin-right:auto}
+#kopf .logo img{height:31px;width:auto;filter:brightness(0) invert(1)}
+#kopf nav{display:flex;gap:clamp(14px,2vw,34px)}
+#kopf nav a{min-height:48px;display:flex;align-items:center;text-decoration:none}
+#kopf nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+[data-raum="2"] #kopf,[data-raum="4"] #kopf{color:#000}
+[data-raum="2"] #kopf .logo img,[data-raum="4"] #kopf .logo img{filter:brightness(0)}
+html:not(.live) #kopf{position:absolute}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border-radius:99px;
+  background:#fff;color:#000;text-decoration:none;font:800 17px/1 var(--zahl);font-stretch:118%;letter-spacing:-.01em;
+  transition:transform .35s cubic-bezier(.2,.9,.2,1),background .2s,color .2s}
+.knopf:hover{background:#000;color:#fff}
+.knopf:active{transform:scale(.965)}
+.knopf.klein{min-height:48px;padding:0 22px;font-size:14.5px}
+.gelb .knopf,.weiss .knopf,[data-raum="2"] #kopf .knopf,[data-raum="4"] #kopf .knopf{background:#000;color:#fff}
+.gelb .knopf:hover,.weiss .knopf:hover,[data-raum="2"] #kopf .knopf:hover,[data-raum="4"] #kopf .knopf:hover{background:#fff;color:#000}
+.weg{display:inline-flex;align-items:center;gap:10px;min-height:60px;font-weight:700;text-decoration:none}
+.weg span{border-bottom:3px solid currentColor;padding-bottom:3px}
+.weg:hover span{border-color:transparent}
+
+.riese{font:900 100px/.84 var(--zahl);font-stretch:150%;letter-spacing:-.045em;margin-left:-.045em;text-wrap:balance}
+.gross{font:700 22px/1.3 var(--text);letter-spacing:-.01em}
+
+/* ── Rot: die Ansage ──────────────────────────────────────────────────────── */
+.ansage{position:relative;height:100vh;height:100svh;min-height:560px;padding:104px var(--rand) clamp(28px,5svh,56px);display:flex;flex-direction:column}
+.ansage .riese{font-size:min(11.6vw,24.5svh);margin-top:auto}
+.ansage .riese span{display:block}
+.ansage .fuss{margin-top:clamp(24px,5svh,54px);max-width:24.5em}
+.ansage .fuss p+p{margin-top:8px}
+.ansage .taten{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:26px;align-items:center}
+.hyrox{font-weight:500}
+
+/* ── Blau: die Woche ──────────────────────────────────────────────────────── */
+.woche{position:relative;padding:clamp(120px,19svh,190px) var(--rand) 24svh}
+.woche .riese{font-size:min(8.6vw,17.5svh)}
+.woche .stand{margin-top:28px;max-width:30em;min-height:2.9em}
+.woche .stand a{font-weight:700;white-space:nowrap}
+.plan{margin-top:clamp(40px,8svh,80px);width:min(100%,calc(100vw - 2*var(--rand) - 72svh))}
+.tag{display:grid;grid-template-columns:minmax(120px,24%) 1fr;border-top:4px solid #fff;padding:10px 0 34px}
+.tag h3{font:900 clamp(34px,3.4vw,56px)/1 var(--zahl);font-stretch:130%;letter-spacing:-.04em;padding-top:10px}
+.tag h3 small{display:block;font:600 17px/1.2 var(--text);letter-spacing:0;margin-top:8px}
+.kurs{display:grid;grid-template-columns:4.1em 1fr 22px;align-items:center;gap:0 .55em;width:100%;min-height:54px;text-align:left;
+  font:700 clamp(20px,1.9vw,28px)/1.08 var(--zahl);font-stretch:112%;letter-spacing:-.02em;padding:9px 0}
+.kurs time{font-feature-settings:'tnum';font-weight:500}
+.kurs i{position:relative;width:20px;height:20px}
+.kurs i::before,.kurs i::after{content:'';position:absolute;left:0;right:0;top:8.5px;height:3px;background:currentColor;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.kurs i::after{transform:rotate(90deg)}
+.kurs[aria-expanded=true] i::before{transform:rotate(180deg)}
+.kurs[aria-expanded=true] i::after{transform:rotate(180deg)}
+.kurs:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.tag li+li{border-top:1px solid rgba(255,255,255,.42)}
+.info{padding:2px 40px 22px 0;font-size:17px;max-width:38em}
+.info b{display:block;margin-bottom:6px}
+.info a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* ── Gelb: der Preis ──────────────────────────────────────────────────────── */
+.preis{position:relative;height:100vh;height:100svh;min-height:560px;padding:96px var(--rand) clamp(28px,6svh,64px);display:flex;flex-direction:column}
+.preis .riese{font-size:min(23.5vw,46svh);line-height:.8;white-space:nowrap;letter-spacing:-.055em}
+.preis h2 small{display:block;font:900 min(5.1vw,9.4svh)/.95 var(--zahl);font-stretch:140%;letter-spacing:-.04em;margin:.42em 0 0 .06em}
+.preis .fuss{margin-top:auto;max-width:25em}
+.mehr{position:relative;padding:8svh var(--rand) 16svh}
+.mehr details{border-top:5px solid #000}
+.mehr summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:92px;cursor:pointer;list-style:none;
+  font:800 clamp(21px,2.5vw,38px)/1.05 var(--zahl);font-stretch:122%;letter-spacing:-.03em}
+.mehr summary::-webkit-details-marker{display:none}
+.mehr summary svg{flex:none;width:34px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.mehr [open] summary svg{transform:rotate(135deg)}
+.tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px clamp(28px,4vw,70px);padding:14px 0 30px}
+.tafel h3{font:800 20px/1.2 var(--zahl);font-stretch:118%;padding-bottom:12px}
+.tafel table{width:100%;border-collapse:collapse;font-size:17px}
+.tafel td,.tafel th{padding:11px 10px 11px 0;border-top:1px solid rgba(0,0,0,.4);text-align:left;vertical-align:top;font-weight:500;font-feature-settings:'tnum'}
+.tafel th{font-weight:700}
+.tafel td:last-child{text-align:right;padding-right:0}
+.tafel thead th{font-weight:500;border:0;padding-top:0}
+.tafel thead th:last-child{text-align:right;padding-right:0}
+
+/* ── Grün: der Grund ──────────────────────────────────────────────────────── */
+.grund-text{position:relative;padding:clamp(92px,14svh,140px) var(--rand) 0}
+.grund-text .riese{font-size:min(7.1vw,14svh)}
+.reihe{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.reihe figure{position:relative;flex:none}
+.reihe img{height:min(58svh,42vw);width:auto}
+.reihe figure+figure{margin-left:max(-7.4svh,-5.4vw)}
+.reihe figcaption{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:900 min(2.5vw,4.6svh)/1 var(--zahl);font-stretch:135%;letter-spacing:-.04em}
+.sockel{position:relative;background:var(--gruen-t);padding:clamp(40px,8svh,84px) var(--rand) clamp(46px,9svh,96px)}
+.sockel p{font:700 clamp(24px,3vw,46px)/1.16 var(--text);letter-spacing:-.025em;max-width:25em;text-wrap:pretty}
+.sockel p+p{font-size:clamp(17px,1.35vw,20px);font-weight:500;letter-spacing:0;line-height:1.45;margin-top:22px;max-width:32em}
+.live .gruen .blatt{min-height:calc(var(--vh-v,150svh) + 40svh)}
+.live .vorn{position:absolute;left:0;right:0;top:calc(var(--vor) + var(--stand))}
+.live .reihe{height:100svh}
+
+/* ── Weiss: Probetraining und Fuss ───────────────────────────────────────── */
+.probe{position:relative;height:100vh;height:100svh;min-height:600px;padding:clamp(92px,13svh,130px) var(--rand) clamp(28px,6svh,60px);display:flex;flex-direction:column}
+.probe .riese{font-size:min(8.3vw,16.5svh)}
+.probe .fuss{margin-top:auto;max-width:27em}
+.probe .fuss p+p{margin-top:10px}
+.probe .taten{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;align-items:center}
+footer{position:relative;background:var(--schwarz);color:#fff;padding:64px var(--rand) 34px}
+.ff{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px 40px}
+.ff .logo{height:34px;width:auto;filter:brightness(0) invert(1);margin-bottom:18px}
+.ff p{max-width:27em}
+.ff li a,.ff li span{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.ff li a:hover{text-decoration:underline;text-underline-offset:5px}
+.recht{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;margin-top:44px;border-top:1px solid #4a4a4c;padding-top:16px;font-size:15px}
+.recht a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+
+/* ── Stille Fassung: dieselben Scheiben, vorgerechnet ─────────────────────── */
+.stand-bild{position:absolute;pointer-events:none;user-select:none}
+.live .stand-bild{display:none}
+
+/* ── Telefon: eigene Komposition ──────────────────────────────────────────── */
+@media (max-width:700px),(max-aspect-ratio:4/5){
+  body{font-size:16.5px}
+  #kopf nav{display:none}
+  #kopf .logo img{height:27px}
+  .ansage{padding-top:92px;padding-bottom:22px}
+  .ansage .riese{margin-top:0;font-size:min(20.4vw,12svh)}
+  .ansage .fuss{margin-top:auto;max-width:none}
+  .ansage .taten{margin-top:16px;gap:2px 24px}
+  .woche{padding-top:14svh}
+  .woche .riese{font-size:min(16vw,10svh)}
+  .plan{width:100%}
+  .tag{display:block;padding:8px 0 26px}
+  .tag h3{display:flex;justify-content:space-between;align-items:baseline;font-size:38px;padding:6px 0 10px}
+  .tag h3 small{margin:0}
+  .kurs{font-size:20px;min-height:56px;grid-template-columns:3.6em 1fr 20px}
+  .info{padding-right:0}
+  .preis{padding-top:12svh}
+  .preis .riese{font-size:min(26.4vw,17svh)}
+  .preis h2 small{font-size:min(9vw,5.4svh);line-height:1}
+  .preis .fuss{margin-top:22px}
+  .grund-text{padding-top:11svh}
+  .grund-text .riese{font-size:min(12.6vw,7.6svh)}
+  .probe .riese{font-size:min(12.9vw,8svh)}
+  .ff{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<canvas id="buehne" aria-hidden="true"></canvas>
+
+<header id="kopf">
+  <a class="logo" href="#inhalt"><img src="__LOGO__" alt="Trojan Performance" width="451" height="123"></a>
+  <nav aria-label="Seite"><a href="#woche">Woche</a><a href="#preis">Preis</a><a href="#coaches">Coaches</a></nav>
+  <a class="knopf klein" href="#probetraining">Probetraining</a>
+</header>
+
+<main id="inhalt">
+
+<section class="raum rot" aria-labelledby="h-rot">
+  <div class="halt"><div class="blatt"><div class="grund"></div>
+    <div class="ansage">
+      <h1 class="riese" id="h-rot"><span>Keiner</span> <span>hebt</span> <span>allein.</span></h1>
+      <div class="fuss">
+        <p class="gross">Sieben Tage die Woche, in jeder Einheit ein Coach mit dir auf der Fläche.</p>
+        <p class="hyrox">Offizieller HYROX Training Club</p>
+        <div class="taten">
+          <a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a>
+          <a class="weg" href="#woche"><span>Diese Woche</span></a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="raum blau" aria-labelledby="h-blau">
+  <span class="marke" id="woche"></span>
+  <div class="halt"><div class="blatt"><div class="grund"></div>
+    <div class="woche">
+      <h2 class="riese" id="h-blau">Wann<br>kannst du?</h2>
+      <p class="stand" id="stand">Die nächsten sieben Tage, direkt aus dem Buchungssystem.</p>
+      <ol class="plan" id="plan" aria-busy="true"></ol>
+      <noscript><p class="gross">Den Plan für diese Woche sagen wir dir am Telefon: <a href="tel:+4367682277302">+43 676 8227 7302</a></p></noscript>
+    </div>
+  </div></div>
+</section>
+
+<section class="raum gelb" aria-labelledby="h-gelb">
+  <span class="marke" id="preis"></span>
+  <div class="halt"><div class="blatt"><div class="grund"></div>
+    <div class="preis">
+      <h2 id="h-gelb"><span class="riese" style="display:block">150 €</span><small>im Monat.<br>Drei Mal die Woche.</small></h2>
+      <div class="fuss">
+        <p class="gross">Keine Einschreibgebühr.</p>
+        <p style="margin-top:8px">Wenn du neu anfängst, empfehlen wir drei Einheiten pro Woche: zwei für die Kraft, eine für die Ausdauer.</p>
+      </div>
+    </div>
+    <div class="mehr">
+      <details>
+        <summary>Andere Rhythmen, Laufzeiten und Einzelpreise <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3v28M3 17h28" stroke="currentColor" stroke-width="6"/></svg></summary>
+        <div class="tafel">
+          <div><h3>Pro Monat</h3>
+            <table><thead><tr><th scope="col">Bindung</th><th scope="col">1 Mon.</th><th scope="col">6 Mon.</th><th scope="col">12 Mon.</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2× pro Woche</th><td>130 €</td><td>120 €</td><td>110 €</td></tr>
+              <tr><th scope="row">3× pro Woche</th><td>150 €</td><td>140 €</td><td>130 €</td></tr>
+              <tr><th scope="row">6× pro Woche</th><td>170 €</td><td>160 €</td><td>150 €</td></tr>
+            </tbody></table>
+          </div>
+          <div><h3>Ohne Bindung</h3>
+            <table><tbody>
+              <tr><th scope="row">Probetraining</th><td>15 €</td></tr>
+              <tr><th scope="row">Drop-in</th><td>25 €</td></tr>
+              <tr><th scope="row">10er-Block, ein Jahr gültig</th><td>200 €</td></tr>
+              <tr><th scope="row">Personal Training</th><td>100 €</td></tr>
+              <tr><th scope="row">Open Gym, täglich 06:00–22:00</th><td>60 € im Monat</td></tr>
+            </tbody></table>
+          </div>
+          <div><h3>Vertrag</h3>
+            <table><tbody>
+              <tr><th scope="row">Pause</th><td>bei 6 Monaten einmal, bei 12 zweimal, je bis 4 Wochen</td></tr>
+              <tr><th scope="row">Übertragung</th><td>bei triftigem Grund möglich</td></tr>
+              <tr><th scope="row">SVS</th><td>100 € zurück, für jeden Tarif ausser Open Gym</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div></div>
+</section>
+
+<section class="raum gruen" aria-labelledby="h-gruen">
+  <span class="marke" id="coaches"></span>
+  <div class="halt"><div class="blatt"><div class="grund"></div>
+    <div class="grund-text"><h2 class="riese" id="h-gruen">In jedem Kurs steht ein Coach.</h2></div>
+  </div></div>
+  <div class="vorn" id="vorn">
+    <div class="reihe" id="reihe">
+      <figure><img src="../assets/frei/coachmike.webp" alt="Mike, Coach und Gründer" width="536" height="720" loading="lazy"><figcaption>Mike</figcaption></figure>
+      <figure><img src="../assets/frei/coachdominik.webp" alt="Dominik, Coach und Gründer" width="443" height="720" loading="lazy"><figcaption>Dominik</figcaption></figure>
+      <figure><img src="../assets/frei/coachdiego.webp" alt="Diego, Coach" width="537" height="720" loading="lazy"><figcaption>Diego</figcaption></figure>
+      <figure><img src="../assets/frei/coachbenni.webp" alt="Benni, Coach" width="480" height="720" loading="lazy"><figcaption>Benni</figcaption></figure>
+    </div>
+    <div class="sockel">
+      <p>Die kleinsten Kurse sind bei 12 Leuten voll, die meisten bei 16. Der Coach korrigiert dich, er sagt nicht nur an.</p>
+      <p>75 Minuten pro Einheit, dazu ein eigener Kraftaufbauplan. Mike und Dominik sind Brüder und haben das Gym 2017 gegründet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="raum weiss" aria-labelledby="h-weiss">
+  <span class="marke" id="probetraining"></span>
+  <div class="halt"><div class="blatt"><div class="grund"></div>
+    <div class="probe">
+      <h2 class="riese" id="h-weiss">Einmal<br>mittrainieren.</h2>
+      <div class="fuss">
+        <p class="gross">Eine Einheit, ein Coach, 75 Minuten: 15 €. Vorkenntnisse brauchst du keine.</p>
+        <p>Handtuch, Trinkflasche, Hallenschuhe mit sauberer Sohle. Mehr braucht es nicht.</p>
+        <div class="taten">
+          <a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a>
+          <a class="weg" href="tel:+4367682277302"><span>+43 676 8227 7302</span></a>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="ff">
+        <div><img class="logo" src="__LOGO__" alt="Trojan Performance" width="451" height="123" loading="lazy">
+          <p>Performance Center in Klagenfurt. Erster offizieller HYROX Training Club in Kärnten.</p></div>
+        <ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Sebastiangasse+1+9020+Klagenfurt" target="_blank" rel="noopener">Sebastiangasse 1, 9020 Klagenfurt</a></li>
+          <li><a href="tel:+4367682277302">+43 676 8227 7302</a></li>
+          <li><a href="mailto:office@trojanperformance.at">office@trojanperformance.at</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.instagram.com/trojan.performance/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/trojanperformanceofficial" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.youtube.com/channel/UChUZebvjDwrWEdOCa86xNiA" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+      <div class="recht"><span>© 2026 Trojan Performance</span><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+    </footer>
+  </div></div>
+</section>
+</main>
+
+<script>
+/*@JS@*/
+</script>
+</body>
+</html>

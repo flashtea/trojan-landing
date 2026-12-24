@@ -11,8 +11,16 @@
 #   __PH_XXX__    assets/o-xxx.jpg       Foto von trojanperformance.at
 #
 # Ziel: <variante>/index.html  ->  saubere URLs ohne .html
+#
+# Ohne Argument werden alle gebaut, mit Argumenten nur die genannten:
+#   ./build.sh arena-ii scheibe
+# Das zweite braucht, wer neben anderen arbeitet — sonst bricht der eigene Lauf
+# an einer fremden, halb geschriebenen Quelle ab.
 set -euo pipefail
 cd "$(dirname "$0")"
+
+# ImageMagick heisst ab Version 7 magick, davor convert.
+command -v magick >/dev/null || magick() { convert "$@"; }
 
 # WebP-Zwillinge erzeugen, wo sie fehlen oder älter als das JPEG sind.
 # Method 6 rechnet länger, komprimiert aber spürbar besser — bei einer Handvoll
@@ -26,7 +34,7 @@ for jpg in assets/*.jpg; do
   fi
 done
 
-python3 - <<'PY'
+python3 - "$@" <<'PY'
 import pathlib, re, sys
 
 # src-Datei -> Verzeichnis, unter dem die Variante ausgeliefert wird
@@ -70,7 +78,24 @@ SEITEN = {
     # schliessen einander aus — eine dritte Fassung, die beides wollte, ist
     # daran gescheitert und wieder weg.
     'trojan-V-abstand.src.html':   'abstand',
+    # neunte Runde: Tiefe, Material, Licht. Die fuenf der engeren Auswahl, neu
+    # gebaut neben den unveraenderten Originalen — der Auftrag steht in
+    # werkzeug/buehne.md.
+    'trojan-C2-arena.src.html':    'arena-ii',     # Foto als Raum, Licht geht an
+    'trojan-A2-matrix.src.html':   'matrix-ii',    # eine Wand aus Stahlstiften
+    'trojan-B2-phalanx.src.html':  'phalanx-ii',   # Prismenwender
+    'trojan-H2-rotstift.src.html': 'rotstift-ii',  # eine einzige Tintenlinie
+    'trojan-T2-puls.src.html':     'puls-ii',      # jeder Schlag geht durch die Seite
+    # ... und vier, die es vorher nicht gab.
+    'trojan-W-scheibe.src.html':   'scheibe',      # Hantelscheiben in Wettkampffarben
+    'trojan-X-horizont.src.html':  'horizont',     # ein Tag ueber den Karawanken
+    'trojan-Y-kreide.src.html':    'kreide',       # Magnesiastaub
+    'trojan-Z-amphora.src.html':   'amphora',      # attische Vase
 }
+
+nur = set(sys.argv[1:])
+if fremd := nur - set(SEITEN.values()):
+    sys.exit(f'Unbekannt: {sorted(fremd)} — bekannt: {sorted(SEITEN.values())}')
 
 FEST = {
     '__LOGO__':  'logo.png',
@@ -103,6 +128,8 @@ def webp_umhuellen(html):
 
 
 for src, ziel in SEITEN.items():
+    if nur and ziel not in nur:
+        continue
     html = pathlib.Path('src', src).read_text(encoding='utf-8')
 
     for name in sorted(set(re.findall(r'__PH_([A-Z0-9]+)__', html))):
