@@ -241,8 +241,8 @@ Regeln dieser Runde:
 3. Hinter und durch Text bewegt sich nichts. Eine kurze Bewegung beim Laden, kein gekapertes Scrollen.
 4. Fließtext ab 18 px, Nebentext ab 16 px (nur die Daten in der Tagesleiste am Handy: 14,5 px), Kontrast mindestens 4,9 : 1.
 
-Geprüft wurde auch blind: Unbeteiligte sahen nur den ersten Bildschirm und sollten sagen,
-worum es geht. Ein erster Stand von `wandbild` mit freigestellter Athletin und gemaltem
+Geprüft wurde auch blind, mit KI-Prüfern ohne Vorwissen, nicht mit echten Besuchern: Sie sahen
+nur den ersten Bildschirm und sollten sagen, worum es geht. Ein erster Stand von `wandbild` mit freigestellter Athletin und gemaltem
 Strich fiel dabei durch („aufgeklebt") und wurde durch das echte Wandbild ersetzt.
 
 Die größeren Fotos in `assets/zehn/` stammen von trojanperformance.at.
