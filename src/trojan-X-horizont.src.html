@@ -13,7 +13,7 @@
 @font-face{font-family:Lese;src:url('../assets/fonts/newsreader-text.woff2') format('woff2');font-weight:400 560;font-display:swap}
 /* Zwei Tinten: hell für Nacht und Dämmerung, dunkel für den Tag. Welche gilt,
    entscheidet je Block die gemessene Helligkeit des Himmels dahinter. */
-:root{--hell:#f7f3ea;--dunkel:#060d15;--rand:clamp(20px,5.6vw,108px);--fuss:clamp(64px,9svh,84px);--gross:clamp(44px,min(6.5vw,12.5svh),118px);
+:root{--hell:#f7f3ea;--dunkel:#060d15;--rand:clamp(20px,5.6vw,108px);--fuss:clamp(72px,9svh,84px);--gross:clamp(44px,min(6.5vw,12.5svh),118px);
   color-scheme:dark;scroll-padding:96px 0 34svh}
 *{margin:0;padding:0;box-sizing:border-box}
 picture{display:contents}
@@ -72,13 +72,14 @@ h1,h2{font-size:var(--gross);text-wrap:balance}
 .block,.kurse,.satz{position:relative;z-index:1}
 .vorne{z-index:3}
 .pfahl{position:absolute;width:1px;height:1px}
-#anfang{height:178svh}
+#anfang{height:160svh}
 .satz{position:absolute;inset:clamp(92px,17svh,190px) 0 auto}
 .unten{position:absolute;inset:0 0 auto;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--fuss) + 1.6svh);pointer-events:none;opacity:var(--da,1)}
 .unten p{text-shadow:0 0 18px #050a14,0 0 4px #050a1499}
 .unten .klein{margin-top:.5em}
-.tag .block{padding-bottom:9svh}
+.tag .block{padding-bottom:6svh}
 .block .hinweis{margin-top:1em;max-width:36em}
+#mittag{text-wrap:balance;margin-bottom:.9em}
 .wahl{display:flex;flex-wrap:wrap;margin:clamp(20px,3.4svh,36px) 0 0 -12px}
 .wahl button{min-width:52px;min-height:54px;padding:4px 12px;text-align:left;line-height:1.15;font-size:16px;opacity:.86;position:relative}
 .wahl button small{display:block;font-size:15px}
@@ -86,7 +87,7 @@ h1,h2{font-size:var(--gross);text-wrap:balance}
 .wahl button:hover::after{transform:scaleX(.4)}
 .wahl button[aria-pressed=true]{opacity:1;font-weight:560}
 .wahl button[aria-pressed=true]::after{transform:none;border-top-width:2px}
-.kurse li{padding:4svh 0 11svh}
+.kurse li{padding:3svh 0 8svh}
 .kurse li:nth-child(even){padding-left:28%}
 .kurse button{display:block;text-align:left;padding:6px 0}
 .kurse b{display:block;font-size:clamp(92px,15vw,270px);line-height:.86;letter-spacing:-.045em;font-feature-settings:"tnum" 0}
@@ -95,19 +96,26 @@ h1,h2{font-size:var(--gross);text-wrap:balance}
 .kurse button:hover .name{text-decoration-color:currentColor}
 .kurse .weiter{display:block;font-size:clamp(16px,1.15vw,19px);margin-top:.25em}
 
-.woche{padding-top:14svh}
+.woche{padding-top:8svh}
+.woche::after{content:"";display:block;height:var(--halt,0px)}
+/* Passt die Woche ganz ins Bild, bleibt sie fast eine Bildhöhe lang stehen */
+.woche .block{position:sticky;top:clamp(76px,12svh,116px)}
+@media(min-width:901px){.woche .block{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(32px,6vw,110px);align-items:end}
+  .woche h2{font-size:clamp(48px,min(5.6vw,10svh),96px)}.woche .hinweis{margin:0 0 .45em;max-width:30em;justify-self:end}.woche .plan{grid-column:1/-1}}
 .plan{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto auto auto;column-gap:clamp(12px,1.5vw,28px);margin-top:clamp(20px,3.4svh,40px)}
 .tagz{display:grid;grid-row:span 3;grid-template-rows:subgrid}
-.plan .kopfz{font:520 19px/1.25 Lese,Georgia,serif;letter-spacing:0;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,currentColor 55%,transparent)}
+.plan .kopfz{font:520 clamp(19px,1.4vw,24px)/1.25 Lese,Georgia,serif;letter-spacing:0;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,currentColor 55%,transparent)}
 .plan .kopfz small{display:block;font-size:16px;font-weight:400}
 .plan .feld{padding-top:8px;grid-row:2}
 .plan .feld.sp{grid-row:3}
 .plan .leer{padding-top:14px;font-size:16px}
-.plan button{display:block;width:100%;min-height:50px;padding:6px 0;text-align:left;font-size:16px;line-height:1.25;hyphens:auto}
-.plan button b{display:block;font-weight:560;font-size:18px;font-feature-settings:"tnum"}
+.plan button{display:block;width:100%;min-height:50px;padding:6px 0;text-align:left;font-size:clamp(16px,1.18vw,20px);line-height:1.25;hyphens:auto}
+.plan button b{display:block;font-weight:560;font-size:1.12em;font-feature-settings:"tnum"}
 .plan button:hover span{text-decoration:underline;text-underline-offset:.2em}
 
-.preis{padding-top:46svh}
+@media(min-width:901px) and (max-height:660px){:root{--fuss:60px}.woche h2{font-size:46px}.plan{margin-top:14px}.plan .kopfz{padding-bottom:6px}.plan .feld{padding-top:4px}.plan button{min-height:44px;padding:2px 0}}
+
+.preis{padding-top:14svh}
 .preis .zahl{margin-top:.13em}
 .zahl{display:flex;align-items:flex-start;font-size:clamp(168px,29vw,540px);line-height:.78;letter-spacing:-.055em;margin:0 0 .16em -.05em;font-feature-settings:"pnum"}
 .euro{font-size:.34em;line-height:1;margin:.02em 0 0 .16em;letter-spacing:0}
@@ -117,29 +125,30 @@ h1,h2{font-size:var(--gross);text-wrap:balance}
 .knopf.voll{background:var(--hell);color:var(--dunkel);border-color:var(--hell)}
 .knopf.voll:hover{background:#fff}
 .tag-tinte .knopf.voll{background:var(--dunkel);color:var(--hell);border-color:var(--dunkel)}
-.grund{padding-top:62svh}
+.grund{padding-top:30svh}
 .grund .vor,.probe .vor{margin-top:1.2em}
 
-.coaches{height:250svh;margin-top:52svh}
+.coaches{height:215svh;margin-top:36svh}
 .steh{position:sticky;top:0;height:100svh;margin:0;padding:clamp(84px,13svh,140px) var(--rand) 0;z-index:1}
 .steh.vorne{margin-top:-100svh;padding:0;overflow:clip;z-index:3;pointer-events:none}
-.steh h2{font-size:clamp(38px,min(5.2vw,10svh),92px)}
-.gruppe{position:absolute;left:50%;bottom:0;display:flex;align-items:flex-end;justify-content:center;transform:translate(-50%,var(--ab,0%));will-change:transform}
-.gruppe li{position:relative;flex:none;height:min(60svh,40vw);margin:0 -2.2vw}
+.steh h2{position:fixed;left:var(--rand);top:clamp(84px,13svh,140px);font-size:clamp(38px,min(5.2vw,10svh),92px)}
+.gruppe{--gh:min(72svh,45vw);position:fixed;left:50%;bottom:0;display:flex;align-items:flex-end;justify-content:center;opacity:var(--da,1);transition:opacity .6s,visibility .6s;transform:translate(-50%,var(--ab,0%))}
+.gruppe li{position:relative;flex:none;height:var(--gh);margin:0 calc(var(--gh)*-.092)}
 .gruppe img{height:100%;width:auto;display:block;filter:brightness(var(--hl,1))}
-.gruppe li:nth-child(2),.gruppe li:nth-child(4){z-index:1}
-.gruppe span{opacity:var(--name,1);position:absolute;left:50%;top:8.5%;transform:translate(-50%,-100%);padding-bottom:30px;font-size:19px}
-.gruppe span::after{content:"";position:absolute;left:50%;bottom:4px;height:20px;border-left:1px solid}
+.gruppe li:nth-child(even){z-index:1}
+.gruppe li:nth-child(3){z-index:0}
+.gruppe span{opacity:var(--name,1);position:absolute;left:50%;top:10%;transform:translate(-50%,-100%);padding-bottom:28px;font-size:20px}
+.gruppe span::after{content:"";position:absolute;left:50%;bottom:4px;height:18px;border-left:1px solid}
 
-#abend{margin-top:20svh}
-.probe{padding-top:34svh}
+#abend{margin-top:4svh}
+.probe{padding-top:20svh}
 .griffe{display:flex;flex-wrap:wrap;gap:14px;margin-top:2em}
-.fuss{height:176svh}
-.fuss .block{position:absolute;inset:calc(76svh + clamp(80px,13svh,140px)) 0 auto}
+.fuss{--h:142svh;height:var(--h)}
+.fuss .block{position:absolute;inset:calc(var(--h) - 100svh + clamp(80px,13svh,140px)) 0 auto}
 .fuss h2{font-size:min(var(--gross),7.6vw)}
 .fuss h2 br{display:none}
 .fuss .spalten{position:absolute;inset:auto 0 calc(var(--fuss) + 2svh)}
-.spalten{display:grid;grid-template-columns:1.5fr 1.25fr .8fr 1fr;gap:28px;text-shadow:0 0 14px #050a14}
+.spalten{display:grid;grid-template-columns:1.5fr 1.25fr .8fr 1fr;gap:28px;text-shadow:0 0 14px #050a14,0 0 6px #050a14,0 0 2px #050a14}
 .spalten,address{font-style:normal;font-size:17px;line-height:1.55}
 .spalten small{font-size:16px}
 .spalten li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:none}
@@ -147,7 +156,7 @@ h1,h2{font-size:var(--gross);text-wrap:balance}
 .spalten li.still{min-height:44px;display:flex;align-items:center}
 address{padding-top:9px}
 
-dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(640px,100%);max-height:min(88svh,880px);overflow:auto;border:0;background:#f5f1e8;color:#101a24;padding:clamp(26px,4vw,48px);padding-bottom:max(32px,env(safe-area-inset-bottom));border-radius:6px 6px 0 0;color-scheme:light}
+dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(640px,100%);max-width:100%;max-height:min(88svh,880px);overflow:auto;border:0;background:#f5f1e8;color:#101a24;padding:clamp(26px,4vw,48px);padding-bottom:max(32px,env(safe-area-inset-bottom));border-radius:6px 6px 0 0;color-scheme:light}
 dialog::backdrop{background:#04070d99}
 dialog[open]{animation:hoch .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes hoch{from{transform:translateY(40px);opacity:0}}
@@ -163,7 +172,8 @@ dialog table{width:100%;border-collapse:collapse;margin-top:1.4em;font-feature-s
 caption{text-align:left;padding-bottom:.6em}
 dialog th,dialog td{font-weight:400;text-align:right;padding:11px 0;border-top:1px solid #101a2433;white-space:nowrap}
 dialog th:first-child{text-align:left}
-dialog thead th{font-size:15px}
+dialog thead th{font-size:15px;white-space:normal;vertical-align:bottom}
+dialog tr>*+*{padding-left:10px}
 dialog .wir>*{font-weight:560}
 dialog dl{margin-top:1.4em;border-bottom:1px solid #101a2433}
 dialog dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid #101a2433}
@@ -177,29 +187,36 @@ dialog dd{white-space:nowrap}
   .plan .feld,.plan .feld.sp{padding-top:0;grid-column:2}
   .plan .leer{grid-column:2;padding-top:10px}
   .plan button{display:grid;grid-template-columns:3.3em 1fr;align-items:baseline;min-height:44px;padding:9px 0;font-size:17px}
-  .achse,.uhr span{display:none}
-  .stand{grid-template-columns:1fr auto}
+  /* Die Zeitachse liegt am Telefon als Kante über der Leiste */
+  .uhr span{display:none}
+  .stand{grid-template-columns:1fr auto;grid-template-rows:26px auto;row-gap:0;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .achse{grid-row:1;grid-column:1/-1;height:26px}
+  .uhr{align-items:center}
+  .achse em{display:none}
   .spalten{grid-template-columns:1.35fr 1.4fr .7fr .8fr;gap:16px}
   .spalten,address{font-size:16px}
 }
 @media(max-width:700px){
-  :root{--gross:clamp(41px,12.1vw,56px)}
+  .preis{padding-top:10svh}.grund{padding-top:26svh}.coaches{height:175svh;margin-top:30svh}.probe{padding-top:12svh}
+  .woche .block{position:relative;top:auto}
+  .fuss{--h:132svh}
+  :root{--gross:clamp(41px,12.1vw,56px);--fuss:94px}
   .kopf nav .weit{display:none}
   .satz{top:clamp(78px,13svh,124px)}
   .kurse li:nth-child(even){padding-left:0;text-align:right}
   .kurse li:nth-child(even) button{margin-left:auto;text-align:right}
   .kurse b{font-size:clamp(100px,31vw,150px)}
   .zahl{font-size:47vw}
-  .gruppe{width:100vw}
-  .gruppe li{height:min(38svh,80vw);width:24vw;margin:0;display:flex;justify-content:center}
+  /* Zwei vorn, zwei eine Stufe höher: so werden die Gesichter gross genug */
+  .gruppe{--gh:min(50svh,108vw);width:100vw}
+  .gruppe li{width:25vw;margin:0;display:flex;justify-content:center}
   .gruppe img{flex:none}
-  .gruppe li:nth-child(1){left:-1vw}.gruppe li:nth-child(4){left:2vw}
-  .gruppe li:nth-child(1),.gruppe li:nth-child(4){margin-bottom:3.4svh;z-index:0}
-  .gruppe li:nth-child(2),.gruppe li:nth-child(3){z-index:1}
-  .gruppe span{padding-bottom:20px;font-size:17px}.gruppe span::after{height:13px}
+  .gruppe li:nth-child(odd){margin-bottom:7svh}
+  .gruppe li:nth-child(1){left:1vw}.gruppe li:nth-child(4){left:1vw}
+  .gruppe span{padding-bottom:20px;font-size:18px}.gruppe span::after{height:13px}
   .wahl{display:grid;grid-template-columns:repeat(7,1fr);margin:22px 0 0}
   .wahl button{min-width:0;padding:4px 0}.wahl button::after{left:0;right:10px}
-  .wahl button small{font-size:14px}
+  .wahl button small{font-size:15px;letter-spacing:-.01em}
   .fuss h2{font-size:var(--gross)}.fuss h2 br{display:inline}
   .spalten{display:block;line-height:1.4}
   address{padding:0 0 6px}
@@ -209,17 +226,26 @@ dialog dd{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Stille Fassung ohne WebGL: vier Aufnahmen desselben Tages, die vordere Lage am Grat ausgeschnitten */
 .lage{position:fixed;inset:0;height:100lvh;pointer-events:none;z-index:0}
-.lage.davor{z-index:2;-webkit-mask:url('../assets/horizont/grat.webp') 50% 100%/cover;mask:url('../assets/horizont/grat.webp') 50% 100%/cover}
+.lage.davor{z-index:2}
 .lage i{position:absolute;inset:0;background:50% 100%/cover;opacity:0;transition:opacity .9s}
+.lage.davor i{--m:url('../assets/horizont/grat.webp') 50% 100%/cover,linear-gradient(#000 60px,#0000 100px);-webkit-mask:var(--m);mask:var(--m)}
+.lage i:nth-child(3){bottom:-22%} /* zu Mittag steht der Plan im Himmel, darum schaut die Kamera höher */
 .lage i.da{opacity:1}
 .still #bild,.still #vorn{display:none}
-.still [data-tinte]{text-shadow:none}
+.still .stand::after{content:"";position:absolute;z-index:-2;inset:-1svh 0 0;background:linear-gradient(#04080e00,#04080ec8 40%);pointer-events:none}
 
 .unter{pointer-events:none}
 .nb{white-space:nowrap}
+@media(min-width:701px){.schmal{display:none}}
 
 </style>
-<noscript><style>body::before{background:url('../assets/horizont/still-nacht.webp') 50% 100%/cover}.unten{opacity:1}#wahl,.achse,.uhr{display:none}#anfang{height:104svh}.tag{padding-top:6svh}.grund,.coaches,.fuss .block{margin-top:0}</style></noscript>
+<noscript><style>
+body::before{background:url('../assets/horizont/still-nacht.webp') 50% 100%/cover}
+.kopf{position:absolute}.stand,#tag,#abend,#mittag,.preis .knopf,dialog .zu,#kurs{display:none}
+#anfang{height:104svh}.woche,.preis,.grund{padding-top:16svh}.coaches{height:auto;margin-top:10svh}
+.steh{position:relative}.steh.vorne{margin-top:-100svh}.gruppe,.steh h2{position:absolute}
+.probe{padding-top:20svh}.fuss{--h:112svh}
+#preise{display:block;position:relative;z-index:4;max-height:none}</style></noscript>
 </head>
 <body>
 <a class="sprung" href="#woche">Zum Wochenplan</a>
@@ -234,7 +260,7 @@ dialog dd{white-space:nowrap}
 
 <main>
 <section class="szene" id="anfang" data-szene="anfang">
-  <div class="satz" data-tinte="gross"><h1 id="h1">Um sechs geht<br> bei uns das Licht an.</h1></div>
+  <div class="satz" data-tinte="gross"><h1 id="h1">Um sechs geht<br> bei uns <span class="nb">das Licht an.</span></h1></div>
   <div class="vorne unten" id="unten">
     <p class="vor">Sieben Tage die Woche, in jeder Einheit ein Coach mit dir auf der Fläche.</p>
     <p class="klein">Offizieller HYROX Training Club in Klagenfurt am Wörthersee</p>
@@ -276,7 +302,7 @@ dialog dd{white-space:nowrap}
 </section>
 
 <section class="szene coaches" id="coaches" data-szene="coaches" aria-labelledby="coachh">
-  <div class="steh"><h2 id="coachh" data-tinte="gross">Vier Coaches,<br> zwei davon Brüder.</h2></div>
+  <div class="steh"><h2 id="coachh" data-tinte="gross">Vier Coaches, <br class="schmal">zwei davon Brüder.</h2></div>
   <div class="steh vorne">
     <ul class="gruppe" id="gruppe" data-tinte>
       <li style="--i:0"><img src="../assets/horizont/benni.webp" alt="Benni, dunkle Locken, verschränkte Arme" loading="lazy" width="480" height="720"><span>Benni</span></li>
@@ -332,12 +358,12 @@ dialog dd{white-space:nowrap}
   <button class="zu" type="button" data-zu aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="preiset">Alle Preise</h3>
   <table><caption>Pro Monat, je nach Bindung</caption>
-    <thead><tr><th scope="col">Einheiten</th><th scope="col">1&nbsp;Monat</th><th scope="col">6&nbsp;Monate</th><th scope="col">12&nbsp;Monate</th></tr></thead>
+    <thead><tr><th scope="col">Einheiten</th><th scope="col">1 Monat</th><th scope="col">6 Monate</th><th scope="col">12 Monate</th></tr></thead>
     <tbody><tr><th scope="row">2 pro Woche</th><td>130&nbsp;€</td><td>120&nbsp;€</td><td>110&nbsp;€</td></tr>
     <tr class="wir"><th scope="row">3 pro Woche</th><td>150&nbsp;€</td><td>140&nbsp;€</td><td>130&nbsp;€</td></tr>
     <tr><th scope="row">6 pro Woche</th><td>170&nbsp;€</td><td>160&nbsp;€</td><td>150&nbsp;€</td></tr></tbody></table>
   <p>Wenn du neu anfängst, empfehlen wir drei Einheiten: zwei für die Kraft, eine für die Ausdauer. Ein eigener Kraftaufbauplan ist immer dabei.</p>
-  <dl><div><dt>Probetraining</dt><dd>15&nbsp;€</dd></div><div><dt>Drop-in</dt><dd>25&nbsp;€</dd></div><div><dt>10er-Block, ein Jahr gültig</dt><dd>200&nbsp;€</dd></div><div><dt>Personal Training</dt><dd>100&nbsp;€</dd></div><div><dt>Open Gym, täglich 06:00–22:00, monatlich kündbar</dt><dd>60&nbsp;€</dd></div></dl>
+  <dl><div><dt>Probetraining</dt><dd>15&nbsp;€</dd></div><div><dt>Drop-in</dt><dd>25&nbsp;€</dd></div><div><dt>10er-Block, ein Jahr gültig</dt><dd>200&nbsp;€</dd></div><div><dt>Personal Training</dt><dd>100&nbsp;€</dd></div><div><dt>Open Gym, täglich <span class="nb">06:00–22:00</span>, monatlich kündbar</dt><dd>60&nbsp;€</dd></div></dl>
   <p>Pause: bei 6&nbsp;Monaten einmal, bei 12&nbsp;Monaten zweimal, je bis 4&nbsp;Wochen. Bei triftigem Grund ist der Vertrag übertragbar.</p>
   <p>Selbstständig und SVS-versichert? Die SVS überweist dir 100&nbsp;€, für jeden Tarif ausser Open Gym und für den 10er-Block.</p>
 </dialog>
@@ -522,7 +548,7 @@ groesser:`precision highp float;in vec2 v;out vec4 o;uniform sampler2D tB,tC;uni
   o=vec4(mix(texture(tC,v).rgb,s/12.,uM),1);}`,
 /* Wasser, Lichthof, Film */
 bild:ATMO+SLICHT+`out vec4 o;uniform sampler2D tS,tB,tWe,tWo,tU,tK;
-  uniform vec2 uG,uMitte;uniform vec3 uS,uMo,uNacht;uniform float uSl,uMl,uPpd,uEX,uKurs,uKn,uWy,uZeit,uWind,uDunstW,uSicht,uSat,uKon,uFuss,uND,uGrat;uniform vec3 uWeiss;
+  uniform vec2 uG,uMitte;uniform vec3 uS,uMo,uNacht;uniform float uSl,uMl,uPpd,uEX,uKurs,uKn,uWy,uZeit,uWind,uDunstW,uSicht,uSat,uKon,uFuss,uLeiste,uND,uGrat;uniform vec3 uWeiss;
   float lin(float e){return e<6.?e:6.+(-1.+sqrt(1.+4.*uKn*(e-6.)))/(2.*uKn);}
   vec3 szene(float x,float e,float l){float y=uMitte.y+lin(e)*uPpd*uEX;return textureLod(tS,vec2(x,max(y,uWy+1.))/uG,l).rgb;}
   vec3 wasser(vec2 f){
@@ -564,7 +590,8 @@ bild:ATMO+SLICHT+`out vec4 o;uniform sampler2D tS,tB,tWe,tWo,tU,tK;
   void main(){vec2 f=v*uG;vec3 c=f.y>uWy?textureLod(tS,v,0.).rgb:wasser(f);
     vec3 b=textureLod(tB,v,0.).rgb;c=mix(c,b,.045)+max(b-.8,0.)*vec3(.050,.022,.010);
     c*=mix(1.,1.-uND,smoothstep(.42,1.,v.y));                         // Verlaufsfilter
-    c*=1.-uFuss*smoothstep(.23,.05,v.y);vec2 z=v-.5;c*=1.-.30*dot(z,z);
+    float sf=smoothstep(1.62,.85,v.y/uLeiste);c*=1.-.45*sf;                    // unten liegt die Leiste: Lichter weich deckeln, damit helle Schrift immer steht
+    float sl=dot(c,vec3(.2126,.7152,.0722)),sk=1./(1.+sf*sl/uFuss);c=mix(sl*vec3(.70,.98,1.45),c,mix(.35,1.,sk))*sk;vec2 z=v-.5;c*=1.-.30*dot(z,z);
     c=agx(c*uWeiss);float g=hh(f+fract(uZeit*7.)*91.)+hh(f*1.31+17.)-1.;
     o=vec4(c+g*(1.2/255.+.012*(1.-c)*sqrt(max(c.g,.0))*.6),1);}`};
 const VS=`#version 300 es
@@ -581,7 +608,7 @@ const FS_STERN=`precision highp float;in vec4 c;out vec4 o;void main(){vec2 p=(g
 /* ── Gestirne ────────────────────────────────────────────────────────────── */
 const ORT={breite:46.6235,laenge:14.3},RAD=Math.PI/180,mod=(a,n)=>((a%n)+n)%n,klemm=(x,a,b)=>Math.min(b,Math.max(a,x));
 const mische=(a,b,t)=>a+(b-a)*t,stufe=(a,b,x)=>{x=klemm((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-const HEUTE=(()=>{const n=/*DEV*/new URLSearchParams(location.search).get('datum')?new Date(new URLSearchParams(location.search).get('datum')):/*VED*/new Date(),t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna'}).format(n).split('-').map(Number);
+const HEUTE=(()=>{const n=new Date(),t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna'}).format(n).split('-').map(Number);
   // Versatz Wien–UTC zu Mittag dieses Tages, damit Sommerzeit stimmt
   const m=Date.UTC(t[0],t[1]-1,t[2],12),h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vienna',hour:'2-digit',hour12:false}).format(m);
   return {null:Date.UTC(t[0],t[1]-1,t[2])-(h-12)*36e5,tagImJahr:(Date.UTC(t[0],t[1]-1,t[2])-Date.UTC(t[0],0,1))/864e5}})();
@@ -603,7 +630,8 @@ const SCHNEE=1.78-.92*Math.cos((HEUTE.tagImJahr-38)/365*2*Math.PI)+(Math.cos((HE
 /* ── Kamera: Blende nach Sonnenhöhe (log2), abgestimmt an fertigen Bildern ── */
 const kurve=(T,x)=>{let i=1;while(i<T.length-1&&x>T[i][0])i++;const [a,p]=T[i-1],[b,q]=T[i];const t=klemm((x-a)/(b-a),0,1);return p+(q-p)*t};
 const BLENDE=[[-20,21.3],[-18,21.2],[-15,20.5],[-12,18.1],[-9,14.9],[-6,11.5],[-4,9.3],[-2,7.5],[0,6.35],[2,5.65],[5,5.35],[10,5.1],[20,4.85],[40,4.75],[70,4.6]];
-function licht(t,ev=0){ // ev: Belichtungskorrektur in Blenden
+function licht(t,ev=0){ // ev: Belichtungskorrektur in Blenden; der Abend wird etwas heller belichtet als der Morgen
+  ev+=.42*stufe(-1.1,-.4,t-SONNE.unter)*stufe(.75,.3,t-SONNE.unter);
   const s=sonne(t),m=mond(t),E=2**(kurve(BLENDE,s.el)+ev),a=t-SONNE.auf,u=t-SONNE.unter,nacht=stufe(-5,-14,s.el);
   // Weissabgleich: tiefe Sonne wärmer, blaue Stunde etwas kühler
   const w=stufe(-4,0,s.el)*stufe(14,5,s.el),kalt=stufe(-3,-7,s.el);
@@ -681,10 +709,11 @@ async function buehne(cv,ruhig){
       // zurück nach oben: jede Stufe mischt ihren Schein in die nächstfeinere
       for(let i=zB.length-1;i>0;i--){const a=zB[i-1],t=zwischen(i-1,a);male('groesser',t,{tB:i===zB.length-1?zB[i].x[0]:zwischen(i,zB[i]).x[0],tC:a.x[0],uPx:[1/a.w,1/a.h],uM:.62});}
     }
-    const b={...G,tS:zS.x[0],tB:zwischen(0,zB[0]).x[0],tWe:zWe.x[0],tWo:zWo.x[0],tU:zU.x[0],tK:T.ka,uZeit:zeit,uWind:l.wind,uDunstW:l.dunstW,uSicht:stufe(grat-.35,grat+.35,l.s.el),uWeiss:l.weiss,uSat:k.satt-.20*stufe(-10,-7,l.s.el)*stufe(-1,-4,l.s.el),uKon:k.kontrast,uFuss:k.fuss,uND:k.nd};
-    if(!ganz){gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,Math.ceil(wy)+1);}
+    const b={...G,tS:zS.x[0],tB:zwischen(0,zB[0]).x[0],tWe:zWe.x[0],tWo:zWo.x[0],tU:zU.x[0],tK:T.ka,uZeit:zeit,uWind:l.wind,uDunstW:l.dunstW,uSicht:stufe(grat-.35,grat+.35,l.s.el),uWeiss:l.weiss,uSat:k.satt-.20*stufe(-10,-7,l.s.el)*stufe(-1,-4,l.s.el),uKon:k.kontrast,uFuss:k.fuss,uLeiste:k.leiste,uND:k.nd};
+    if(!ganz){gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,Math.max(0,Math.ceil(wy)+1));}
     male('bild',null,b);gl.disable(gl.SCISSOR_TEST);
-    if(ganz&&!zaun&&k.messen){male('bild',zM,{...b,uG:[W,H]});gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pbo);gl.bufferData(gl.PIXEL_PACK_BUFFER,24*32*4,gl.STREAM_READ);gl.readPixels(0,0,24,32,gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);zaun=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}
+    const misst=ganz&&!zaun;if(misst){male('bild',zM,{...b,uG:[W,H]});gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pbo);gl.bufferData(gl.PIXEL_PACK_BUFFER,24*32*4,gl.STREAM_READ);gl.readPixels(0,0,24,32,gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);zaun=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}
+    return misst;
   }
   const zw=[];function zwischen(i,a){const z=zw[i];if(z&&z.w===a.w&&z.h===a.h)return z;los(z);return zw[i]=ziel(a.w,a.h)}
   function lies(){if(!zaun)return null;const s=gl.clientWaitSync(zaun,0,0);if(s===gl.TIMEOUT_EXPIRED)return null;gl.deleteSync(zaun);zaun=null;
@@ -769,22 +798,26 @@ const T0=Math.min(6,SONNE.auf-1.45),elSechs=sonne(6).el;
    hy = Höhe des Horizonts im Bild, kurs = Blickrichtung, nd = Verlaufsfilter. */
 const SZENEN={
   anfang:{hy:[.70,.64],kurs:127.5,nd:.0},
-  morgen:{hy:[.82,.83],kurs:133,nd:.1},
-  woche:{hy:[1.0,.975],kurs:195,nd:.0},
-  preis:{hy:[.84,.84],kurs:150,nd:.0},
-  grund:{hy:[.80,.80],kurs:163,nd:.0},
-  coaches:{hy:[.70,.72],kurs:150,nd:.1},
-  abend:{hy:[.82,.82],kurs:226,nd:.15},
-  probe:{hy:[.87,.93],kurs:196,nd:.1},
+  morgen:{hy:[.86,.84],kurs:133,nd:.1},
+  woche:{hy:[1.0,.97],kurs:195,nd:.0},
+  preis:{hy:[.90,.88],kurs:150,nd:.0},
+  grund:{hy:[.86,.84],kurs:163,nd:.0},
+  coaches:{hy:[.84,.80],kurs:150,nd:.1},
+  abend:{hy:[.86,.84],kurs:226,nd:.15},
+  probe:{hy:[.92,.93],kurs:196,nd:.1},
   fuss:{hy:[.60,.47],kurs:196,nd:0}};
 let schmal=innerWidth<700,vh=innerHeight,zeitK=[],kamK=[],azAbendHalle=203;
 function vermesse(){
-  schmal=innerWidth<700;vh=innerHeight;kopfH=$('.kopf').offsetHeight;const oben=e=>{const r=e.getBoundingClientRect();return [r.top+scrollY,r.bottom+scrollY]};
+  schmal=innerWidth<700;vh=innerHeight;kopfH=$('.kopf').offsetHeight;leisteH=$('.stand').offsetHeight;const oben=e=>{const r=e.getBoundingClientRect();return [r.top+scrollY,r.bottom+scrollY]};
+  // Die Woche bleibt stehen, bis man sie gelesen hat: ganz, wenn sie ins Bild passt, sonst mit ihrem Ende über dem Grat
+  {const w=$('#woche .block'),h=w.offsetHeight,o=klemm(.12*vh,76,116),t=Math.min(o,vh-leisteH-8-h);w.style.top=schmal?'':t+'px';$('#woche').style.setProperty('--halt',(schmal||h>vh?0:t<0?.4:.8)*vh+'px');
+    // In niedrigen Fenstern schaut die Kamera höher, damit der Grat unter dem Plan bleibt
+    if(!schmal)SZENEN.woche.hy[0]=klemm((t+h+8+4.9*Math.max(innerWidth/46,vh*.030)*1.4)/vh,1,1.16);}
   const z=[[0,T0],[.64*vh,SONNE.auf+.66]],i=schmal?1:0;kamK=[];
   for(const s of $$('[data-szene]')){const n=s.dataset.szene,S=SZENEN[n],[a,b]=oben(s);let k0=a-.62*vh,k1=b-.95*vh;
-    if(n==='anfang'){k0=0;k1=.75*vh}if(n==='fuss'){k0=a+.30*vh;k1=1e6}if(n==='woche'){k0=a-.35*vh;k1=b-.80*vh}if(n==='preis')k0=a-.40*vh;
+    if(n==='anfang'){k0=0;k1=.75*vh}if(n==='fuss'){k0=a+.30*vh;k1=1e6}if(n==='woche'){k0=a-.45*vh;k1=b-.72*vh}if(n==='preis')k0=a-.05*vh;if(n==='coaches'){k0=a-.5*vh;k1=b-1.05*vh}
     kamK.push([k0,S.hy[i],S.kurs,S.nd],[Math.max(k0+1,k1),S.hy[i],S.kurs,S.nd]);
-    if(n==='woche')z.push([a-.2*vh,9.75],[b-.7*vh,11.4]);
+    if(n==='woche')z.push([a-.2*vh,9.75],[b-.75*vh,11.4]);
     if(n==='preis')z.push([a+.1*vh,11.9],[b-.6*vh,12.9]);
     if(n==='grund')z.push([b-.75*vh,14.0]);
     if(n==='coaches')z.push([a-.1*vh,klemm(SONNE.unter-1.0,14.3,15.0)],[b-1.05*vh,klemm(SONNE.unter-.32,15.2,15.95)]);
@@ -800,7 +833,7 @@ const wegK=(K,x,f,g)=>{let i=1;while(i<K.length-1&&x>K[i][0])i++;const a=K[i-1],
 let woche=null,tagWahl=null;
 const kurz=d=>d.toLocaleDateString('de-AT',{day:'numeric',month:'numeric'}),lang=d=>d.toLocaleDateString('de-AT',{day:'numeric',month:'long'});
 function zeigeKurs(t){
-  $('#kursw').textContent=`${TAGE[t.tag]}, ${lang(t.datum)}, ${t.zeit}–${t.ende}`;$('#kurst').textContent=t.name;
+  $('#kursw').replaceChildren(`${TAGE[t.tag]}, ${lang(t.datum)}, `,el('span','nb',`${t.zeit}–${t.ende}`));$('#kurst').textContent=t.name;
   const i=kursInfo(t.name);$('#kursd').textContent=i?i.text:'';$('#kursd').hidden=!i;
   const p=t.plaetze||(i&&i.plaetze);$('#kursm').textContent=`${t.dauer} Minuten${p?`, ${p} Plätze`:''}`;$('#kurs').showModal();
 }
@@ -827,7 +860,7 @@ function waehle(i){
   $$('#wahl button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#tagh').replaceChildren(`${n}, `,el('span','nb',lang(d)));
   const fr=K.filter(t=>dez(t.zeit)<13),sp=K.filter(t=>dez(t.zeit)>=13);
   $('#tagtext').textContent=!K.length?'An diesem Tag läuft kein Kurs. Die Halle ist für Open Gym von 06:00 bis 22:00 offen.':!fr.length?`Am Vormittag läuft kein Kurs. Der erste beginnt um ${sp[0].zeit}.`:'';
-  $('#abendh').textContent=sp.length?`${n}abend`:`${n}abend, kein Kurs`;$('#abendtext').textContent=sp.length?'':'Die Halle bleibt für Open Gym bis 22:00 offen.';
+  $('#abendh').textContent=sp.length?`${n}abend`:`${n}abend, kein Kurs`;$('#abendtext').textContent=sp.length?'':'Die Halle bleibt für Open Gym bis 22:00 offen.';$('#abendtext').parentNode.dataset.tinte=sp.length?'gross':'';
   for(const [id,l] of [['#morgens',fr],['#abends',sp]]){const o=$(id);o.replaceChildren();
     const zeiten=[...new Set(l.map(t=>t.zeit))];
     for(const z of zeiten){const li=el('li');li.dataset.uhr=dez(z);
@@ -841,20 +874,23 @@ function zeichneAchse(K){const A=$('#achse');A.replaceChildren();
   const n=new Intl.DateTimeFormat('de-AT',{timeZone:'Europe/Vienna',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()),j=dez(n);
   if(j>=6&&j<=22){const i=el('i','jetzt'+(j>19?' rechts':''));i.style.left=aufAchse(j);A.append(i);}
   A.append(el('em','','06'),el('em','','22'));const e=A.querySelectorAll('em');e[0].style.left='0';e[1].style.left='100%';
-  const s=el('i','sonne');s.id='sonnenlauf';A.append(s);}
+  const s=el('i','sonne');s.id='sonnenlauf';s.style.left=aufAchse(wegK(zeitK,scrollY,1));A.append(s);}
 
 /* ── Ablauf ──────────────────────────────────────────────────────────────── */
-let B=null,bloecke=$$('[data-tinte]'),wach=false,letzt=0,bild=0,zustand=null,letzteUhr='',hallenlicht=RUHIG?1:0,startZeit=0,gemessen=0,mittelDauer=0,zahlBilder=0,ruhBilder=0;
+let B=null,bloecke=$$('[data-tinte]'),wach=false,letzt=0,bild=0,zustand=null,letzteUhr='',hallenlicht=RUHIG?1:0,startZeit=0,mittelDauer=0,zahlBilder=0,ruhBilder=0;
 const cv=$('#bild'),vorn=$('#vorn'),vx=vorn.getContext('2d');
 const phase=(t,h)=>h<-13?'Nacht':t<12?(h<-6?'Erstes Licht':h<-.9?'Morgendämmerung':Math.abs(t-SONNE.auf)<.5&&h<4?'Sonnenaufgang':t<11.4?'Vormittag':'Mittag'):t<13.6?'Mittag':h>7.5?'Nachmittag':h>1.2?'Goldene Stunde':h>-1.2?'Sonnenuntergang':h>-9?'Blaue Stunde':'Nacht';
 function kamera(hy,kurs,nd){const b=innerWidth,h=vh,ppd=schmal?Math.max(20.5,h*.0262):Math.max(b/46,h*.030),halbB=b/ppd/2;
-  return {b,h,hy,kurs:klemm(kurs,104.3+halbB,255.7-halbB),nd,x:.5,ppd,ex:schmal?1.6:1.4,knick:.16,schritte:schmal?26:32,scheibe:1,stern:1,satt:1.28,kontrast:1.14,fuss,messen:true,halle:0};}
-let ziel_=null;
-function soll(){const y=scrollY;/*DEV*/if(window.__s)return window.__s(y);/*VED*/return RUHIG?{t:SONNE.auf+1.05,hy:schmal?.90:.88,kurs:150,nd:0}:{t:wegK(zeitK,y,1),hy:wegK(kamK,y,1,1),kurs:wegK(kamK,y,2,1),nd:wegK(kamK,y,3,1)}}
+  return {b,h,hy,kurs:klemm(kurs,104.3+halbB,255.7-halbB),nd,x:.5,ppd,ex:schmal?1.6:1.4,knick:.16,schritte:schmal?26:32,scheibe:1,stern:1,satt:1.28,kontrast:1.14,fuss:.11,leiste:leisteH/h,halle:0};}
+/* Weniger Bewegung: keine Fahrt, sondern sechs Aufnahmen desselben Tages, hart geschnitten. Die Uhr läuft trotzdem mit. */
+const STEHEND=[[SONNE.auf+.2,T0+.05,'anfang',.88],[Math.max(9.4,SONNE.auf+1.6),SONNE.auf+.74,'morgen',.86],[SONNE.unter-1.7,12.4,'woche',0],[SONNE.unter+.5,SONNE.unter-.35,'coaches',.86],[20.85,Math.min(21.5,Math.max(20,SONNE.unter+1.5)),'probe',0],[99,Math.min(21.5,Math.max(20,SONNE.unter+1.5)),'fuss',0]];
+function ruhig(t){const [,zeit,n,hy]=STEHEND.find(s=>t<s[0]);return {t:zeit,hy:hy||SZENEN[n].hy[schmal?1:0],kurs:SZENEN[n].kurs,nd:0};}
+function anzeige(t){const u=uhrzeit(t);if(u===letzteUhr)return;letzteUhr=u;$('#uhr').textContent=u;$('#phase').textContent=phase(t,sonne(t).el);const a=$('#sonnenlauf');if(a)a.style.left=aufAchse(t);}
+function soll(){const y=scrollY;if(RUHIG)return ruhig(wegK(zeitK,y,1));return {t:wegK(zeitK,y,1),hy:wegK(kamK,y,1,1),kurs:wegK(kamK,y,2,1),nd:wegK(kamK,y,3,1)}}
 function gratPfad(k){const W=vorn.width,H=vorn.height,f=W/k.b,ppd=k.ppd*f,hy=k.hy*H,p=new Path2D();p.moveTo(0,H);
   for(let x=0;x<=W+2;x+=2){const az=k.kurs+(x-k.x*W)/ppd,q=(az-104)/152*8192,i=klemm(q|0,0,8190),a=B.kante[i]+(B.kante[i+1]-B.kante[i])*(q-i);p.lineTo(x,hy-a*ppd*k.ex);}
   p.lineTo(W+2,H);p.closePath();return p;}
-let vornAn=false,kopfH=80;
+let vornAn=false,kopfH=80,leisteH=84,nachmessen=false;
 function vordergrund(k,ganz){
   // Nur kopieren, wenn gerade Schrift hinter dem Grat oder unter dem Kopf steht
   const grat=k.hy*vh-5.6*k.ppd*k.ex,S=kopfH*1.25;let an=false;
@@ -871,53 +907,50 @@ function vordergrund(k,ganz){
 }
 /* Belichtungsmesser: L sind 24×32 Leuchtdichten des Bildes, Zeile 0 unten. Jeder Textblock bekommt die Tinte,
    die auf seinem Stück Himmel besser steht. Reicht der Kontrast nicht, korrigiert die Kamera um Bruchteile einer
-   Blende (ev) und dunkelt das Wasser unter der Fussleiste ab (fuss). */
-let ev=0,fuss=.5,regelt=false,letztesL=null;
+   Blende (ev). Um die Fussleiste kümmert sich der Film selbst (uFuss im Shader). */
+let ruhe=false,ev=0,regelt=false,letztesL=null;
 function tinte(L,k){
-  const himmel=k.hy*vh-3.4*k.ppd*k.ex,reihe=y=>klemm(31-(y/vh*32|0),0,31),spalte=x=>klemm(x/innerWidth*24|0,0,23);
-  const spanne=(o,u,x0,x1)=>{let mi=9,ma=0;for(let z=reihe(u);z<=reihe(o);z++)for(let x=x0;x<=x1;x++){const l=L[z*24+x];mi=Math.min(mi,l);ma=Math.max(ma,l)}return [mi,ma]};
+  const spalte=x=>klemm(x/innerWidth*24|0,0,23),zeile=y=>klemm(y/vh*32|0,0,31);
+  // Was hinter dem Grat steht, sieht niemand: je Spalte zählt nur der Himmel darüber
+  const grat=Array.from({length:24},(_,x)=>{const az=k.kurs+((x+.5)/24-k.x)*k.b/k.ppd;return k.hy*vh-B.kante[klemm((az-104)/152*8192|0,0,8191)]*k.ppd*k.ex}),tief=Math.max(...grat);
+  const spanne=(o,u,x0,x1,frei)=>{let mi=9,ma=0;for(let z=zeile(o);z<=zeile(u);z++)for(let x=x0;x<=x1;x++){if(!frei&&(z+.9)*vh/32>grat[x])continue;const l=L[(31-z)*24+x];mi=Math.min(mi,l);ma=Math.max(ma,l)}return [mi,ma]};
   let auf=-9,ab=9;
   for(const b of bloecke){const gr=b.id==='gruppe',vor=gr||b.classList.contains('kopf'),r=(gr?b.querySelector('span'):b).getBoundingClientRect();
     if(!vor)b.classList.toggle('unter',r.top>k.hy*vh);
-    if(r.bottom<0||r.top>vh||!r.height)continue;
-    // Verdeckt der Grat den Block noch, zählt der Himmel knapp darüber
-    let o=klemm(r.top,0,vh-1),u=klemm(r.bottom,0,vh-1);if(!vor){u=Math.min(u,himmel);o=Math.min(o,u)}
-    const [mi,ma]=spanne(o,u,vor?0:spalte(r.left),vor?23:spalte(Math.min(r.right,r.left+innerWidth*.62)));
+    if(r.bottom<0||r.top>vh||!r.height||b.style.visibility==='hidden')continue;
+    // Steht der Block noch ganz hinter dem Berg, wählt er die Tinte schon für den Himmel über dem Grat
+    let [mi,ma]=spanne(klemm(r.top,0,vh-1),klemm(r.bottom,0,vh-1),vor?0:spalte(r.left),vor?23:spalte(Math.min(r.right,r.left+innerWidth*.62)),vor);
+    const verdeckt=mi>8;if(verdeckt)[mi,ma]=spanne(tief-vh/8,tief,0,23);
+    if(mi>8)continue;
     const dunkel=(mi+.05)/.0537,hell=.95/(ma+.05),jetzt=b.classList.contains('tag-tinte'),neu=jetzt?dunkel*1.2>hell:dunkel>hell*1.2;
     b.classList.toggle('tag-tinte',neu);
-    if(!vor&&r.top>himmel)continue;
+    if(verdeckt)continue;
     const muss=b.dataset.tinte==='gross'?3.2:4.75;
     if(neu)auf=Math.max(auf,Math.log2((muss*.0537-.05)/mi));else ab=Math.min(ab,Math.log2((.95/muss-.05)/ma));
-    /*DEV*/{const k=neu?dunkel:hell;if(k<(muss<4?3:4.5))console.warn('KONTRAST',uhrzeit(zustand.t),b.id||b.className,(b.textContent||'').trim().slice(0,16),k.toFixed(1),'ev',ev.toFixed(2))}/*VED*/
   }
-  const lo=ev+auf,hi=ev+ab,ez=klemm(lo>hi?(lo+hi)/2:klemm(0,lo,hi),-.8,.8);
-  const f=$('.stand').getBoundingClientRect(),[,fm]=spanne(f.top+6,Math.min(vh-1,f.bottom-6),0,23),fz=klemm(1-(1-fuss)*Math.min(2,(.15/fm)**1.3),.45,.975);
-  regelt=Math.abs(ez-ev)>.03||Math.abs(fz-fuss)>.02;
-  if(regelt){ev+=(ez-ev)*.4;fuss+=(fz-fuss)*.45}
-  /*DEV*/if(fm>.166)console.warn('FUSS',uhrzeit(zustand.t),(.95/(fm+.05)).toFixed(1),fuss.toFixed(2));/*VED*/
+  const lo=ev+auf,hi=ev+ab,ez=klemm(lo>hi?(lo+hi)/2:klemm(0,lo,hi),-.8,.8);regelt=Math.abs(ez-ev)>.03;if(regelt)ev+=(ez-ev)*.6;
 }
 function takt(n){
   if(!wach||!B)return;requestAnimationFrame(takt);
   const dt=Math.min(.1,(n-letzt)/1000||.016);bild++;
   const s=soll();if(!zustand)zustand={...s};
-  const f=1-Math.exp(-dt*(RUHIG||/*DEV*/window.__s||/*VED*/0?99:5.2));let bewegt=false;
+  const f=1-Math.exp(-dt*(RUHIG?99:5.2));let bewegt=false;
   for(const i in s){const d=s[i]-zustand[i];if(Math.abs(d)>({t:.0012,hy:.0003,kurs:.004,nd:.002})[i]){zustand[i]+=d*f;bewegt=true}else if(d){zustand[i]=s[i];bewegt=true}}
   // Um sechs geht drüben das Licht an, um zweiundzwanzig Uhr aus
   const an=(zustand.t<21.96&&(zustand.t>=5.99||T0<5.9&&zustand.t>5.99))&&n-startZeit>900?1:0,hd=an-hallenlicht;
   if(Math.abs(hd)>.002){hallenlicht+=hd*(1-Math.exp(-dt*(an?4.5:3)));if(!RUHIG)bewegt=true}else hallenlicht=an;
   if(RUHIG)hallenlicht=1;
   const neu=B.messe(innerWidth,Math.max(vh,cv.clientHeight),Math.min(devicePixelRatio||1,schmal?1.5:1.75));
-  const ganz=bewegt||neu||regelt||!bild_.da;
-  if(!ganz&&RUHIG){const L=B.lies();if(L)letztesL=L;if(letztesL)tinte(letztesL,bild_.k);vordergrund(bild_.k,false);if(!regelt&&!B.offen())wach=false;return}
+  const ganz=bewegt||neu||regelt||nachmessen&&!B.offen()||!bild_.da;
+  if(!ganz&&RUHIG){anzeige(wegK(zeitK,scrollY,1));const L=B.lies();if(L)letztesL=L;if(letztesL)tinte(letztesL,bild_.k);vordergrund(bild_.k,false);if(!regelt&&!nachmessen&&!B.offen())wach=false;return}
   if(!ganz&&++ruhBilder%2)return;
   letzt=n;
   const k=kamera(zustand.hy,zustand.kurs,zustand.nd),l=licht(zustand.t,ev),W=k.b/k.ppd;
   k.halle=zustand.t<12?SZ_AZ(127.5,k,schmal?.27:.29):SZ_AZ(196,k,schmal?.22:.27);
   l.halle=l.E*3.4e-6*hallenlicht*stufe(3,-2,l.s.el);
-  B.zeichne(l,k,RUHIG?3:n/1000,ganz);bild_.da=true;bild_.k=k;
+  {const m=B.zeichne(l,k,RUHIG?3:n/1000,ganz);if(ganz)nachmessen=!m;}ruhe=!bewegt;bild_.da=true;bild_.k=k;
   vordergrund(k,ganz);
-  if(ganz){const u=uhrzeit(zustand.t);if(u!==letzteUhr){letzteUhr=u;$('#uhr').textContent=u;$('#phase').textContent=phase(zustand.t,l.s.el);const a=$('#sonnenlauf');if(a)a.style.left=aufAchse(zustand.t);
-      const c=$('#gruppe');c.style.setProperty('--hl',mische(.55,1,stufe(-6,1.5,l.s.el)).toFixed(3));}}
+  if(ganz)anzeige(RUHIG?wegK(zeitK,scrollY,1):zustand.t);
   const L=B.lies();if(L){letztesL=L;tinte(L,k)}
   abgang();
   if(!('bereit' in document.documentElement.dataset))document.documentElement.dataset.bereit='';
@@ -925,8 +958,15 @@ function takt(n){
   if(!B.fest&&ganz&&dt<.09){mittelDauer=mittelDauer?mittelDauer*.92+dt*.08:dt;if(++zahlBilder>24){const q=B.q;if(mittelDauer>.0225&&q>.45){B.q=Math.max(.45,q*.86);zahlBilder=0;mittelDauer=0}else if(mittelDauer<.0125&&q<1&&zahlBilder>150){B.q=Math.min(1,q*1.1);zahlBilder=0;mittelDauer=0}}}
 }
 const bild_={da:false},SZ_AZ=(kurs,k,x)=>{const h=k.b/k.ppd/2;return klemm(kurs,104.3+h,255.7-h)+x*k.b/k.ppd};
-/* Die Coaches gehen, wie die Sonne geht: nach unten */
-function abgang(){$('#unten').style.setProperty('--da',klemm(1-scrollY/(vh*.2),0,1));const s=$('#coaches'),r=s.getBoundingClientRect(),u=r.bottom-vh;$('.stand').style.setProperty('--sch',klemm((vh*.75-r.top)/(vh*.2),0,1)*klemm(u/(vh*.1)+1,0,1));const ab=klemm(1.1-u/(vh*.55),0,1.3),g=$('#gruppe');g.style.setProperty('--ab',ab*100+'%');g.style.visibility=ab>1.25?'hidden':'visible';g.style.setProperty('--name',klemm(Math.min(1-r.top/(vh*.3),1-ab*4),0,1));}
+/* Die Coaches stehen fest am Ufer. Mit dem Nachmittagslicht treten sie aus dem Schatten, mit der Sonne gehen sie wieder hinein. */
+function abgang(){
+  $('#unten').style.setProperty('--da',klemm(1-scrollY/(vh*.2),0,1));
+  const r=$('#coaches').getBoundingClientRect(),g=$('#gruppe'),h=$('#coachh'),ein=stufe(.50*vh,.14*vh,r.top),fort=stufe(1.32*vh,1.0*vh,r.bottom),da=ein*(1-fort),s=g.style;
+  /* Ganz oder gar nicht: als Schatten im Halbdunkel ja, durchsichtig wie Geister nie. Das Kommen und Gehen läuft in der Zeit (CSS). */
+  const hier=da>.3;s.setProperty('--da',hier?1:0);s.visibility=hier?'visible':'hidden';h.style.visibility=da>.01?'visible':'hidden';$('.stand').style.setProperty('--sch',da);if(da<=.01)return;
+  h.style.opacity=stufe(.3,1,da);
+  s.setProperty('--ab',(1-ein)*8+fort*6+'%');s.setProperty('--name',stufe(.75,1,da));
+  s.setProperty('--hl',(.2+.8*stufe(.15,.95,da)*mische(.72,1,stufe(-1,4,sonne(zustand?zustand.t:15).el))).toFixed(3));}
 function wecke(){if(!B||document.hidden)return;if(!wach){wach=true;letzt=performance.now();requestAnimationFrame(takt)}}
 addEventListener('scroll',()=>{abgang();wecke()},{passive:true});
 let rb=0;addEventListener('resize',()=>{cancelAnimationFrame(rb);rb=requestAnimationFrame(()=>{vermesse();bild_.da=false;wecke()})});
@@ -935,7 +975,7 @@ document.fonts&&document.fonts.ready.then(()=>{vermesse();wecke()});
 $$('[data-auf]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.auf).showModal());
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-zu]'))d.close()}));
 $$('[data-leer]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
-vermesse();
+vermesse();abgang();
 const planZeit=ladePlan().then(p=>{woche=p;zeichnePlan()});
 buehne(cv,RUHIG).then(b=>{B=b;startZeit=performance.now();bloecke=$$('[data-tinte]');vermesse();
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();B=null;wach=false;still()});wecke();
@@ -944,9 +984,9 @@ buehne(cv,RUHIG).then(b=>{B=b;startZeit=performance.now();bloecke=$$('[data-tint
 function still(){
   const w=document.documentElement;if(w.classList.contains('still'))return;w.classList.add('still');
   const N=['nacht','morgen','tag','abend'],L=['lage','lage davor'].map(k=>{const d=el('div',k);d.setAttribute('aria-hidden','true');for(const n of N){const i=el('i');i.style.backgroundImage=`url(../assets/horizont/still-${n}.webp)`;d.append(i)}document.body.append(d);return d});
-  for(const s of Object.values(SZENEN))s.hy=[.88,.88];vermesse();
+  vermesse();
   const stelle=()=>{const t=wegK(zeitK,scrollY,1),n=t<7.3?0:t<9.4?1:t<14.6?2:t<16.6?3:0;for(const d of L)[...d.children].forEach((e,i)=>e.classList.toggle('da',i===n));
-    bloecke=$$('[data-tinte]');bloecke.forEach(b=>b.classList.toggle('tag-tinte',n>0));$('#uhr').textContent=uhrzeit(t);$('#phase').textContent=phase(t,sonne(t).el);const a=$('#sonnenlauf');if(a)a.style.left=aufAchse(t);};
+    bloecke=$$('[data-tinte]');bloecke.forEach(b=>b.classList.toggle('tag-tinte',n>0));anzeige(t);};
   addEventListener('scroll',stelle,{passive:true});planZeit.then(stelle);stelle();w.dataset.bereit='';}
 
 </script>
