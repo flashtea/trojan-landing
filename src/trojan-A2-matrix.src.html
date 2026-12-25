@@ -5,21 +5,358 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trojan Performance — Ein Kurs passt zu dir. Klagenfurt am Wörthersee</title>
 <meta name="description" content="Offizieller HYROX Training Club in Klagenfurt. In jedem Kurs steht ein Coach. Der Wochenplan live, 150 € im Monat für drei Einheiten pro Woche. Probetraining 15 €.">
+<link rel="preload" href="../assets/fonts/archivo-wand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><style>.stellen,.namen{display:none!important}.koepfe{position:static!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;margin:24px 0 0!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.koepfe .figur{grid-area:auto!important;visibility:visible!important}.koepfe .figur::after{content:attr(aria-label);display:block;padding:6px 10%}</style></noscript>
 <style>
-*{margin:0;box-sizing:border-box}body{background:#050608;color:#fff;font-family:sans-serif;position:relative}
-#wand{position:absolute;inset:0;overflow:clip}#wand canvas{position:absolute;left:0;top:0;width:100%;display:block}
-.kopf{height:100svh;position:relative}
-.figur{position:absolute;right:-1%;top:4%;width:65.5%;aspect-ratio:384/352}
-@media(max-width:700px){.figur{width:150%;right:-8%;top:12%}}
-.leer{height:180vh}
-</style></head><body>
+@font-face{font-family:'Archivo Wand';src:url('../assets/fonts/archivo-wand.woff2') format('woff2');font-weight:720;font-display:swap}
+@font-face{font-family:'Archivo W';src:url('../assets/fonts/archivo-wdth.woff2') format('woff2');font-weight:400 800;font-stretch:62% 100%;font-display:swap}
+:root{
+  --schwarz:#07080A;--stahl:#15171A;--weiss:#F1F3F5;--leise:#D3D7DC;--blau:#3971B7;--blau-hell:#8DBBF2;
+  --p:7px;--r:6px;                          /* Teilung und Zeile der Wand, setzt das Skript */
+  --rand:max(24px,4.5vw);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+picture{display:contents}
+html{-webkit-text-size-adjust:100%;background:var(--schwarz);scroll-padding-top:24px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{position:relative;color:var(--weiss);font:500 17px/1.5 'Archivo W','Arial Narrow',system-ui,sans-serif;font-stretch:88%;
+  font-feature-settings:'lnum','kern';overflow-x:clip;
+  /* Stille Wand: dieselbe Teilung, dasselbe Licht von rechts oben — liegt unter der Leinwand */
+  background:radial-gradient(circle,#141518 0 2.6px,#14151800 4px) 0 0/8px 13.856px,
+    radial-gradient(circle,#141518 0 2.6px,#14151800 4px) 4px 6.928px/8px 13.856px,#0c0d0f}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:2px}
+.sprung{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;color:#000;padding:14px 18px;font-weight:700}
+.sprung:focus{top:12px}
+.nur-vor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#wand{position:absolute;inset:0;overflow:clip;z-index:0;pointer-events:none}
+#wand canvas{position:absolute;left:0;top:0;width:100%;display:none;will-change:transform}
+.gl #wand canvas{display:block}
+header,main,footer{position:relative;z-index:1}
+section{position:relative;overflow-x:clip}
+
+/* ── Tasten: was man drücken kann, steht aus der Wand heraus ── */
+.taste{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;background:#23262b;color:var(--weiss);
+  font:inherit;font-weight:650;font-stretch:80%;font-size:17px;line-height:1.1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 0 0 1px #3a3e45 inset,-2px 3px 0 var(--blau)}
+.taste.blau,.taste[aria-pressed=true]{background:var(--blau)}
+.auf{display:block;will-change:auto;text-shadow:0 0 6px rgba(0,0,0,.55),0 1px 1px rgba(0,0,0,.5)}
+.gl .taste{background:none;box-shadow:none}
+.taste.gross{min-height:76px;padding:0 34px;font-size:21px}
+.griffe{display:flex;flex-wrap:wrap;gap:calc(var(--p)*3)}
+
+
+.verdeckt{visibility:hidden}
+
+/* ── gedruckte Zeilen: das DOM hält Text und Platz, die Farbe liegt auf den Stiften ── */
+h1,h2{font-family:'Archivo Wand','Arial Narrow',sans-serif;font-weight:720;font-stretch:normal;line-height:.86;letter-spacing:0;text-wrap:nowrap}
+h1 span,h2.druck span{display:block;width:max-content}
+.gl .druck,.gl #zahl{color:transparent}
+.gl .druck ::selection,.gl #zahl::selection{color:transparent;background:rgba(141,187,242,.35)}
+.lese{max-width:31ch;color:var(--weiss);text-wrap:pretty}
+.etikett{font-weight:650;font-stretch:80%;font-size:17px}
+
+/* ── Kopf ── */
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:clamp(24px,3vw,44px);padding:22px var(--rand) 0}
+.marke{display:flex;align-items:center;min-height:52px;margin-right:clamp(0px,2vw,30px)}
+.marke img{width:132px;height:auto;filter:brightness(0) invert(1)}
+header nav{display:flex;gap:clamp(18px,2.4vw,36px)}
+header nav a{display:flex;min-width:44px;align-items:center;min-height:52px;text-decoration:none;font-weight:600;font-stretch:80%;font-size:16.5px}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.kopf{height:100svh;min-height:600px;max-height:1200px;overflow:clip}
+/* Stille Fassung: Aufnahmen der Wand, an den Rändern in den Grund geblendet */
+.figur img{width:100%;height:100%;object-fit:cover;
+  mask:linear-gradient(90deg,#0000,#000 12% 92%,#0000) intersect,linear-gradient(#0000,#000 10% 88%,#0000)}
+.gl .figur img{display:none}   /* nach einem wiederhergestellten Kontext trägt wieder die Wand */
+.kopf .figur{--h:min(96svh,60vw,1150px);position:absolute;right:-2vw;top:calc(50svh - var(--h)*.485);height:var(--h);aspect-ratio:437/412;overflow:clip}
+.kopftext{position:absolute;left:var(--rand);bottom:clamp(28px,5.5svh,64px)}
+h1{font-size:min(12.6vw,21.5svh,270px);margin:.10em 0 .14em -.035em}
+.unter{display:flex;flex-direction:column;gap:22px}
+.unter .lese{max-width:36ch}
+
+/* ── Woche ── */
+.plan{padding:clamp(90px,13vh,150px) var(--rand) clamp(70px,10vh,120px)}
+.plan h2{font-size:min(8.6vw,132px);margin-left:-.035em}
+.quelle{margin:22px 0 38px;color:var(--weiss);font-stretch:80%}
+.woche{position:relative}
+.woche ol{list-style:none}
+.tag h3{font-weight:700;font-size:20px;font-stretch:80%;line-height:1.1}
+.tag h3 span{font-weight:500;color:var(--leise);font-variant-numeric:tabular-nums}
+.kurs{flex-direction:column;align-items:stretch;justify-content:center;text-align:left;padding:0 0 0 12px;min-height:44px;font-size:17px;font-variant-numeric:tabular-nums}
+.kurs .auf{line-height:1.1}
+.kurs .zeit{display:block;font-weight:600;font-stretch:74%}
+.kurs b{display:block;font-size:19px;font-weight:780;font-stretch:66%;overflow-wrap:break-word;hyphens:auto}
+.tag .leer{color:var(--leise);font-stretch:80%}
+.stunden{display:none}
+@media(min-width:1000px){
+  .woche.gesetzt{height:var(--hoehe)}
+  .gesetzt .tag{position:absolute;top:0;left:var(--x);width:var(--w)}
+  .gesetzt .tag h3{height:58px;padding-left:12px}
+  .gesetzt .tag h3 span{display:block;margin-top:3px;white-space:nowrap}
+  .gesetzt .kurs{position:absolute;top:var(--y);left:var(--kx);width:var(--kw);height:var(--kh);padding-right:4px;overflow:hidden}
+  .gesetzt .kurs.eng{font-size:16px;padding-right:2px}
+  .gesetzt .kurs.eng b{font-size:17px;font-stretch:62%}
+  .gesetzt .kurs.flach .auf{display:flex;gap:.5em}
+  .gesetzt .tag .leer{position:absolute;top:70px;left:12px}
+  .gesetzt .stunden{display:block;position:absolute;inset:0;list-style:none}
+  .stunden li{position:absolute;left:0;top:var(--y);transform:translateY(-.6em);line-height:1.2;font-size:15px;font-stretch:72%;color:var(--leise);font-variant-numeric:tabular-nums}
+}
+@media(max-width:999px){
+  .tag{padding-top:26px}
+  .tag h3{margin-bottom:12px}
+  .slot{display:flex;gap:calc(var(--p)*2);margin-bottom:calc(var(--r)*2)}
+  .slot .kurs{flex:1 1 0;min-width:0;min-height:60px}
+  .slot:not(:has(.kurs+.kurs)) .auf{display:flex;gap:18px;align-items:baseline}
+}
+
+/* ── Auskunft: der Block wächst weiter aus der Wand ── */
+#auskunft{position:absolute;z-index:3;margin:0;border:0;padding:0;background:#23262b;color:var(--weiss);width:min(400px,calc(100vw - 32px));max-width:none;max-height:none;overflow:visible;transform-origin:0 0}
+.gl #auskunft{background:none}
+#auskunft .auf{padding:26px 62px 20px 26px;transform:none}
+#auskunft h3{font-size:28px;line-height:1.05;font-weight:720;font-stretch:72%;margin:4px 0 12px}
+.a-zeit{font-stretch:80%;font-weight:600;font-variant-numeric:tabular-nums}
+.a-text{font-size:16.5px;line-height:1.45}
+.a-text:empty{display:none}
+.a-fuss a{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;font-weight:700;font-stretch:80%;text-underline-offset:.3em}
+.zu{position:absolute;right:10px;top:10px;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}
+
+/* ── Grund ── */
+.grund{height:max(80vw,640px);overflow:clip}
+.grund .figur{position:absolute;inset:0} #ruderer{display:none}
+.grund h2{font-size:min(7.1vw,150px)}
+.grund h2 span{position:absolute;top:calc(54.6vw + var(--n,0)*.86em)}
+.grund h2 span:nth-child(2n){--n:1}
+.grund h2 .li{left:var(--rand)} .grund h2 .re{left:73.4vw}
+.grund .lese{position:absolute;top:calc(54.6vw + min(7.1vw,150px)*1.72 + 26px);max-width:27ch}
+.grund .lese.li{left:calc(var(--rand) + 4px)} .grund .lese.re{left:calc(73.4vw + 4px)}
+
+/* ── Preis ── */
+.preis{padding:clamp(60px,9vh,120px) var(--rand) clamp(60px,9vh,120px);display:grid;grid-template-columns:1fr auto;gap:34px clamp(32px,6vw,110px);align-items:start}
+#h-preis{grid-column:1/-1;font-size:min(39vw,72vh);line-height:.86;margin:0 0 .10em -.03em;font-variant-numeric:lining-nums}
+.satz{font-size:clamp(21px,2vw,29px);line-height:1.25;font-stretch:80%;margin-bottom:14px;max-width:26em}
+.satz b{font-weight:750;display:block}
+.preistext .lese{max-width:46ch}
+.stellen{display:flex;gap:calc(var(--p)*6)}
+fieldset{border:0;display:flex;gap:calc(var(--p)*2);flex-wrap:nowrap}
+legend{font-weight:600;font-stretch:80%;margin-bottom:14px}
+.stellen .taste{width:calc(var(--p)*10);min-width:56px;height:62px;padding:0;font-size:24px;font-variant-numeric:tabular-nums}
+#mehr{grid-column:1/-1}
+#mehr summary{list-style:none;width:max-content}
+#mehr summary::-webkit-details-marker{display:none}
+.mehr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(30px,5vw,80px);padding-top:40px;font-size:16.5px}
+dl{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-content:start;font-variant-numeric:tabular-nums}
+dd{font-weight:700;text-align:right;white-space:nowrap} .breit{grid-column:1/-1}
+.mehr p+p{margin-top:12px}
+
+/* ── Coaches ── */
+.coaches{min-height:max(100svh,700px);padding:clamp(70px,10vh,130px) var(--rand);display:grid;grid-template-columns:1fr;align-content:space-between;gap:40px}
+.coaches h2{font-size:min(8.6vw,140px);margin-left:-.035em}
+.koepfe{position:absolute;right:-7vw;bottom:0;height:min(100%,68vw);aspect-ratio:520/516;display:grid;overflow:clip}
+.koepfe .figur{grid-area:1/1;min-height:0;visibility:hidden}
+.koepfe .an{visibility:visible}
+.namen{display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--r)*3) calc(var(--p)*3)}
+.namen .taste{min-width:calc(var(--p)*26);min-height:68px;justify-content:flex-start;font-size:17px}
+.namen .auf{text-align:left}
+.namen b{font-size:23px;font-weight:720;display:block}
+
+/* ── Probetraining ── */
+.probe{min-height:min(100svh,900px);padding:clamp(90px,14vh,170px) var(--rand) clamp(70px,10vh,120px);display:flex;flex-direction:column;justify-content:flex-end}
+.probe h2{font-size:min(12.6vw,200px);margin:0 0 .2em -.035em}
+.probe .lese{max-width:44ch;margin-bottom:34px;font-size:18px}
+.mono{position:absolute;right:var(--rand);top:12%;width:min(38vw,600px);aspect-ratio:148/123;background:url(__MONOA__) center/contain no-repeat;opacity:.13}
+.gl .mono{opacity:1}
+.gl .mono{background:none}
+
+/* ── Fuss ── */
+footer{padding:46px var(--rand) 40px;display:flex;flex-wrap:wrap;gap:30px clamp(36px,5vw,90px);font-size:16px;font-stretch:80%}
+footer address{font-style:normal}
+footer ul{list-style:none}
+footer ul a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer li{line-height:1.5}
+footer .recht{width:100%;display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;color:var(--leise)}
+
+/* ── Telefon: eigene Komposition ── */
+@media(max-width:699px){
+  :root{--rand:20px}
+  body{font-size:17px}
+  header{padding-top:12px}
+  header nav{display:none}
+  .marke img{width:116px}
+  .kopf{height:auto;min-height:100svh;max-height:none;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--rand) 34px}
+  .kopf{--s:min(.53vw,.245svh)}   /* ein Bildpunkt der Vorlage */
+  .kopf .figur{width:calc(var(--s)*380);height:calc(var(--s)*232);aspect-ratio:auto;right:auto;left:50%;top:12px;margin-left:calc(var(--s)*-170)}
+  .kopf .figur img{object-position:50% 12%}
+  .kopftext{position:relative;left:auto;bottom:auto;padding-top:calc(var(--s)*218)}
+  .kopf .etikett{display:none}
+  h1{font-size:min(23.5vw,15svh);margin:0 0 .26em -.03em}
+  h1 span{display:inline}
+  h1 span:first-child{display:block}
+  .unter{gap:20px}
+  .griffe{gap:calc(var(--r)*3) calc(var(--p)*2)}
+  .kopf .griffe .taste{flex:1 1 auto;padding:0 14px;min-height:58px}
+  .plan{padding-top:64px;padding-bottom:40px}
+  .plan h2,.coaches h2{font-size:14.6vw}
+  .quelle{margin:26px 0 4px}
+  .slot .kurs{padding-left:14px}
+  #auskunft{width:auto}
+  #auskunft .auf{padding:22px 54px 14px 20px}
+  .grund{height:auto;padding:0 var(--rand) 26px}
+  .grund #gruppe{display:none}
+  .grund #ruderer{display:block;position:relative;inset:auto;width:104.4vw;height:131vw;margin:0 0 -7vw calc(var(--rand)*-1 - 2vw)}
+  .grund h2{font-size:21.5vw;margin:22px 0 22px -.03em}
+  .grund h2 span{position:static}
+  .grund .lese{position:static;max-width:34ch}
+  .grund .lese+.lese{margin-top:12px}
+  .preis{display:block;padding-top:40px;padding-bottom:26px}
+  #h-preis{font-size:39.5vw;margin-bottom:.12em}
+  .satz{font-size:min(21px,5.6vw)}
+  .stellen{margin:34px 0 40px;flex-wrap:wrap;gap:24px calc(var(--p)*5)}
+  .stellen .taste{width:calc(var(--p)*10);min-width:46px}
+  .mehr{grid-template-columns:1fr;padding-top:30px}
+  .coaches{display:block;min-height:0;padding-top:44px;padding-bottom:30px}
+  .koepfe{position:relative;right:auto;width:146vw;height:auto;margin:20px 0 0 calc(var(--rand)*-1 - 23vw)}
+  .namen{grid-template-columns:1fr 1fr;margin-top:14px;position:relative}
+  .namen .taste{min-width:0;padding:0 16px;min-height:66px}
+  .probe{min-height:0;padding-top:58vw;padding-bottom:36px}
+  .probe h2{font-size:18.6vw;margin-bottom:.34em}
+  .mono{left:14vw;right:auto;top:14px;width:64vw}
+  .taste.gross{min-height:66px;padding:0 20px;font-size:19px;flex:1 1 100%}
+  footer{display:grid;gap:18px;padding-top:26px}
+}
+@media(min-width:700px) and (max-width:999px){
+  .stellen{grid-column:1/-1}.mehr{grid-template-columns:1fr 1fr}
+  .coaches{min-height:78vw}
+}
+/* Hochkant-Tafeln: der Heber oben in voller Breite, der Satz darunter */
+@media(min-width:700px) and (max-width:999px) and (orientation:portrait){
+  .kopf{height:auto;max-height:none;padding:calc(40px + 80vw) var(--rand) 40px}
+  .kopf .figur{--h:86vw;right:auto;left:50%;margin-left:calc(var(--h)*-.57);top:40px}
+  .kopftext{position:relative;left:auto;bottom:auto}
+  h1{font-size:17.4vw}
+  h1 span{display:inline}
+  h1 span:first-child{display:block}
+}
+@media(min-width:1000px) and (max-width:1200px){.gesetzt .tag h3{font-size:18px;font-stretch:68%}}
+</style>
+</head>
+<body>
+<a class="sprung" href="#plan">Zum Wochenplan</a>
 <div id="wand" aria-hidden="true"><canvas></canvas></div>
-<main><section class="kopf"><div class="figur"></div></section><div class="leer"></div></main>
+
+<header>
+  <a class="marke" href="#anfang"><img src="__LOGO__" width="451" height="123" alt="Trojan Performance"></a>
+  <nav aria-label="Seite"><a href="#plan">Wochenplan</a><a href="#preis">Preis</a><a href="#coaches">Coaches</a><a href="#probe">Probetraining</a></nav>
+</header>
+
+<main>
+<section class="kopf" id="anfang">
+  <div class="figur" id="heber" role="img" aria-label="Ein Athlet sitzt tief in der Kniebeuge und hält die Langhantel gestreckt über dem Kopf."><noscript><img src="../assets/matrix-ii/still-heber.webp" alt="" width="780" height="736"></noscript></div>
+  <div class="kopftext">
+    <p class="etikett">Offizieller HYROX Training Club</p>
+    <h1 class="druck"><span>Ein Kurs</span> <span>passt</span> <span>zu dir.</span></h1>
+    <div class="unter">
+      <p class="lese">Sieben Tage die Woche, in jeder Einheit ein Coach mit dir auf der Fläche.</p>
+      <p class="griffe">
+        <a class="taste blau" href="mailto:office@trojanperformance.at?subject=Probetraining"><span class="auf">Probetraining buchen</span></a>
+        <a class="taste" href="#plan"><span class="auf">Wochenplan</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="h-plan">
+  <div class="planrahmen">
+    <h2 class="druck" id="h-plan"><span>Wann trainierst du?</span></h2>
+    <p class="quelle" id="quelle" role="status">Der Plan kommt aus dem Buchungssystem.</p>
+    <div class="woche" id="woche">
+      <noscript><p class="lese">Der Wochenplan wird aus dem Buchungssystem geladen und braucht dafür JavaScript. Ohne das hilft ein Anruf: <a href="tel:+4367682277302">+43 676 8227 7302</a>.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="grund" id="grund" aria-labelledby="h-grund">
+  <div class="figur" id="gruppe" role="img" aria-label="Ein Coach steht mit der Langhantel über dem Kopf vor der Gruppe, die Gruppe zieht mit."><noscript><img src="../assets/matrix-ii/still-gruppe.webp" alt="" width="900" height="720" loading="lazy"></noscript></div>
+  <div class="figur" id="ruderer" role="img" aria-label="Ein Mann zieht am Rudergerät, den Blick nach vorn."><noscript><img src="../assets/matrix-ii/still-ruderer.webp" alt="" width="520" height="653" loading="lazy"></noscript></div>
+  <h2 class="druck" id="h-grund"><span class="li">In jedem</span> <span class="li">Kurs steht</span> <span class="re">ein Coach</span> <span class="re">mit dir.</span></h2>
+  <p class="lese li">Die kleinsten Kurse sind bei 12&nbsp;Leuten voll, die meisten bei&nbsp;16. Der Coach korrigiert dich, er sagt nicht nur an.</p>
+  <p class="lese re">75&nbsp;Minuten pro Einheit, dazu ein eigener Kraftaufbauplan. Vorkenntnisse braucht es keine.</p>
+</section>
+
+<section class="preis" id="preis" aria-labelledby="h-preis">
+  <h2 id="h-preis"><span class="nur-vor">Preis: </span><span id="zahl" aria-live="polite">150&nbsp;€</span></h2>
+  <div class="preistext">
+    <p class="satz"><b>im Monat für <span id="satz-e">drei</span> Einheiten pro Woche.</b> Keine Einschreibgebühr.</p>
+    <p class="lese">Drei empfehlen wir zum Einstieg: zwei für die Kraft, eine für die Ausdauer. Nicht das billigste Gym der Stadt.</p>
+  </div>
+  <div class="stellen">
+    <fieldset id="umfang"><legend>Einheiten pro Woche</legend>
+      <button class="taste" type="button" data-e="2" aria-pressed="false"><span class="auf">2</span></button><button class="taste" type="button" data-e="3" aria-pressed="true"><span class="auf">3</span></button><button class="taste" type="button" data-e="6" aria-pressed="false"><span class="auf">6</span></button>
+    </fieldset>
+    <fieldset id="bindung"><legend>Bindung in Monaten</legend>
+      <button class="taste" type="button" data-m="1" aria-pressed="true"><span class="auf">1</span></button><button class="taste" type="button" data-m="6" aria-pressed="false"><span class="auf">6</span></button><button class="taste" type="button" data-m="12" aria-pressed="false"><span class="auf">12</span></button>
+    </fieldset>
+  </div>
+  <details id="mehr">
+    <summary class="taste"><span class="auf">Einzelpreise, Vertrag, SVS</span></summary>
+    <div class="mehr">
+      <dl><dt>Probetraining</dt><dd>15&nbsp;€</dd><dt>Drop-in</dt><dd>25&nbsp;€</dd><dt>10er-Block, ein Jahr gültig</dt><dd>200&nbsp;€</dd><dt>Personal Training</dt><dd>100&nbsp;€</dd><dt>Open Gym, täglich 06:00–22:00, monatlich kündbar</dt><dd>60&nbsp;€</dd></dl>
+      <dl><dt>2 Einheiten pro Woche</dt><dd>130 · 120 · 110&nbsp;€</dd><dt>3 Einheiten pro Woche</dt><dd>150 · 140 · 130&nbsp;€</dd><dt>6 Einheiten pro Woche</dt><dd>170 · 160 · 150&nbsp;€</dd><dt class="breit">Je Monat, mit 1, 6 oder 12&nbsp;Monaten Bindung.</dt></dl>
+      <div><p><b>Pause</b> Bei 6&nbsp;Monaten einmal, bei 12 zweimal, je bis zu 4&nbsp;Wochen. Bei triftigem Grund ist der Vertrag übertragbar.</p>
+      <p><b>SVS</b> Selbstständig und SVS-versichert? Dann überweist dir die SVS 100&nbsp;€ aufs Konto, für jeden Tarif außer Open Gym und für den 10er-Block.</p></div>
+    </div>
+  </details>
+</section>
+
+<section class="coaches" id="coaches" aria-labelledby="h-coaches">
+  <h2 class="druck" id="h-coaches"><span>Vier Coaches.</span> <span>Zwei davon</span> <span>Brüder.</span></h2>
+  <div class="koepfe" id="koepfe">
+    <div class="figur an" data-c="mike" role="img" aria-label="Coach Mike"><noscript><img src="../assets/matrix-ii/still-mike.webp" alt="" width="520" height="516" loading="lazy"></noscript></div>
+    <div class="figur" data-c="dominik" role="img" aria-label="Coach Dominik"><noscript><img src="../assets/matrix-ii/still-dominik.webp" alt="" width="520" height="516" loading="lazy"></noscript></div>
+    <div class="figur" data-c="diego" role="img" aria-label="Coach Diego"><noscript><img src="../assets/matrix-ii/still-diego.webp" alt="" width="520" height="516" loading="lazy"></noscript></div>
+    <div class="figur" data-c="benni" role="img" aria-label="Coach Benni"><noscript><img src="../assets/matrix-ii/still-benni.webp" alt="" width="520" height="516" loading="lazy"></noscript></div>
+  </div>
+  <div class="namen" id="namen" role="group" aria-label="Coaches">
+    <button class="taste" type="button" data-c="mike" aria-pressed="true"><span class="auf"><b>Mike</b> Gründer</span></button>
+    <button class="taste" type="button" data-c="dominik" aria-pressed="false"><span class="auf"><b>Dominik</b> Gründer</span></button>
+    <button class="taste" type="button" data-c="diego" aria-pressed="false"><span class="auf"><b>Diego</b></span></button>
+    <button class="taste" type="button" data-c="benni" aria-pressed="false"><span class="auf"><b>Benni</b></span></button>
+  </div>
+</section>
+
+<section class="probe" id="probe" aria-labelledby="h-probe">
+  <div class="mono" id="mono"></div>
+  <h2 class="druck" id="h-probe"><span>Einmal</span> <span>mittrainieren.</span></h2>
+  <p class="lese">Eine Einheit, ein Coach, 75&nbsp;Minuten, 15&nbsp;€. Handtuch, Trinkflasche, Hallenschuhe mit sauberer Sohle, mehr braucht es nicht.</p>
+  <p class="griffe">
+    <a class="taste blau gross" href="mailto:office@trojanperformance.at?subject=Probetraining"><span class="auf">Probetraining buchen</span></a>
+    <a class="taste gross" href="tel:+4367682277302"><span class="auf">+43 676 8227 7302</span></a>
+  </p>
+</section>
+</main>
+
+<footer>
+  <p>Performance Center in Klagenfurt am Wörthersee.<br>Erster offizieller HYROX Training Club in Kärnten.</p>
+  <address>Sebastiangasse 1<br>9020 Klagenfurt am Wörthersee<br>Gratis Parkplätze rund ums Gebäude</address>
+  <ul><li><a href="mailto:office@trojanperformance.at">office@trojanperformance.at</a></li><li><a href="tel:+4367682277302">+43 676 8227 7302</a></li></ul>
+  <ul><li><a href="https://www.instagram.com/trojan.performance/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/trojanperformanceofficial" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/channel/UChUZebvjDwrWEdOCa86xNiA" target="_blank" rel="noopener">YouTube</a></li></ul>
+  <ul class="recht"><li>© 2026 Trojan Performance</li><li><a href="#" data-leer>Impressum</a></li><li><a href="#" data-leer>Datenschutz</a></li></ul>
+</footer>
+
+<dialog id="auskunft" aria-labelledby="a-name">
+  <div class="auf">
+    <p class="a-zeit" id="a-zeit"></p>
+    <h3 id="a-name"></h3>
+    <p class="a-text" id="a-text"></p>
+    <p class="a-fuss"><a href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a></p>
+    <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  </div>
+</dialog>
 <script>
-/* Umrisse aus Archivo (Breite 62/75, Stärke 900), Versalhöhe = 100. Als Pfad
+'use strict';
+/* Ziffernumrisse aus Archivo (Breite 75, Stärke 900), Versalhöhe = 100. Als Pfad
    statt als Canvas-Schrift: nicht jeder Browser reicht die Breitenachse an 2D durch. */
-const BLOCK={"E":[67.3,"M5.8 100V-0.3H63.4V22.7H32.5V37.6H58.2V60.6H32.5V77H64.1V100Z"],"I":[38.3,"M5.8 100V-0.3H32.5V100Z"],"N":[75.5,"M5.8 100V-0.3H31.5L40.4 29.9Q40.8 31.5 41.3 33.1Q41.8 34.7 42.3 36.5Q42.9 38.3 43.3 40.4H44Q44 37.8 44 35.1Q44 32.5 44 29.9V-0.3H69.7V100H43.9L35.1 69.7Q34.3 66.8 33.5 63.7Q32.8 60.6 32.1 57.7H31.3Q31.3 60.6 31.3 63.7Q31.3 66.8 31.3 69.7V100Z"],"K":[74.3,"M5.8 100V-0.3H32.5V40.1L46.8 -0.3H74.3L56.7 43.9L75.1 100H45.9L38.6 68.1L32.5 76.1V100Z"],"U":[73.3,"M36.7 101.7Q27 101.7 19.8 98.5Q12.7 95.2 8.9 87.5Q5.1 79.7 5.1 66.5V-0.3H31.8V67.9Q31.8 73 32.5 76Q33.2 79 36.4 79Q39.8 79 40.7 76Q41.5 73 41.5 67.9V-0.3H68.2V66.5Q68.2 79.7 64.4 87.5Q60.6 95.2 53.6 98.5Q46.6 101.7 36.7 101.7Z"],"R":[74.2,"M5.8 100V-0.3H42.1Q53.4 -0.3 59.6 3.8Q65.9 7.9 68.4 14.9Q71 21.9 71 30.5Q71 38.3 69.4 45.3Q67.8 52.2 62.8 57.3L73.9 100H46.4L39.5 66.3H32.5V100ZM32.5 45.2H38.6Q42.1 45.2 43.2 41.5Q44.3 37.8 44.3 33.1Q44.3 29.9 43.8 27.3Q43.3 24.8 42.1 23.2Q41 21.6 38.6 21.6H32.5Z"],"S":[68.4,"M35.3 101.7Q28.7 101.7 23 100.4Q17.3 99.1 13 95.7Q8.6 92.3 6.1 86.2Q3.6 80 3.6 70.3Q3.6 70 3.6 68.9Q3.6 67.8 3.8 67.2H29.2Q29.2 67.9 29.2 68.7Q29.2 69.5 29.2 70.3Q29.2 74.1 29.9 75.9Q30.6 77.8 31.8 78.5Q32.9 79.2 34.4 79.2Q35.4 79.2 36.2 78.9Q36.9 78.6 37.5 78Q38 77.4 38.4 76.5Q38.8 75.7 38.9 74.5Q39.1 73.3 39.1 72Q39.1 69.2 37.6 67.3Q36.2 65.5 33.7 64Q31.3 62.5 28.3 61.2Q25.2 59.8 21.9 58.2Q18.7 56.6 15.6 54.3Q12.5 52 10.1 48.7Q7.7 45.3 6.3 40.7Q4.8 36 4.8 29.6Q4.8 20.8 7.3 14.8Q9.8 8.7 14.1 5Q18.5 1.3 24 -0.4Q29.4 -2.2 35.4 -2.2Q41.4 -2.2 46.6 -0.7Q51.9 0.7 55.8 3.9Q59.8 7.1 62 12.5Q64.3 17.9 64.3 25.8V30H39.2V28.3Q39.2 25.8 39 24.1Q38.8 22.4 38 21.6Q37.3 20.7 35.6 20.7Q34.1 20.7 33.2 21.4Q32.4 22.2 32.1 23.4Q31.8 24.6 31.8 26.4Q31.8 29.4 33.2 31.6Q34.7 33.8 37.2 35.3Q39.7 36.9 42.7 38.3Q45.8 39.7 49 41.3Q52.2 42.9 55.2 45Q58.3 47.2 60.8 50.4Q63.3 53.6 64.7 58.2Q66.2 62.7 66.2 69Q66.2 79.9 62.5 87.2Q58.7 94.5 51.9 98.1Q45 101.7 35.3 101.7Z"],"P":[70.7,"M5.8 100V-0.3H43.9Q53.4 -0.3 59.1 3.9Q64.9 8 67.4 15.6Q70 23.2 70 33.4Q70 43.9 67.2 51.8Q64.4 59.8 58.6 64.3Q52.8 68.8 43.4 68.8H32.5V100ZM32.5 47.1H37.9Q41.1 47.1 42.1 43.4Q43.1 39.7 43.1 34.3Q43.1 30.6 42.8 27.8Q42.4 24.9 41.3 23.3Q40.1 21.7 37.9 21.7H32.5Z"],"A":[77.3,"M0 100 20 -0.3H57.3L77.3 100H49.1L47.1 85.3H29.3L27.4 100ZM32.4 63.1H44.2L41.1 40.7Q41 39.4 40.7 37.2Q40.5 35 40.2 32.3Q39.9 29.6 39.6 26.9Q39.2 24.2 38.9 22H37.6Q37.3 24.8 37 28.2Q36.6 31.6 36.2 34.9Q35.9 38.2 35.4 40.7Z"],"T":[69.2,"M21.4 100V22.7H2.2V-0.3H67.1V22.7H48.1V100Z"],"Z":[69.2,"M2.2 100V89.7L32.2 22.7H4.5V-0.3H66.3V10.1L36.3 77H67.1V100Z"],"D":[74.2,"M5.8 100V-0.3H38.8Q51 -0.3 57.7 5Q64.4 10.3 67.1 21.3Q69.8 32.2 69.8 49.4Q69.8 66.5 67 77.7Q64.1 88.9 57.3 94.5Q50.4 100 38.2 100ZM32.5 77H36.6Q38.8 77 40.1 76Q41.4 75.1 41.9 73Q42.4 70.8 42.6 67.6Q42.7 64.3 42.7 59.8V42.1Q42.7 37.5 42.6 33.9Q42.4 30.3 41.9 27.8Q41.4 25.4 40.1 24.1Q38.8 22.7 36.6 22.7H32.5Z"],"W":[106.3,"M15.9 100 0.3 -0.3H27.7L30.8 45.5Q30.9 46.6 31 49.3Q31.2 52 31.4 55.2Q31.6 58.5 31.8 61.2H33.1Q33.2 59.2 33.5 56.9Q33.7 54.5 33.9 52.3Q34.1 50 34.3 48.2Q34.4 46.4 34.4 45.5L39.8 -0.3H68.8L73 45.5Q73.2 46.9 73.4 49.7Q73.6 52.5 73.8 55.6Q74.1 58.7 74.2 61.2H75.5Q75.5 59.5 75.7 57.2Q75.8 55 75.9 52.8Q75.9 50.6 76.1 48.7Q76.2 46.8 76.4 45.5L80.6 -0.3H106L90.4 100H60.3L55.1 54.2Q55 52.2 54.7 49.3Q54.5 46.5 54.3 43.6Q54.1 40.7 53.9 38.5H52.6Q52.5 41 52.2 44.1Q51.9 47.2 51.6 50Q51.3 52.8 51.2 54.2L45.9 100Z"],".":[32.4,"M5.8 100V73.9H26.5V100Z"],"?":[61.8,"M22.2 65.3V58Q22.2 55.1 23 52.6Q23.9 50 25.3 47.6Q26.7 45.2 28.3 42.8Q29.9 40.4 31.3 37.9Q32.7 35.4 33.5 32.6Q34.4 29.7 34.4 26.5Q34.4 23.9 34.1 22.1Q33.8 20.3 33.3 19.2Q32.8 18.1 32.1 17.6Q31.3 17.2 30.3 17.2Q29 17.2 28.1 18.1Q27.3 19 26.7 20.6Q26.2 22.3 26.1 24.8Q25.9 27.3 25.9 30.3Q25.9 31.3 25.9 32.3Q25.9 33.2 25.9 34.3H3.2Q3.1 33.1 3 31.6Q2.9 30.2 2.9 28.7Q2.9 23 4 18.2Q5.1 13.4 7.4 9.7Q9.8 6 13.1 3.4Q16.5 0.7 21.1 -0.7Q25.7 -2 31.5 -2Q36.2 -2 40.3 -0.9Q44.5 0.3 47.9 2.6Q51.3 4.8 53.8 8.1Q56.3 11.4 57.6 15.5Q58.9 19.5 58.9 24.5Q58.9 30 57.7 34.4Q56.4 38.8 54.4 42.2Q52.5 45.6 50.2 48.4Q48 51.2 46 53.5Q44 55.8 42.8 57.9Q41.5 60.1 41.5 62.2V65.3ZM21.4 100V73.9H42.1V100Z"]},
-ZIFFER={"0":[75.8,"M37.8 101.7Q27.5 101.7 21 98.2Q14.5 94.6 10.9 87.8Q7.4 81.1 6 71.5Q4.6 61.9 4.6 49.9Q4.6 37.8 6.1 28.2Q7.5 18.6 11.1 11.9Q14.8 5.1 21.4 1.5Q28 -2 38.2 -2Q48.6 -2 55 1.5Q61.5 5.1 65 11.9Q68.5 18.6 69.8 28.2Q71.2 37.8 71.2 49.9Q71.2 61.9 69.8 71.5Q68.4 81.1 64.7 87.8Q61.1 94.6 54.6 98.2Q48.1 101.7 37.8 101.7ZM37.9 82.3Q41 82.3 42.8 80.3Q44.5 78.3 45.2 73.5Q45.8 68.7 45.8 60.5V39Q45.8 30.7 45.2 26Q44.5 21.4 42.8 19.4Q41 17.4 37.9 17.4Q35 17.4 33.2 19.4Q31.4 21.4 30.7 26Q30 30.7 30 39V60.5Q30 68.7 30.7 73.5Q31.4 78.3 33.2 80.3Q35 82.3 37.9 82.3Z"],"1":[68.8,"M7.3 100V79.5H24.1V32.1H7.3V15.3Q12.6 14.9 18.6 12.5Q24.7 10.2 30.6 6.7Q36.4 3.2 40.8 -0.4H49.7V79.5H66.2V100Z"],"2":[74.2,"M4.8 100V93Q4.8 86.8 6.7 81.4Q8.7 76 11.8 71.3Q15 66.5 19 62.2Q22.9 57.9 26.8 53.8Q31.5 49 35.2 44.9Q38.9 40.8 41.2 36.6Q43.4 32.4 43.4 27.2Q43.4 24.6 42.8 22.4Q42.1 20.3 40.7 19Q39.2 17.7 36.4 17.7Q33.8 17.7 32.2 19.1Q30.5 20.5 29.6 23.2Q28.7 25.9 28.7 29.9V35.1H5.4Q5.2 34.1 5.2 32.6Q5.1 31.2 5.1 30.2Q5.1 20.3 8.8 13.1Q12.5 5.9 19.9 1.9Q27.3 -2 38.5 -2Q45.5 -2 51.1 -0.2Q56.6 1.7 60.6 5.4Q64.6 9.1 66.7 14.4Q68.8 19.7 68.8 26.4Q68.8 33 67.2 38.4Q65.6 43.7 62.6 48.3Q59.6 52.9 55.4 57.4Q51.2 61.9 46 66.8Q43.4 69.1 41.4 71.2Q39.4 73.2 38 75Q36.6 76.8 35.6 78.5H69.7V100Z"],"3":[75.5,"M36.8 101.7Q25.4 101.7 18.1 98.1Q10.8 94.4 7.3 87.8Q3.8 81.3 3.8 73V70H27.8V72.5Q27.8 76.6 29.8 79.3Q31.7 82.1 36.5 82.1Q41.6 82.1 43.4 78.8Q45.2 75.4 45.2 69Q45.2 65.5 44.4 63.2Q43.6 60.9 42 59.7Q40.4 58.4 38 58.4H29.8V39.9H36.7Q39.1 39.9 40.4 38.6Q41.8 37.3 42.5 34.7Q43.2 32 43.2 27.8Q43.2 24.8 42.5 22.5Q41.9 20.2 40.4 18.9Q38.9 17.5 36.3 17.5Q33.9 17.5 32.3 18.7Q30.7 19.9 29.9 21.9Q29.1 23.9 29.1 26.4V28H6.3V25.1Q6.3 17.3 9.9 11.2Q13.6 5 20.7 1.5Q27.8 -2 38.2 -2Q48.2 -2 55 1.5Q61.9 5 65.4 11.1Q68.8 17.1 68.8 24.9Q68.8 30.8 67.1 35.3Q65.4 39.8 62.7 42.7Q60.1 45.7 57 47.2V48Q63.3 50.6 67.2 56.4Q71.1 62.3 71.1 71.7Q71 80.3 67.3 87.1Q63.7 93.9 56.2 97.8Q48.7 101.7 36.8 101.7Z"],"4":[74.9,"M38.4 100V79.8H2.1V59.4Q5.9 52.4 9.4 42.8Q13 33.3 15.9 21.8Q18.9 10.4 20.6 -2H46.4Q45.8 2.8 43.9 9.1Q42 15.4 39.2 22.5Q36.4 29.6 33.2 36.5Q29.9 43.3 26.5 49.4Q23.1 55.4 20 59.6H38.4V46.8Q39.9 43.9 41.9 39.5Q43.9 35.1 46.1 29.9Q48.2 24.6 50 19.3Q51.8 13.9 52.7 9.4H63.4V59.6H72.9V79.8H63.4V100Z"],"5":[75.2,"M38.4 101.7Q27.3 101.7 19.6 98Q11.9 94.2 7.9 86.8Q4 79.4 4 68.4H28Q28 72.1 28.8 75.2Q29.7 78.3 31.6 80.2Q33.6 82.1 36.9 82.1Q40.1 82.1 42 80Q43.9 78 44.8 74.5Q45.6 71.1 45.6 66.8Q45.6 62.4 44.8 59Q44 55.7 42.2 53.7Q40.3 51.7 37.1 51.7Q34.3 51.7 32.6 53.1Q31 54.4 30.2 56.1Q29.4 57.7 28.9 58.9L7.8 55.8L11 -0.3H65.2V21.2H31.1L30 38Q30.9 37.3 32.9 36.2Q34.9 35 37.8 34Q40.8 33.1 44.8 33.1Q53.2 33.1 59 36.7Q64.9 40.4 67.9 47.9Q71 55.5 71 67.2Q71 77.3 67 85.2Q63 93 55.8 97.4Q48.5 101.7 38.4 101.7Z"],"6":[75.9,"M38.6 101.7Q30 101.7 23.7 99.1Q17.3 96.5 13.1 90.7Q8.9 84.9 6.8 75.4Q4.6 66 4.6 52.3Q4.6 37 6.8 26.5Q9 16.1 13.3 9.8Q17.6 3.5 23.9 0.7Q30.3 -2 38.9 -2Q48.1 -2 55 1.4Q61.8 4.9 65.7 12.4Q69.5 19.8 69.5 31.8H46.4Q46.4 26.5 45.5 23.4Q44.7 20.2 42.9 18.8Q41.1 17.4 38.5 17.4Q35.1 17.4 33.2 19.8Q31.4 22.2 30.7 27.9Q30.1 33.5 30.1 43.4Q31.9 41 34.5 39.4Q37.1 37.8 40.2 36.9Q43.3 36 46.2 36Q53.8 36 59.6 39.3Q65.3 42.5 68.6 49.2Q71.8 55.9 71.8 66.3Q71.8 78.8 67.7 86.6Q63.6 94.4 56.2 98.1Q48.8 101.7 38.6 101.7ZM38.6 82.3Q41.7 82.3 43.6 80.8Q45.5 79.3 46.4 76.2Q47.3 73.1 47.3 68Q47.3 63.3 46.4 60.3Q45.5 57.4 43.7 55.9Q41.9 54.5 38.7 54.5Q35.6 54.5 33.7 55.9Q31.8 57.3 31 60.2Q30.1 63.1 30.1 67.7Q30.1 72.9 30.9 76.1Q31.7 79.3 33.6 80.8Q35.5 82.3 38.6 82.3Z"],"7":[71.3,"M14.1 100Q14.1 88.7 16 78Q17.9 67.3 21.4 57.3Q24.9 47.4 29.5 38.4Q34.1 29.3 39.4 21.3H2.7V-0.3H68.7V13Q64.4 19.8 60.3 27Q56.2 34.3 52.7 41.9Q49.2 49.6 46.5 57.6Q43.9 65.6 42.5 74.1Q41 82.5 41 91.4V100Z"],"8":[74.6,"M37.3 101.7Q26.9 101.7 19.3 98.5Q11.7 95.2 7.7 88.7Q3.6 82.1 3.6 72.4Q3.6 63.3 7.3 57.7Q11 52.2 16.7 49.1Q10.6 44.5 8.1 39Q5.5 33.5 5.5 27.3Q5.5 17.4 9.7 10.8Q13.8 4.3 21.1 1.1Q28.3 -2 37.3 -2Q46.3 -2 53.5 1.1Q60.8 4.3 65 10.8Q69.1 17.4 69.1 27.3Q69.1 33.6 66.6 39.1Q64 44.6 58 49.1Q63.7 52.2 67.4 57.7Q71.1 63.3 71.1 72.4Q71.1 82.1 67 88.7Q62.9 95.2 55.3 98.5Q47.7 101.7 37.3 101.7ZM37.3 82.5Q41.7 82.5 43.5 79.2Q45.4 75.9 45.4 70Q45.4 64 43.5 61Q41.6 57.9 37.3 57.9Q33 57.9 31.2 61Q29.3 64 29.3 70Q29.3 75.9 31.1 79.2Q32.9 82.5 37.3 82.5ZM37.3 39.9Q41.4 39.9 43.3 37.2Q45.2 34.5 45.2 28.6Q45.2 22.6 43.3 19.9Q41.5 17.3 37.3 17.3Q33.1 17.3 31.3 19.9Q29.5 22.6 29.5 28.6Q29.5 34.5 31.4 37.2Q33.2 39.9 37.3 39.9Z"],"9":[75.9,"M37 101.7Q27.9 101.7 20.9 98.3Q14 94.8 10.2 87.3Q6.4 79.9 6.4 67.9H29.5Q29.5 73.1 30.4 76.3Q31.3 79.5 33 80.9Q34.8 82.3 37.3 82.3Q40.9 82.3 42.7 79.9Q44.5 77.4 45.1 71.8Q45.7 66.2 45.7 56.3Q44.1 58.6 41.4 60.2Q38.7 61.9 35.7 62.8Q32.6 63.7 29.7 63.7Q22.2 63.7 16.3 60.4Q10.5 57.2 7.3 50.4Q4 43.6 4 33.4Q4 20.9 8.1 13.1Q12.2 5.3 19.7 1.6Q27.2 -2 37.3 -2Q45.8 -2 52.2 0.6Q58.6 3.2 62.8 9Q67 14.8 69.1 24.2Q71.2 33.6 71.2 47.4Q71.2 62.7 69 73.2Q66.9 83.6 62.6 89.9Q58.3 96.2 51.9 99Q45.5 101.7 37 101.7ZM37.1 45.3Q40.3 45.3 42.2 43.8Q44 42.4 44.9 39.5Q45.7 36.6 45.7 32.1Q45.7 26.9 44.9 23.7Q44.1 20.5 42.3 19Q40.4 17.4 37.2 17.4Q34.1 17.4 32.2 18.9Q30.3 20.4 29.4 23.5Q28.6 26.7 28.6 31.8Q28.6 36.4 29.4 39.4Q30.3 42.4 32.1 43.8Q34 45.3 37.1 45.3Z"],"€":[78.0,"M53.1 101.7Q47.6 101.7 41.6 100Q35.6 98.3 30 94.3Q24.4 90.3 20.1 83.6Q15.8 76.9 13.6 66.9H1.7V54.1H12.2Q12 53 12 51.9Q12 50.9 12 49.8Q12 48.7 12 47.7Q12 46.7 12.2 45.6H1.7V32.8H13.6Q15.8 22.8 20 16.1Q24.3 9.4 29.9 5.4Q35.5 1.4 41.5 -0.3Q47.6 -2 53.3 -2Q59.4 -2 64.2 -1.2Q69 -0.4 71.5 0.4V20.3Q69.6 19.5 65.7 18.5Q61.9 17.6 57.4 17.6Q52.6 17.6 49 19.4Q45.4 21.2 43.1 24.7Q40.8 28.1 39.4 32.8H61.4V45.6H37.6Q37.4 46.5 37.4 47.6Q37.4 48.6 37.4 49.8Q37.4 50.9 37.4 52Q37.5 53.2 37.6 54.1H61.4V66.9H39.5Q40.8 71.7 43.1 75.1Q45.4 78.5 49 80.3Q52.6 82.1 57.4 82.1Q61.9 82.1 65.7 81.1Q69.6 80.1 71.5 79.3V99Q68.7 99.9 63.9 100.8Q59.1 101.7 53.1 101.7Z"]};
+const ZIFFER={"0":[75.8,"M37.8 101.7Q27.5 101.7 21 98.2Q14.5 94.6 10.9 87.8Q7.4 81.1 6 71.5Q4.6 61.9 4.6 49.9Q4.6 37.8 6.1 28.2Q7.5 18.6 11.1 11.9Q14.8 5.1 21.4 1.5Q28 -2 38.2 -2Q48.6 -2 55 1.5Q61.5 5.1 65 11.9Q68.5 18.6 69.8 28.2Q71.2 37.8 71.2 49.9Q71.2 61.9 69.8 71.5Q68.4 81.1 64.7 87.8Q61.1 94.6 54.6 98.2Q48.1 101.7 37.8 101.7ZM37.9 82.3Q41 82.3 42.8 80.3Q44.5 78.3 45.2 73.5Q45.8 68.7 45.8 60.5V39Q45.8 30.7 45.2 26Q44.5 21.4 42.8 19.4Q41 17.4 37.9 17.4Q35 17.4 33.2 19.4Q31.4 21.4 30.7 26Q30 30.7 30 39V60.5Q30 68.7 30.7 73.5Q31.4 78.3 33.2 80.3Q35 82.3 37.9 82.3Z"],"1":[68.8,"M7.3 100V79.5H24.1V32.1H7.3V15.3Q12.6 14.9 18.6 12.5Q24.7 10.2 30.6 6.7Q36.4 3.2 40.8 -0.4H49.7V79.5H66.2V100Z"],"2":[74.2,"M4.8 100V93Q4.8 86.8 6.7 81.4Q8.7 76 11.8 71.3Q15 66.5 19 62.2Q22.9 57.9 26.8 53.8Q31.5 49 35.2 44.9Q38.9 40.8 41.2 36.6Q43.4 32.4 43.4 27.2Q43.4 24.6 42.8 22.4Q42.1 20.3 40.7 19Q39.2 17.7 36.4 17.7Q33.8 17.7 32.2 19.1Q30.5 20.5 29.6 23.2Q28.7 25.9 28.7 29.9V35.1H5.4Q5.2 34.1 5.2 32.6Q5.1 31.2 5.1 30.2Q5.1 20.3 8.8 13.1Q12.5 5.9 19.9 1.9Q27.3 -2 38.5 -2Q45.5 -2 51.1 -0.2Q56.6 1.7 60.6 5.4Q64.6 9.1 66.7 14.4Q68.8 19.7 68.8 26.4Q68.8 33 67.2 38.4Q65.6 43.7 62.6 48.3Q59.6 52.9 55.4 57.4Q51.2 61.9 46 66.8Q43.4 69.1 41.4 71.2Q39.4 73.2 38 75Q36.6 76.8 35.6 78.5H69.7V100Z"],"3":[75.5,"M36.8 101.7Q25.4 101.7 18.1 98.1Q10.8 94.4 7.3 87.8Q3.8 81.3 3.8 73V70H27.8V72.5Q27.8 76.6 29.8 79.3Q31.7 82.1 36.5 82.1Q41.6 82.1 43.4 78.8Q45.2 75.4 45.2 69Q45.2 65.5 44.4 63.2Q43.6 60.9 42 59.7Q40.4 58.4 38 58.4H29.8V39.9H36.7Q39.1 39.9 40.4 38.6Q41.8 37.3 42.5 34.7Q43.2 32 43.2 27.8Q43.2 24.8 42.5 22.5Q41.9 20.2 40.4 18.9Q38.9 17.5 36.3 17.5Q33.9 17.5 32.3 18.7Q30.7 19.9 29.9 21.9Q29.1 23.9 29.1 26.4V28H6.3V25.1Q6.3 17.3 9.9 11.2Q13.6 5 20.7 1.5Q27.8 -2 38.2 -2Q48.2 -2 55 1.5Q61.9 5 65.4 11.1Q68.8 17.1 68.8 24.9Q68.8 30.8 67.1 35.3Q65.4 39.8 62.7 42.7Q60.1 45.7 57 47.2V48Q63.3 50.6 67.2 56.4Q71.1 62.3 71.1 71.7Q71 80.3 67.3 87.1Q63.7 93.9 56.2 97.8Q48.7 101.7 36.8 101.7Z"],"4":[74.9,"M38.4 100V79.8H2.1V59.4Q5.9 52.4 9.4 42.8Q13 33.3 15.9 21.8Q18.9 10.4 20.6 -2H46.4Q45.8 2.8 43.9 9.1Q42 15.4 39.2 22.5Q36.4 29.6 33.2 36.5Q29.9 43.3 26.5 49.4Q23.1 55.4 20 59.6H38.4V46.8Q39.9 43.9 41.9 39.5Q43.9 35.1 46.1 29.9Q48.2 24.6 50 19.3Q51.8 13.9 52.7 9.4H63.4V59.6H72.9V79.8H63.4V100Z"],"5":[75.2,"M38.4 101.7Q27.3 101.7 19.6 98Q11.9 94.2 7.9 86.8Q4 79.4 4 68.4H28Q28 72.1 28.8 75.2Q29.7 78.3 31.6 80.2Q33.6 82.1 36.9 82.1Q40.1 82.1 42 80Q43.9 78 44.8 74.5Q45.6 71.1 45.6 66.8Q45.6 62.4 44.8 59Q44 55.7 42.2 53.7Q40.3 51.7 37.1 51.7Q34.3 51.7 32.6 53.1Q31 54.4 30.2 56.1Q29.4 57.7 28.9 58.9L7.8 55.8L11 -0.3H65.2V21.2H31.1L30 38Q30.9 37.3 32.9 36.2Q34.9 35 37.8 34Q40.8 33.1 44.8 33.1Q53.2 33.1 59 36.7Q64.9 40.4 67.9 47.9Q71 55.5 71 67.2Q71 77.3 67 85.2Q63 93 55.8 97.4Q48.5 101.7 38.4 101.7Z"],"6":[75.9,"M38.6 101.7Q30 101.7 23.7 99.1Q17.3 96.5 13.1 90.7Q8.9 84.9 6.8 75.4Q4.6 66 4.6 52.3Q4.6 37 6.8 26.5Q9 16.1 13.3 9.8Q17.6 3.5 23.9 0.7Q30.3 -2 38.9 -2Q48.1 -2 55 1.4Q61.8 4.9 65.7 12.4Q69.5 19.8 69.5 31.8H46.4Q46.4 26.5 45.5 23.4Q44.7 20.2 42.9 18.8Q41.1 17.4 38.5 17.4Q35.1 17.4 33.2 19.8Q31.4 22.2 30.7 27.9Q30.1 33.5 30.1 43.4Q31.9 41 34.5 39.4Q37.1 37.8 40.2 36.9Q43.3 36 46.2 36Q53.8 36 59.6 39.3Q65.3 42.5 68.6 49.2Q71.8 55.9 71.8 66.3Q71.8 78.8 67.7 86.6Q63.6 94.4 56.2 98.1Q48.8 101.7 38.6 101.7ZM38.6 82.3Q41.7 82.3 43.6 80.8Q45.5 79.3 46.4 76.2Q47.3 73.1 47.3 68Q47.3 63.3 46.4 60.3Q45.5 57.4 43.7 55.9Q41.9 54.5 38.7 54.5Q35.6 54.5 33.7 55.9Q31.8 57.3 31 60.2Q30.1 63.1 30.1 67.7Q30.1 72.9 30.9 76.1Q31.7 79.3 33.6 80.8Q35.5 82.3 38.6 82.3Z"],"7":[71.3,"M14.1 100Q14.1 88.7 16 78Q17.9 67.3 21.4 57.3Q24.9 47.4 29.5 38.4Q34.1 29.3 39.4 21.3H2.7V-0.3H68.7V13Q64.4 19.8 60.3 27Q56.2 34.3 52.7 41.9Q49.2 49.6 46.5 57.6Q43.9 65.6 42.5 74.1Q41 82.5 41 91.4V100Z"],"8":[74.6,"M37.3 101.7Q26.9 101.7 19.3 98.5Q11.7 95.2 7.7 88.7Q3.6 82.1 3.6 72.4Q3.6 63.3 7.3 57.7Q11 52.2 16.7 49.1Q10.6 44.5 8.1 39Q5.5 33.5 5.5 27.3Q5.5 17.4 9.7 10.8Q13.8 4.3 21.1 1.1Q28.3 -2 37.3 -2Q46.3 -2 53.5 1.1Q60.8 4.3 65 10.8Q69.1 17.4 69.1 27.3Q69.1 33.6 66.6 39.1Q64 44.6 58 49.1Q63.7 52.2 67.4 57.7Q71.1 63.3 71.1 72.4Q71.1 82.1 67 88.7Q62.9 95.2 55.3 98.5Q47.7 101.7 37.3 101.7ZM37.3 82.5Q41.7 82.5 43.5 79.2Q45.4 75.9 45.4 70Q45.4 64 43.5 61Q41.6 57.9 37.3 57.9Q33 57.9 31.2 61Q29.3 64 29.3 70Q29.3 75.9 31.1 79.2Q32.9 82.5 37.3 82.5ZM37.3 39.9Q41.4 39.9 43.3 37.2Q45.2 34.5 45.2 28.6Q45.2 22.6 43.3 19.9Q41.5 17.3 37.3 17.3Q33.1 17.3 31.3 19.9Q29.5 22.6 29.5 28.6Q29.5 34.5 31.4 37.2Q33.2 39.9 37.3 39.9Z"],"9":[75.9,"M37 101.7Q27.9 101.7 20.9 98.3Q14 94.8 10.2 87.3Q6.4 79.9 6.4 67.9H29.5Q29.5 73.1 30.4 76.3Q31.3 79.5 33 80.9Q34.8 82.3 37.3 82.3Q40.9 82.3 42.7 79.9Q44.5 77.4 45.1 71.8Q45.7 66.2 45.7 56.3Q44.1 58.6 41.4 60.2Q38.7 61.9 35.7 62.8Q32.6 63.7 29.7 63.7Q22.2 63.7 16.3 60.4Q10.5 57.2 7.3 50.4Q4 43.6 4 33.4Q4 20.9 8.1 13.1Q12.2 5.3 19.7 1.6Q27.2 -2 37.3 -2Q45.8 -2 52.2 0.6Q58.6 3.2 62.8 9Q67 14.8 69.1 24.2Q71.2 33.6 71.2 47.4Q71.2 62.7 69 73.2Q66.9 83.6 62.6 89.9Q58.3 96.2 51.9 99Q45.5 101.7 37 101.7ZM37.1 45.3Q40.3 45.3 42.2 43.8Q44 42.4 44.9 39.5Q45.7 36.6 45.7 32.1Q45.7 26.9 44.9 23.7Q44.1 20.5 42.3 19Q40.4 17.4 37.2 17.4Q34.1 17.4 32.2 18.9Q30.3 20.4 29.4 23.5Q28.6 26.7 28.6 31.8Q28.6 36.4 29.4 39.4Q30.3 42.4 32.1 43.8Q34 45.3 37.1 45.3Z"],"€":[78.0,"M53.1 101.7Q47.6 101.7 41.6 100Q35.6 98.3 30 94.3Q24.4 90.3 20.1 83.6Q15.8 76.9 13.6 66.9H1.7V54.1H12.2Q12 53 12 51.9Q12 50.9 12 49.8Q12 48.7 12 47.7Q12 46.7 12.2 45.6H1.7V32.8H13.6Q15.8 22.8 20 16.1Q24.3 9.4 29.9 5.4Q35.5 1.4 41.5 -0.3Q47.6 -2 53.3 -2Q59.4 -2 64.2 -1.2Q69 -0.4 71.5 0.4V20.3Q69.6 19.5 65.7 18.5Q61.9 17.6 57.4 17.6Q52.6 17.6 49 19.4Q45.4 21.2 43.1 24.7Q40.8 28.1 39.4 32.8H61.4V45.6H37.6Q37.4 46.5 37.4 47.6Q37.4 48.6 37.4 49.8Q37.4 50.9 37.4 52Q37.5 53.2 37.6 54.1H61.4V66.9H39.5Q40.8 71.7 43.1 75.1Q45.4 78.5 49 80.3Q52.6 82.1 57.4 82.1Q61.9 82.1 65.7 81.1Q69.6 80.1 71.5 79.3V99Q68.7 99.9 63.9 100.8Q59.1 101.7 53.1 101.7Z"]};
 /* ── Shader ────────────────────────────────────────────────────────────────
    Alles in CSS-Pixeln; Ursprung ist die linke obere Ecke der Leinwand, z zeigt
    zum Betrachter. Die Kamera ist eine Fachkamera: Bildebene parallel zur Wand,
@@ -54,7 +391,8 @@ uniform int uN;
 float marsch(vec2 p,float h0,vec2 d,float tn,float weich){
   float s=1.;
   for(int i=1;i<=uN;i++){float f=float(i),t=uP.x*(f+.05*f*f);
-    float h=st(stift(p+d*t)).x;
+    ivec2 q=stift(p+d*t);if(q.x<0||q.x>=uC)break;   // jenseits der Wand steht nichts, was Schatten wirft
+    float h=st(q).x;
     s=min(s,1.-smoothstep(-.5,.5,(h-h0-tn*t)/(3.+t*weich)));}
   return s;}
 void main(){
@@ -77,21 +415,28 @@ const VOLL_V=`#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
 /* Durchgang 2: die Stifte */
 const STIFT_V=KOPF+`
+layout(location=1) in uint aI;   // Stift im Fenster
 layout(location=0) in vec3 aV;   // Kopf: Winkel, 0, 0 · Mantel: -1..1 um die Blickrichtung, 1, oben/unten
 uniform sampler2D uL0,uL1;
-flat out vec4 fA;flat out vec4 fN;flat out vec4 fZ;flat out vec2 fM;
-out vec3 vP;out vec4 vQ;
+uniform int uDn;uniform vec4 uDr[8],uDt[8];   // gedruckte Zeilen: Rechteck auf der Leinwand, Lage im Druckbogen
+flat out vec4 fA;flat out vec4 fN;flat out vec4 fZ;flat out vec3 fM;flat out vec4 fD;
+centroid out vec3 vP;centroid out vec4 vQ;
 float hash(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 void main(){
-  ivec2 g=ivec2(gl_InstanceID%uC,gl_InstanceID/uC);
+  ivec2 g=ivec2(int(aI)%uC,int(aI)/uC);
   vec4 s=st(g);vec2 m=ort(g);
   vec2 welt=vec2(g.x,g.y+uR0);
   float z1=hash(welt),z2=hash(welt+71.3),z3=hash(welt+17.7);
-  float h=s.x+(z1-.5)*.9;
-  float R=uP.x*(.485+.004*z2);
+  float h=s.x+(z1-.5)*.35;
+  float R=uP.x*.497;
   vec3 P;vec4 Q;
   if(aV.y<.5){
-    vec2 q=vec2(cos(aV.x),sin(aV.x))*1.03;
+    // Liegen die Nachbarn bündig, füllt der Kopf seine Wabe ganz aus: eine ruhende
+    // Fläche ist dann geschlossen und flimmert nicht. Frei stehend ist er rund.
+    int e=int(aV.x+.5);float w=float(e)*.5235988,f=1.;
+    float n0=st(nachbar(g,e/2)).x-s.x;
+    if((e&1)==1){float n1=st(nachbar(g,e/2+1)).x-s.x;f=mix(1.,1.1547,step(-3.,min(n0,n1)));}
+    vec2 q=vec2(cos(w),sin(w))*f*1.008;
     P=vec3(m+q*R,h);Q=vec4(q,0.,0.);
   }else{
     vec2 zu=uE.xy-m;float w0=atan(zu.y,zu.x),w=w0+aV.x*1.5708;
@@ -104,7 +449,10 @@ void main(){
     P=vec3(m+n*R,aV.z>.5?h:zu0);Q=vec4(n,hw,1.);
   }
   fA=texelFetch(uL0,g,0);vec4 l=texelFetch(uL1,g,0);
-  fN=l*2.-1.;fN.xy*=2.;fZ=vec4(h,z1,z2,z3);fM=s.yz;
+  fD=vec4(0.);
+  for(int i=0;i<uDn;i++){vec2 d=m-uDr[i].xy;
+    if(all(greaterThan(d,vec2(-uP.x)))&&all(lessThan(d,uDr[i].zw+uP.x)))fD=vec4(uDt[i].xy+d*abs(uDt[i].zw),R*uDt[i].zw);}   // z<0: Druck liegt auf dem Relief statt auf der Platte
+  fN=l*2.-1.;fN.xy*=2.;fZ=vec4(h,z1,z2,z3);fM=s.yzw;
   vP=P;vQ=Q;
   float w=(uE.z-P.z)/(uE.z-uZL);
   vec2 b=uE.xy+(P.xy-uE.xy)/w;
@@ -115,18 +463,18 @@ void main(){
 }`;
 const STIFT_F=`#version 300 es
 precision highp float;
-uniform vec3 uE,uLk;uniform vec2 uP,uCv,uLb;uniform float uHdr,uKey,uBlau,uFeld,uStreif;
-flat in vec4 fA;flat in vec4 fN;flat in vec4 fZ;flat in vec2 fM;
-in vec3 vP;in vec4 vQ;
+uniform vec3 uE,uLk;uniform vec2 uP,uCv,uLb;uniform float uHdr,uKey,uBlau,uFeld,uStreif,uGlanz,uFein;uniform sampler2D uD;
+flat in vec4 fD;flat in vec4 fA;flat in vec4 fN;flat in vec4 fZ;flat in vec3 fM;
+centroid in vec3 vP;centroid in vec4 vQ;
 out vec4 o;
 const vec3 STAHL=vec3(.60,.605,.615);
 const vec3 BLAU=vec3(.075,.23,.62);        // #3971B7 linear, etwas gesättigter fürs Licht
 const vec3 KALT=vec3(.97,.99,1.03);
 /* Studio: zwei lange Lichtwannen und ein dunkler Raum, analytisch weichgezeichnet */
-vec3 studio(vec3 r,float rau){
+vec3 studio(vec3 r,float rau,float glanz){
   vec3 c=vec3(.020,.023,.030)+vec3(.035,.040,.052)*smoothstep(-.6,.9,r.z*.6-r.y*.5);
   float u=dot(r.xy,normalize(vec2(.80,-.60))),w=.045+rau*.42;
-  c+=KALT*2.6*uKey*exp(-pow((u-uStreif)/w,2.))*(.10/(w+.04));
+  c+=KALT*2.6*glanz*exp(-pow((u-uStreif)/w,2.))*(.10/(w+.04));
   float v=dot(r.xy,uLb);
   c+=BLAU*1.5*uBlau*exp(-pow((v-.62)/(w*1.2),2.))*(.10/(w+.04));
   return c;}
@@ -137,12 +485,16 @@ void main(){
   vec3 f0=mix(STAHL,vec3(.10,.27,.66),akz);
   // Ort im Bild: das Streiflicht fällt zum Fuss hin ab
   float feld=mix(1.,.10+1.25*pow(smoothstep(-.10,1.12,dot(vP.xy/uCv,vec2(.60,-.62))+.52),1.7),uFeld);
+  feld=mix(feld,max(feld,.42),smoothstep(6.,20.,fZ.x));   // was vorsteht, reicht ins Licht
+  if(fM.z>.5&&ton<.5)feld=min(feld,.62);   // Tasten nie heller als ihre weisse Schrift verträgt
   if(vQ.w<.5){                             // ── Stiftkopf
-    vec2 q=vQ.xy;float r=min(length(q),1.);vec2 rq=q/max(r,.001);
-    float fase=smoothstep(.74,1.,r);
-    vec2 kipp=(vec2(fZ.y,fZ.z)-.5)*.085;
-    vec3 N=normalize(vec3(fN.xy*.62+kipp+q*.13+rq*fase*.95,1.));
-    float rau=mix(.30,.42,fZ.w);
+    vec2 q=vQ.xy;float r=min(length(q),1.16);vec2 rq=q/max(length(q),.001);
+    // uFein: 0 = Stift kleiner als acht Bildpunkte, 1 = gross genug für Fase und Riefen
+    float reg=smoothstep(4.,40.,abs(fZ.x));
+    float fase=smoothstep(.72,1.,r)*mix(.14,.95,uFein);
+    vec2 kipp=(vec2(fZ.y,fZ.z)-.5)*mix(.016,.085,reg*(1.-.85*fM.z));   // fM.z: Tasten und Ziffern sind plan geschliffen
+    vec3 N=normalize(vec3(fN.xy*.62+kipp+q*mix(.03,.12,uFein)+rq*fase,1.));
+    float rau=mix(.32,.40,fZ.w);
     vec3 H=normalize(uLk+V);
     // gedrehte Stirnfläche: Riefen laufen um die Achse, das Glanzlicht wird zur Schleife
     vec3 T=normalize(vec3(-rq.y,rq.x,0.)),B=normalize(cross(N,T));
@@ -154,13 +506,19 @@ void main(){
     vec3 F=f0+(1.-f0)*pow(1.-max(dot(H,V),0.),5.);
     float licht=mix(.035,3.4,ton*ton*.75+ton*.25);
     c=KALT*F*(D*vis*nl*uKey*3.1*sk);
-    c+=studio(reflect(-V,N),rau)*f0*mix(.35,1.,ao)*(.35+.65*sk);
+    // die ruhende Platte ist blanker als ein gekippter Stiftkopf: hier gleitet die Lichtwanne sichtbar
+    float flach=1.-smoothstep(3.,16.,abs(fZ.x));
+    c+=studio(reflect(-V,N),mix(rau,.22,flach),uGlanz*mix(uKey,1.+2.4*uKey,flach))*f0*mix(.35,1.,ao)*(.35+.65*sk);
     float bl=max(dot(N.xy,uLb),0.);
     c+=BLAU*uBlau*.55*bl*sb*(.3+.7*ao);
     c*=licht*ao*feld;
     c+=akz*vec3(.020,.075,.22)*ao;
     // Fuge und Berührungsschatten höherer Nachbarn
-    c*=1.-.62*smoothstep(.70,1.02,r);
+    float druck=textureLod(uD,fD.xy+q*abs(fD.zw),0.).r*(fD.z<0.?smoothstep(12.,50.,fZ.x):step(1e-7,fD.z)*(1.-smoothstep(34.,70.,fZ.x)));
+    if(druck>.003){                        // weisser Lack, matt: nimmt Schatten an, bleibt aber lesbar
+      vec3 lack=vec3(.80,.81,.82)*(.95+2.9*uKey*max(dot(N,uLk),0.)*mix(.12,1.,sk)*(.6+.4*feld))*mix(.6,1.,ao);
+      c=mix(c,lack,druck);}
+    c*=1.-mix(.26,.70,uFein)*mix(1.,.55,druck)*smoothstep(.74,1.12,r);
     float k=dot(q,fN.zw);c*=1.-clamp(k*.85+length(fN.zw)*.35,0.,.9);
   }else{                                   // ── Mantel
     vec2 n=vQ.xy;float z=vP.z,hn=vQ.z,ho=fZ.x;
@@ -178,8 +536,8 @@ void main(){
     c+=vec3(.010,.012,.016)*(.5+.5*n.y);
     c*=tief*lang*(.55+.45*neig)*mix(.8,1.2,fZ.y);
     // Grat an der Oberkante
-    c+=(KALT*.16*uKey+BLAU*.5*uBlau)*smoothstep(uP.x*.14,0.,ho-z)*(.35+.65*sk)*step(0.,ueber+uP.x*.2);
-    c*=mix(.75,1.25,ton);
+    c+=(KALT*.16*uKey+BLAU*.5*uBlau)*smoothstep(uP.x*.14,0.,ho-z)*(.35+.65*sk)*smoothstep(1.5,8.,ho-hn);
+    c*=mix(.75,1.25,ton)*mix(.03,1.,smoothstep(.6,6.,ho-hn));   // bündig: kein Licht in der Fuge
   }
   c=max(c,0.);
   o=vec4(uHdr>.5?c:sqrt(c/8.),1.);
@@ -187,7 +545,8 @@ void main(){
 /* Nachbearbeitung */
 const KLEIN_F=`#version 300 es
 precision highp float;uniform sampler2D uB;uniform vec2 uT;uniform float uHdr;out vec4 o;
-vec3 g(vec2 p){vec3 c=texture(uB,p).rgb;return uHdr>.5?min(c,vec3(12.)):c*c*8.;}
+uniform float uAb;
+vec3 g(vec2 p){vec3 c=texture(uB,p).rgb;c=uHdr>.5?min(c,vec3(12.)):c*c*8.;return c*mix(1.,smoothstep(1.6,5.,dot(c,vec3(.33))),uAb);}
 void main(){vec2 p=gl_FragCoord.xy*uT;vec2 h=uT*.25;
   vec3 c=g(p+h*vec2(-1,-1))+g(p+h*vec2(1,-1))+g(p+h*vec2(-1,1))+g(p+h);c*=.25;
   o=vec4(uHdr>.5?c:sqrt(c/8.),1.);}`;
@@ -212,7 +571,7 @@ vec3 agx(vec3 v){
 float hash(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 void main(){vec2 p=gl_FragCoord.xy*uT;
   vec3 c=l(texture(uB,p).rgb);
-  c+=l(texture(uG,p).rgb)*.10;
+  c+=l(texture(uG,p).rgb)*.16;
   c=agx(c*uBel);
   c=mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));
   c+=(hash(gl_FragCoord.xy)+hash(gl_FragCoord.xy+91.7)-1.)/255.;
@@ -225,21 +584,28 @@ void main(){vec2 p=gl_FragCoord.xy*uT;
    die Seite, wann alles steht (dann steht auch die Schleife) und wie hoch ein
    Stift gerade ist (dann fährt seine Beschriftung mit). */
 const Wand={C:0,Z:0,p:9,r:7.8,RAND:7,b:0,seite:0};
-function wandAnlegen(){
+const FELDER=['h','v','t','a','zh','zt','za','nh','nt','na','rel','e','gh','gt','ga','dm'];
+function teilung(){                          // hängt nur an der Breite, vor jedem Messen
   const b=document.documentElement.clientWidth,w=Wand;
-  const n=b<700?Math.round(b/6.2):b<1100?Math.round(b/7.4):Math.round(Math.min(212,Math.max(176,b/7)));
-  w.b=b;w.p=b/n;w.n=n;w.r=w.p*Math.sqrt(3)/2;w.C=n+2*w.RAND;
-  w.seite=document.documentElement.scrollHeight;
-  w.Z=Math.ceil(w.seite/w.r)+2+OBEN*2;
-  const N=w.C*w.Z;
-  for(const k of ['h','v','t','a','zh','zt','za','nh','nt','na','rel','e']) w[k]=new Float32Array(N);
-  w.fest=new Uint8Array(N);w.art=new Uint8Array(N);w.wach=new Uint8Array(w.Z);
-  for(let i=0;i<N;i++){w.art[i]=Math.random()*8|0;}
-  w.t.fill(GRUNDTON);w.zt.fill(GRUNDTON);
+  const n=b<700?Math.round(b/5):b<1100?Math.round(b/7):Math.round(Math.min(212,Math.max(176,b/7)));
+  w.b=b;w.p=b/n;w.r=w.p*Math.sqrt(3)/2;w.C=n+2*w.RAND;
   document.documentElement.style.setProperty('--p',w.p+'px');
   document.documentElement.style.setProperty('--r',w.r+'px');
 }
-const GRUNDTON=.22, OBEN=24;   // OBEN: Zeilen über der Seitenkante, damit die Wand nicht am Rand aufhört
+/* Legt die Felder für die ganze Seitenlänge an. Bei gleicher Breite bleibt der
+   Zustand stehen — der Plan darf eintreffen, während der Heber noch aufsteigt. */
+function wandAnlegen(){
+  const w=Wand,alt=w.h&&w.Calt===w.C?{...w}:null;
+  w.seite=document.body.scrollHeight;w.Z=Math.ceil(w.seite/w.r)+2+OBEN*2;w.Calt=w.C;
+  const N=w.C*w.Z;
+  for(const k of FELDER){w[k]=new Float32Array(N);if(k==='dm')w[k].fill(1);
+    if(k==='t'||k==='zt'||k==='gt')w[k].fill(GRUNDTON);
+    if(alt&&k!=='dm')w[k].set(alt[k].subarray(0,Math.min(N,alt[k].length)));}
+  w.fest=new Uint8Array(N);w.plan=new Uint8Array(N);w.art=new Uint8Array(N);w.wach=new Uint8Array(w.Z).fill(1);
+  for(let i=0;i<N;i++)w.art[i]=Math.random()*8|0;
+  return !!alt;
+}
+const GRUNDTON=.14, OBEN=24;   // OBEN: Zeilen über der Seitenkante, damit die Wand nicht am Rand aufhört
 const pinX=(c,z)=>(c-Wand.RAND+.25+.5*(z&1))*Wand.p, pinY=z=>(z-OBEN+.5)*Wand.r;
 /* Alle Stifte, deren Achse im Rechteck liegt (Seitenkoordinaten) */
 function jeStift(x,y,b,h,f){
@@ -251,7 +617,9 @@ function jeStift(x,y,b,h,f){
 }
 /* Neues Ziel für einen Stift. Es gilt erst, wenn die Welle da ist: die Front
    läuft vom Ursprung mit `tempo` px/s, ein Hauch Streuung je Stift. */
-function ziel(i,z,h,t,a,ab){const w=Wand;
+let obenauf=false;                          // wahr: Überlagerung, das Grundbild bleibt gemerkt
+function ziel(i,z,h,t,a,ab){const w=Wand;t*=w.dm[i];
+  if(!obenauf){w.gh[i]=h;w.gt[i]=t;w.ga[i]=a;}
   w.nh[i]=h;w.nt[i]=t;w.na[i]=a;w.rel[i]=ab;w.wach[z]=1;
   if(ab<=0){w.zh[i]=w.h[i]=h;w.zt[i]=w.t[i]=t;w.za[i]=w.a[i]=a;w.v[i]=0;w.rel[i]=0;}}
 const welle=(x,y,u)=>u?Uhr.jetzt+(u.warte||0)+Math.hypot(x-u.x,(y-u.y)*(u.f||1))/(u.tempo||1400)+Math.random()*(u.streu??.07):0;
@@ -274,7 +642,7 @@ function schritt(dt,z0,z1,aus){
     let i=z*C;const y=pinY(z);
     const nah=H.druck>.01&&Math.abs(y-H.y)<H.r;
     if(nah) wach[z]=1;
-    if(!wach[z]){for(let c=0;c<C;c++,i++,j+=4){aus[j]=h[i];aus[j+1]=t[i];aus[j+2]=a[i];}continue;}
+    if(!wach[z]){for(let c=0;c<C;c++,i++,j+=4){aus[j]=h[i];aus[j+1]=t[i];aus[j+2]=a[i];aus[j+3]=w.plan[i];}continue;}
     let rege=0;
     for(let c=0;c<C;c++,i++,j+=4){
       if(rel[i]>0){if(rel[i]<=jetzt){zh[i]=nh[i];zt[i]=nt[i];za[i]=na[i];rel[i]=0;}else rege=1;}
@@ -289,7 +657,7 @@ function schritt(dt,z0,z1,aus){
       h[i]=T+xn;v[i]=vn;if(ei>0)rege=1;
       const dt_=zt[i]-t[i],da=za[i]-a[i];
       if(dt_>.004||dt_<-.004||da>.004||da<-.004){t[i]+=dt_*fT;a[i]+=da*fT;rege=1;}
-      aus[j]=h[i];aus[j+1]=t[i];aus[j+2]=a[i];
+      aus[j]=h[i];aus[j+1]=t[i];aus[j+2]=a[i];aus[j+3]=w.plan[i];
     }
     wach[z]=rege;lebt|=rege;
   }
@@ -302,7 +670,7 @@ const Hand={x:-1e4,y:-1e4,zx:-1e4,zy:-1e4,druck:0,zd:0,r:64};
 /* ── Reliefs ── */
 const Karten={};
 function karte(name){return Karten[name]??=(async()=>{
-  const b=await new Promise((ok,nein)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=nein;i.src=`../assets/matrix-ii/${name}.webp`;});
+  const b=await new Promise((ok,nein)=>{const i=new Image();i.fetchPriority='high';i.onload=()=>ok(i);i.onerror=nein;i.src=`../assets/matrix-ii/${name}.webp`;});
   const B=b.naturalWidth/3|0,H=b.naturalHeight,c=document.createElement('canvas');c.width=B*3;c.height=H;
   const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);
   const d=x.getImageData(0,0,B*3,H).data,g=new Uint8Array(B*3*H);
@@ -321,12 +689,12 @@ function probe(k,u,v,du,dv,aus){
 }
 /* Karte in ein Rechteck der Wand prägen */
 function praegen(k,x,y,b,h,tiefe,u,opt={}){
-  const o=[0,0,0],w=Wand,[ton0,ton1]=opt.ton||[.06,1.];
+  const o=[0,0,0],w=Wand,[ton0,ton1]=opt.ton||[.06,1.],fuss=opt.fuss||0;
   jeStift(opt.x??x,opt.y??y,opt.b??b,opt.h??h,(i,px,py,z)=>{
     if(w.fest[i])return;
     probe(k,(px-x)/b,(py-y)/h,w.p/b,w.r/h,o);
-    const f=o[2]>.5;
-    ziel(i,z,f?o[0]*tiefe:(opt.grund||0),f?ton0+(ton1-ton0)*o[1]:(opt.gton??GRUNDTON),0,welle(px,py,u));
+    const f=o[2]>.5,q=fuss?Math.min(1,Math.max(0,(1-(py-(opt.y??y))/(opt.h??h))/fuss)):1;
+    ziel(i,z,f?o[0]*tiefe*q*(2-q):0,f?GRUNDTON+(ton0+(ton1-ton0)*o[1]-GRUNDTON)*q*(2-q):GRUNDTON,0,welle(px,py,u));
   });
 }
 
@@ -340,12 +708,16 @@ function schriftKarte(satz,zeilen,hoehe,abstand,lw=1){
   const d=x.getImageData(0,0,B,H).data,a=new Uint8Array(B*H);for(let i=0;i<a.length;i++)a[i]=d[i*4+3];
   return {B,H,a,f,breite:Math.max(...br),p};
 }
-function deckung(k,x,y){let s=0;const u=x*k.f|0,v=(y+k.p)*k.f|0;
+function deckung(k,x,y,f=k.f){let s=0;const u=x*f|0,v=(y+k.p)*f|0;
   for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const a=u+i,b=v+j;if(a>=0&&b>=0&&a<k.B&&b<k.H)s+=k.a[b*k.B+a];}
   return s/2295;}
-function schreiben(k,x,y,tiefe,ton,u,akz=0){
-  jeStift(x-Wand.p,y-Wand.p,k.B/k.f+Wand.p,k.H/k.f,(i,px,py,z)=>{const d=deckung(k,px-x,py-y);
-    if(d>.46)ziel(i,z,tiefe,ton,akz,welle(px,py,u));});
+/* Ziffernrelief. Setzt auch die Stifte daneben zurück: beim Preiswechsel fahren
+   nur jene, die in beiden Zahlen verschieden stehen. */
+function schreiben(k,x,y,b,h,tiefe,ton,u,ab=.5){
+  jeStift(x,y,b,h,(i,px,py,z)=>{const d=deckung(k,px-x,py-y)>ab;
+    const H=d?tiefe:0,T=d?ton:GRUNDTON,w=Wand;
+    w.plan[i]=1;if(u&&w.zh[i]===H&&!w.rel[i])return;
+    ziel(i,z,H,T,0,welle(px,py,u));});
 }
 /* ── Darstellung ── */
 const Bild={ok:false,guete:1,rand:96};
@@ -362,8 +734,8 @@ function glAnlegen(cv){
     return {p,u};};
   const P={licht:bau(VOLL_V,LICHT_F),stift:bau(STIFT_V,STIFT_F),klein:bau(VOLL_V,KLEIN_F),weich:bau(VOLL_V,WEICH_F),bild:bau(VOLL_V,BILD_F)};
   // Stiftgeometrie: Kopf als Vieleck, Mantel nur die dem Auge zugewandte Hälfte
-  const handy=innerWidth<700,K=handy?8:12,S=handy?4:6,ve=[],ix=[];
-  for(let i=0;i<K;i++)ve.push((i+.5)/K*Math.PI*2,0,0);
+  const handy=innerWidth<700,K=12,S=handy?4:6,ve=[],ix=[];
+  for(let i=0;i<K;i++)ve.push(i,0,0);
   for(let i=1;i<K-1;i++)ix.push(0,i,i+1);
   for(let i=0;i<=S;i++)ve.push(i/S*2-1,1,0,i/S*2-1,1,1);
   for(let i=0;i<S;i++){const a=K+i*2;ix.push(a,a+2,a+1,a+1,a+2,a+3);}
@@ -371,8 +743,12 @@ function glAnlegen(cv){
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ve),gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+  // Bündige Stifte brauchen nur ihre Wabe: sechs Ecken, vier Dreiecke, kein Mantel
+  const flach=ix.length;for(let i=1;i<5;i++)ix.push(1,1+i*2,3+i*2);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+  const liste=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,liste);gl.enableVertexAttribArray(1);gl.vertexAttribDivisor(1,1);
   gl.bindVertexArray(null);
-  return {gl,P,vao,leer,ix:ix.length,hdr,ziele:null,feld:null,handy};
+  return {gl,P,vao,leer,ix:flach,liste,hdr,klein11:!!gl.getExtension('EXT_color_buffer_float'),ziele:null,feld:null,handy};
 }
 const G_tex=(gl,b,h,innen,format,typ,filter,daten=null)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
   gl.texImage2D(gl.TEXTURE_2D,0,innen,b,h,0,format,typ,daten);
@@ -385,11 +761,11 @@ function feldAnlegen(g,C,R){const {gl}=g;
   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,l0,0);
   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,l1,0);
   gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);
-  g.feld={s,l0,l1,fb,C,R,daten:new Float32Array(C*R*4)};
+  g.feld={s,l0,l1,fb,C,R,daten:new Float32Array(C*R*4),index:new Uint32Array(C*R),hoch:new Uint8Array(C*R)};
 }
 function zieleAnlegen(g,b,h){const {gl}=g;
   if(g.ziele){for(const t of g.ziele.weg)t();}
-  const innen=g.hdr?(g.handy?gl.R11F_G11F_B10F:gl.RGBA16F):gl.RGBA8,fmt=g.hdr&&g.handy?gl.RGB:gl.RGBA,typ=g.hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
+  const innen=g.hdr?(g.klein11?gl.R11F_G11F_B10F:gl.RGBA16F):gl.RGBA8,fmt=g.hdr&&g.klein11?gl.RGB:gl.RGBA,typ=g.hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
   const weg=[],fbo=t=>{const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);weg.push(()=>{gl.deleteFramebuffer(f);gl.deleteTexture(t);});return {f,t};};
   const n=Math.min(4,gl.getParameter(gl.MAX_SAMPLES));
   const ms=gl.createFramebuffer(),rc=gl.createRenderbuffer(),rd=gl.createRenderbuffer();
@@ -400,114 +776,488 @@ function zieleAnlegen(g,b,h){const {gl}=g;
   const T=(k)=>fbo(G_tex(gl,Math.max(1,b>>k),Math.max(1,h>>k),innen,fmt,typ,gl.LINEAR));
   g.ziele={b,h,ms,voll:T(0),a:T(2),c:T(2),d:T(4),e:T(4),weg};
 }
+/* Teilt die sichtbaren Stifte: bündig mit allen Nachbarn (vorn in der Liste)
+   oder irgendwo eine Stufe (hinten) */
+function stiftListen(F,von,bis){
+  const {C,R,daten:d,index,hoch}=F,a=Math.max(0,von),b=Math.min(R-1,bis);hoch.fill(0);
+  for(let z=a;z<b;z++){
+    for(let c=1;c<C-1;c++){const i=z*C+c,h=d[i*4],e=(z&1)===F.par?i+C:i+C-1;   // ungerade Weltzeilen sind um einen halben Stift versetzt
+     
+      if(Math.abs(h-d[i*4+4])>1){hoch[i]=1;hoch[i+1]=1;}
+      if(Math.abs(h-d[e*4])>1){hoch[i]=1;hoch[e]=1;}
+      if(Math.abs(h-d[e*4+4])>1){hoch[i]=1;hoch[e+1]=1;}}}
+  let f=0,n=index.length;
+  for(let i=a*C;i<b*C;i++)hoch[i]?index[--n]=i:index[f++]=i;
+  return [f,index.length-n];
+}
 function zeichnen(g,s){
   const {gl,P,feld:F,ziele:Z}=g,b=Z.b,h=Z.h;
   const setze=(pr,o)=>{gl.useProgram(pr.p);for(const k in o){const l=pr.u[k];if(!l)continue;const v=o[k];
-    if(typeof v==='number')(k==='uC'||k==='uZ'||k==='uR0'||k==='uN'||k==='uS'||k==='uL0'||k==='uL1'||k==='uB'||k==='uG')?gl.uniform1i(l,v):gl.uniform1f(l,v);
+    if(typeof v==='number')(k==='uC'||k==='uZ'||k==='uR0'||k==='uN'||k==='uS'||k==='uL0'||k==='uL1'||k==='uB'||k==='uG'||k==='uD'||k==='uDn')?gl.uniform1i(l,v):gl.uniform1f(l,v);
+    else if(k==='uDr[0]'||k==='uDt[0]')gl.uniform4fv(l,v);
     else v.length===2?gl.uniform2fv(l,v):gl.uniform3fv(l,v);}};
   const binde=(e,t)=>{gl.activeTexture(gl.TEXTURE0+e);gl.bindTexture(gl.TEXTURE_2D,t);};
   const allg={uS:0,uL0:1,uL1:2,uC:F.C,uZ:F.R,uR0:s.z0,uP:[Wand.p,Wand.r],uRand:Wand.RAND,uY0:s.y0,uE:s.auge,uCv:[s.b,s.h],uZL:s.zl,uLk:s.lk,uLb:s.lb,uN:g.handy?20:30,
-    uHdr:+g.hdr,uKey:s.weiss,uBlau:s.blau,uFeld:s.feld,uStreif:s.streif};
+    uHdr:+g.hdr,uKey:s.weiss,uBlau:s.blau,uFeld:s.feld,uStreif:s.streif,uGlanz:s.glanz,
+    uFein:s.fein,uD:5,uDn:s.dn,'uDr[0]':s.dr,'uDt[0]':s.dt};
   gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
   binde(0,F.s);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,F.C,F.R,gl.RGBA,gl.FLOAT,F.daten);
   gl.bindVertexArray(g.leer);
   gl.bindFramebuffer(gl.FRAMEBUFFER,F.fb);gl.viewport(0,0,F.C,F.R);setze(P.licht,allg);gl.drawArrays(gl.TRIANGLES,0,3);
-  binde(1,F.l0);binde(2,F.l1);
+  binde(1,F.l0);binde(2,F.l1);binde(5,g.bogen);
   gl.bindFramebuffer(gl.FRAMEBUFFER,Z.ms);gl.viewport(0,0,b,h);
-  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  setze(P.stift,allg);gl.bindVertexArray(g.vao);gl.drawElementsInstanced(gl.TRIANGLES,g.ix,gl.UNSIGNED_SHORT,0,F.C*F.R);
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(.0015,.0017,.002,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  setze(P.stift,allg);gl.bindVertexArray(g.vao);
+  const [nf,nh]=stiftListen(F,s.von,s.bis);
+  gl.bindBuffer(gl.ARRAY_BUFFER,g.liste);gl.bufferData(gl.ARRAY_BUFFER,F.index,gl.DYNAMIC_DRAW);
+  gl.vertexAttribIPointer(1,1,gl.UNSIGNED_INT,4,(F.index.length-nh)*4);gl.drawElementsInstanced(gl.TRIANGLES,g.ix,gl.UNSIGNED_SHORT,0,nh);
+  gl.vertexAttribIPointer(1,1,gl.UNSIGNED_INT,4,0);gl.drawElementsInstanced(gl.TRIANGLES,12,gl.UNSIGNED_SHORT,g.ix*2,nf);
   gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(g.leer);
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,Z.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,Z.voll.f);
   gl.blitFramebuffer(0,0,b,h,0,0,b,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
   gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER,[gl.COLOR_ATTACHMENT0,gl.DEPTH_ATTACHMENT]);
   // Überstrahlung: zwei Stufen, zurückhaltend
   const lauf=(pr,q,z,o)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,z.f);gl.viewport(0,0,z.t.b,z.t.h);binde(3,q.t);setze(pr,{uB:3,uHdr:+g.hdr,...o});gl.drawArrays(gl.TRIANGLES,0,3);};
-  lauf(P.klein,Z.voll,Z.a,{uT:[1/Z.a.t.b,1/Z.a.t.h]});
+  lauf(P.klein,Z.voll,Z.a,{uAb:1,uT:[1/Z.a.t.b,1/Z.a.t.h]});
   lauf(P.weich,Z.a,Z.c,{uD:[1/Z.a.t.b,0]});lauf(P.weich,Z.c,Z.a,{uD:[0,1/Z.a.t.h]});
-  lauf(P.klein,Z.a,Z.d,{uT:[1/Z.d.t.b,1/Z.d.t.h]});
+  lauf(P.klein,Z.a,Z.d,{uAb:0,uT:[1/Z.d.t.b,1/Z.d.t.h]});
   lauf(P.weich,Z.d,Z.e,{uD:[1/Z.d.t.b,0]});lauf(P.weich,Z.e,Z.d,{uD:[0,1/Z.d.t.h]});
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,b,h);binde(3,Z.voll.t);binde(4,Z.d.t);
   setze(P.bild,{uB:3,uG:4,uT:[1/b,1/h],uHdr:+g.hdr,uBel:s.bel});gl.drawArrays(gl.TRIANGLES,0,3);
 }
-/* ── Ablauf ── */
+/* ── Kurse aus dem Buchungssystem ─ Baustein zum Einfügen ───────────────────
+   Unterschied zu den ersten zweiundzwanzig Entwürfen: kein „Diese Woche ab
+   Montag", sondern sieben Tage ab dem nächsten Termin. Am Donnerstag vor
+   Weihnachten war der alte Plan leer, obwohl ab Montag dreizehn Kurse stehen.
+
+   ladePlan() → {live, von:Date, bis:Date, termine:[{datum:Date, tag:0–6 (0=Mo),
+     schluessel:'2026-12-28', zeit:'08:15', ende:'09:30', dauer:75, name, farbe,
+     plaetze}]}  — sortiert, nie leer, wirft nie.
+   Namen stammen aus fremder Quelle: nur mit textContent einsetzen. */
+const PLAN_STAND=[
+  [1,'06:00',75,'Performance'],[3,'06:00',75,'Performance'],
+  [0,'08:15',75,'FBB/Strength & Power'],[1,'08:15',75,'Performance'],
+  [2,'08:15',75,'FBB/Strength & Power'],[4,'08:15',75,'Performance'],
+  [5,'08:15',75,'FBB/Strength & Power'],[5,'09:30',75,'Community TeamWOD'],
+  [4,'09:45',45,'Mama reloaded'],[2,'10:00',45,'Mama reloaded'],[4,'10:45',45,'Mama reloaded'],
+  [2,'16:00',75,'Powercircle'],[4,'16:00',75,'FBB/Strength & Power'],
+  [0,'17:15',75,'Powercircle'],[0,'17:15',75,'Performance'],
+  [1,'17:15',75,'FBB/Strength & Power'],[2,'17:15',75,'Team-WOD'],
+  [3,'17:15',75,'Performance'],[4,'17:15',75,'Hyrox'],
+  [0,'18:30',75,'FBB/Strength & Power'],[1,'18:30',75,'Performance'],
+  [2,'18:30',75,'Hyrox'],[3,'18:30',75,'FBB'],[3,'18:30',75,'Powercircle']];
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+/* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
+const KURSINFO={
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
+ 'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
+ 'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+/* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
+   bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
+const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);
+async function ladePlan(){
+  const z=n=>String(n).padStart(2,'0'), T=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+  const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const jetzt=new Date(), heute=plus(jetzt,0);
+  const fenster=(liste,live)=>{
+    liste=liste.filter(e=>e.name&&e.beginn>jetzt).sort((a,b)=>a.beginn-b.beginn||a.name.localeCompare(b.name,'de'));
+    if(!liste.length) return null;
+    const von=plus(liste[0].beginn,0), bis=plus(von,7);
+    return {live,von,bis:plus(von,6),termine:liste.filter(e=>e.beginn<bis).map(e=>({datum:e.beginn,
+      tag:(e.beginn.getDay()+6)%7,schluessel:T(e.beginn),zeit:`${z(e.beginn.getHours())}:${z(e.beginn.getMinutes())}`,
+      ende:`${z(e.ende.getHours())}:${z(e.ende.getMinutes())}`,dauer:Math.round((e.ende-e.beginn)/6e4)||75,
+      name:e.name,farbe:e.farbe||null,plaetze:e.plaetze||null}))};
+  };
+  try{
+    const ab=new AbortController(), uhr=setTimeout(()=>ab.abort(),6000);
+    const r=await fetch(`https://gymkloud.com/api/public/course-event/trojan_performance?from=${T(heute)}T00:00:00.000Z&to=${T(plus(heute,21))}T00:00:00.000Z&groupNames=Kurse`,{signal:ab.signal});
+    clearTimeout(uhr); if(!r.ok) throw 0;
+    const f=fenster((await r.json()).map(e=>({beginn:new Date(e.startTime),ende:new Date(e.endTime),
+      name:(e.course&&e.course.name||'').trim(),farbe:/^#[0-9a-f]{6}$/i.test(e.course&&e.course.color)?e.course.color:null,
+      plaetze:e.maxParticipants})),true);
+    if(f) return f;
+  }catch(_){}
+  const l=[]; for(let i=0;i<14;i++){const d=plus(heute,i),t=(d.getDay()+6)%7;
+    PLAN_STAND.forEach(([tag,zeit,dauer,name])=>{if(tag!==t)return;const [h,m]=zeit.split(':').map(Number);
+      const b=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m);l.push({beginn:b,ende:new Date(+b+dauer*6e4),name})})}
+  return fenster(l,false);
+}
+/* ── Ablauf ────────────────────────────────────────────────────────────── */
+const $=(s,w=document)=>w.querySelector(s),$$=(s,w=document)=>[...w.querySelectorAll(s)];
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wahl=new URLSearchParams(location.search);
-const leinwand=document.querySelector('#wand canvas');
+const leinwand=$('#wand canvas');
 const daempf=(a,b,dt,k)=>a+(b-a)*(1-Math.exp(-dt*k));
 let G=null,raf=0,letzt=0,vh=innerHeight,breit=innerWidth>=700;
-const Kam={x:0,y:0,zx:0,zy:0,D:1500,zl:30};
-const Licht={weiss:0,blau:0,az:-2.4,streif:-1.2,zAz:-.62,zStreif:.34,zWeiss:1,zBlau:1};
+const Kam={x:0,y:0,zx:0,zy:0,D:1500,zl:30,fx:.34,fy:.98};
+const Licht={weiss:0,blau:0,az:-1.9,streif:-.62,glanz:2.6,zAz:-.62,zStreif:.34,zWeiss:1,zBlau:1,zGlanz:.4,feld:.9};
+/* So viel Wand oberhalb wird mitgerechnet, aber nicht gezeichnet: was eben
+   hinausgescrollt ist, wirft seinen Schatten noch herein */
+const VOR=280;
+/* Lage auf der Seite, ohne Transformationen der Beschriftung */
+const lage=e=>{const r=e.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,b:r.width,h:r.height};};
+
 function masse(){
-  vh=innerHeight;breit=innerWidth>=700;
-  Bild.rand=breit?96:120;
+  const l=document.createElement('i');l.style.cssText='position:absolute;height:100vh;height:100lvh;visibility:hidden';document.body.append(l);vh=l.offsetHeight;l.remove();
+  breit=innerWidth>=700;Bild.rand=breit?96:120;
   Kam.D=breit?Math.max(1100,Wand.b*1.02):900;Kam.zl=breit?30:22;
   if(!G)return;
-  const dpr=Math.min(devicePixelRatio||1,breit?1.75:1.5)*Bild.guete;
-  const H=vh+Bild.rand*2;
+  Bild.dpr=Math.min(devicePixelRatio||1,1.5)*Bild.guete;
+  const H=vh+Bild.rand*2,b=Math.round(Wand.b*Bild.dpr),h=Math.round(H*Bild.dpr);
   leinwand.style.height=H+'px';
-  const b=Math.round(Wand.b*dpr),h=Math.round(H*dpr);
-  leinwand.width=b;leinwand.height=h;zieleAnlegen(G,b,h);
-  const R=Math.ceil((H+260)/Wand.r)+2;
+  if(!G.ziele||G.ziele.b!==b||G.ziele.h!==h){leinwand.width=b;leinwand.height=h;zieleAnlegen(G,b,h);}
+  const R=Math.ceil((H+VOR+60)/Wand.r)+2;
   if(!G.feld||G.feld.C!==Wand.C||G.feld.R!==R)feldAnlegen(G,Wand.C,R);
 }
-function bild(t){
-  raf=0;const dt=Math.min(1,Math.max(.001,(t-letzt)/1000));letzt=t;
-  if(window.__halt)return;
-  tick(dt);
-  if(lebt)wecken();
+
+/* ── Druckbogen: alle Überschriften einmal gerastert, eine Textur ── */
+const Druck={liste:[]};
+function drucken(){
+  const s=Math.min(2,Math.max(1,Bild.dpr)),k0=(Kam.D-Kam.zl)/Kam.D,L=[],luft=Math.ceil(Wand.p*3*s)+4;   // Luft: ein Kopf am Rand liest über seine Zeile hinaus
+  for(const e of $$('.druck')){
+    const q=lage(e),ex=Wand.b*augeX(q.y+q.h/2);
+    const gr={};
+    for(const sp of $$('span',e)){const r=document.createRange();r.selectNodeContents(sp);const c=r.getBoundingClientRect();
+      (gr[breit?sp.className:'']??=[]).push({t:sp.textContent,x:c.left+scrollX,y:c.top+scrollY,b:c.width,h:c.height});}
+    const fs=parseFloat(getComputedStyle(e).fontSize);
+    for(const z of Object.values(gr)){const x=Math.min(...z.map(q=>q.x)),y=Math.min(...z.map(q=>q.y));
+      L.push({x,y,b:Math.max(...z.map(q=>q.x+q.b))-x+fs*.06,h:Math.max(...z.map(q=>q.y+q.h))-y,z,fs,ex});}
+  }
+  // Auf dem Telefon sind die Ziffern nur sechs Stifte stark — dort liegt der Druck obenauf
+  if(!breit){const m=zahlMasse();L.push({x:m.x,y:m.y,b:Wand.b-m.x,h:m.cap,ziffer:m,ex:Wand.b*augeX(m.y),z:[]});}
+  const c=document.createElement('canvas');c.width=Math.min(4096,Math.ceil(Math.max(...L.map(l=>l.b))*s)+4);
+  c.height=Math.min(8192,Math.ceil(L.reduce((a,l)=>a+l.h*s+luft,luft)));
+  const q=c.getContext('2d');q.fillStyle='#000';q.fillRect(0,0,c.width,c.height);q.fillStyle='#fff';q.textBaseline='alphabetic';
+  let v=luft;
+  for(const l of L){
+    q.font=`720 ${l.fs*s}px "Archivo Wand"`;
+    const auf=q.measureText('H').fontBoundingBoxAscent;
+    for(const z of l.z)q.fillText(z.t,(z.x-l.x)*s+1,v+(z.y-l.y)*s+auf);
+    if(l.ziffer){let d=0;for(const ch of l.ziffer.t){if(ch===' '){d+=24;continue;}const f=l.ziffer.cap/100*s;
+      q.setTransform(f,0,0,f,d*f+1,v);q.fill(new Path2D(ZIFFER[ch][1]));d+=ZIFFER[ch][0];}q.setTransform(1,0,0,1,0,0);}
+    l.uv=[1/c.width,v/c.height,(l.ziffer?-s:s*k0)/c.width,(l.ziffer?s:s*k0)/c.height];v+=l.h*s+luft;
+    // Der Druck liegt auf der Wandebene, das DOM auf der Tastenebene: einmal zurückrechnen
+    l.r=l.ziffer?{x:l.x,y:l.y,b:l.b,h:l.h}:{x:l.ex+(l.x-l.ex)/k0,y:l.y+l.h/2-l.h/2/k0,b:l.b/k0,h:l.h/k0};
+  }
+  const gl=G.gl;if(G.bogen)gl.deleteTexture(G.bogen);
+  gl.activeTexture(gl.TEXTURE0+5);G.bogen=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,G.bogen);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,c);
+  for(const [k,w] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,w);
+  Druck.liste=L;
 }
-let lebt=true,yAlt=-1;
+
+/* ── Tasten ── */
+const Tasten=new Map();
+const raster=r=>{const p=Wand.p,q=Wand.r,x=Math.round(r.x/p)*p,y=Math.round(r.y/q)*q;
+  return {x,y,b:Math.round((r.x+r.b)/p)*p-x,h:Math.round((r.y+r.h)/q)*q-y};};
+function tasteMessen(e){
+  let t=Tasten.get(e);
+  if(!t){t={e,auf:$('.auf',e),hover:false,druck:false,h0:NaN};Tasten.set(e,t);
+    e.addEventListener('pointerenter',v=>{if(v.pointerType!=='touch'){t.hover=true;tasteSetzen(t);}});
+    e.addEventListener('pointerleave',()=>{t.hover=t.druck=false;tasteSetzen(t);});
+    e.addEventListener('pointerdown',v=>{t.druck=true;tasteSetzen(t,v);});
+    for(const n of ['pointerup','pointercancel'])e.addEventListener(n,()=>{t.druck=false;tasteSetzen(t);});
+    e.addEventListener('focus',()=>{if(e.matches(':focus-visible')){t.hover=true;tasteSetzen(t);}});
+    e.addEventListener('blur',()=>{t.hover=false;tasteSetzen(t);});
+  }
+  t.sicht=!!e.offsetParent&&!e.classList.contains('verdeckt');
+  const r=lage(e);t.r=raster(r);t.m={x:r.x+r.b/2,y:r.y+r.h/2};t.ab={x:r.x,y:r.y};
+  const z=Math.floor(t.m.y/Wand.r)+OBEN,c=Math.floor(t.m.x/Wand.p+Wand.RAND+.25-.5*(z&1));t.i=z*Wand.C+c;
+  return t;
+}
+/* gewählt = eingerastet: tiefer als die anderen, dafür blau */
+function tasteSetzen(t,v,u,sofort){
+  if(!Bild.ok||!t.r||!t.sicht)return;
+  const s=t.e.closest('section');if(s&&!('an' in s.dataset)&&!sofort&&!u)return;
+  const an=t.e.getAttribute('aria-pressed')==='true',blau=t.e.classList.contains('blau'),zl=Kam.zl;
+  const h=t.druck?zl*.35:an?zl*.6:zl+(t.hover?zl*.45:0),a=an?1:blau?(t.hover?1.15:1):t.hover?.4:0;
+  const p=v?{x:v.pageX,y:v.pageY,tempo:900,streu:.01}:u;
+  jeStift(t.r.x,t.r.y,t.r.b,t.r.h,(i,x,y,z)=>{Wand.fest[i]=Wand.plan[i]=1;ziel(i,z,h,TASTENTON,a,sofort?0:p?welle(x,y,p):Uhr.jetzt);});
+  anstossen();
+}
+const TASTENTON=.36;
+/* Beschriftung fährt mit ihrem Stift: dieselbe Abbildung wie in der Kamera */
+function mitfahren(el,ab,z,sy){
+  const k=(Kam.D-Kam.zl)/(Kam.D-z),ex=Wand.b*(Kam.fx+Kam.x),ey=sy+vh*(Kam.fy+Kam.y);
+  el.style.transform=Math.abs(z-Kam.zl)<.12?'':`translate(${((ab.x-ex)*(k-1)).toFixed(2)}px,${((ab.y-ey)*(k-1)).toFixed(2)}px) scale(${k.toFixed(4)})`;
+}
+
+/* Relieftiefe wächst mit der Breite, sonst kippen auf kleinen Tafeln die Körper in die Schrift */
+const wucht=()=>klemm(Wand.b/1440,.55,1.12);
+
+/* ── Szenen ── */
+const Szenen=[];
+const szene=(el,baue,ursprung,auge={})=>Szenen.push({el,baue,ursprung,auge,an:false,y:-1,h:-1});
+/* Kamerafahrt: das Auge steht je Szene woanders und wechselt mit dem Scrollen */
+const glatt=(a,b,x)=>{x=klemm((x-a)/(b-a),0,1);return x*x*(3-2*x);};
+const AUGE={weit:[.34,.98],schmal:[.30,1]};
+function augeAn(y){const n=breit?'weit':'schmal',f=[...AUGE[n]];
+  for(const s of Szenen){const z=s.auge[n]||AUGE[n],q=glatt(s.y-vh*.35,s.y+vh*.35,y);f[0]+=(z[0]-f[0])*q;f[1]+=(z[1]-f[1])*q;}
+  return f;}
+const augeX=y=>augeAn(y)[0];
+const klemm=(a,b,c)=>Math.min(c,Math.max(b,a));
+/* Hinter Fliesstext wird der Stahl matter, ohne sichtbare Kante */
+function matt(){
+  const w=Wand;
+  for(const e of $$('header nav,.etikett,.lese,.satz,legend,.mehr>*,footer>*,.quelle,.woche')){
+    const woche=e.matches('.woche'),s=w.p*(woche?22:17),tief=woche?.58:.62;
+    if(!e.offsetParent||e.closest('details:not([open])')&&!e.closest('summary'))continue;const r=lage(e);
+    jeStift(r.x-s,r.y-s,r.b+2*s,r.h+2*s,(i,x,y)=>{
+      const dx=Math.max(r.x-x,0,x-r.x-r.b),dy=Math.max(r.y-y,0,y-r.y-r.h),q=klemm(1-Math.hypot(dx,dy)/s,0,1);
+      w.dm[i]=Math.min(w.dm[i],1-tief*q*q*(3-2*q));});}
+}
+function umbau(){
+  teilung();wocheSetzen();masse();
+  const behalten=wandAnlegen();matt();
+  let ab=Infinity;
+  for(const s of Szenen){const r=lage(s.el);if(!behalten||Math.abs(r.y-s.y)>.5||Math.abs(r.h-s.h)>.5){ab=Math.min(ab,r.y,s.y<0?r.y:s.y);}s.y=r.y;s.h=r.h;}
+  if(!behalten)ab=-1e4;
+  const w=Wand,z0=klemm(Math.floor(ab/w.r)+OBEN,0,w.Z);
+  for(let i=z0*w.C;i<w.C*w.Z;i++){w.h[i]=w.v[i]=w.a[i]=w.zh[i]=w.za[i]=w.rel[i]=w.e[i]=w.gh[i]=w.ga[i]=0;w.t[i]=w.zt[i]=w.gt[i]=GRUNDTON*w.dm[i];}
+  for(const e of $$('.taste'))tasteMessen(e);
+  for(const s of Szenen){
+    if(s.an&&s.y>=ab-.5)s.baue(null);
+    for(const e of $$('.taste',s.el)){const t=Tasten.get(e);if(!t.sicht)continue;
+      if(s.an&&s.y>=ab-.5)tasteSetzen(t,null,null,true);else jeStift(t.r.x,t.r.y,t.r.b,t.r.h,i=>{w.fest[i]=1;});}}
+  drucken();anstossen();
+}
+function szenenPruefen(){
+  for(const s of Szenen)if(!s.an&&s.y<scrollY+vh*(breit?.74:.80)&&s.y+s.h>scrollY+40)starten(s);
+}
+function starten(s){
+  s.an=true;s.el.dataset.an='';
+  const u=ruhig?null:s.ursprung();
+  s.baue(u);
+  for(const e of $$('.taste',s.el)){const t=Tasten.get(e);if(t.sicht)tasteSetzen(t,null,u&&{...u,tempo:(u.tempo||1400)*1.6},!u);}
+}
+const mitte=(e,fx=.5,fy=.5)=>{const r=lage(e);return {x:r.x+r.b*fx,y:r.y+r.h*fy};};
+
+/* Kopf: die Welle beginnt an der Stange, dort wo die Last liegt */
+/* Telefon: enger Ausschnitt, Auge fast frontal, damit das Gesicht ein Gesicht bleibt */
+const held=()=>breit?'heber':'heber-nah';
+szene($('.kopf'),u=>{const r=lage($('#heber')),n=held();mitKarte(n,k=>{if(n===held())
+  praegen(k,r.x,r.y,r.b,r.h,breit?200*wucht():92,u);},u);},
+  ()=>({...mitte($('#heber'),.45,.27),tempo:breit?560:360,warte:1.0}),{schmal:[.42,.62]});
+/* Woche */
+szene($('.plan'),()=>{},()=>({...mitte($('#woche'),0,0),tempo:1000}));
+/* Grund */
+szene($('.grund'),u=>{const r=lage($(breit?'#gruppe':'#ruderer'));
+  breit?mitKarte('vormachen',k=>breit&&praegen(k,r.x,r.y,r.b,r.b*k.H/k.B,210*wucht(),u,{ton:[.03,.95]}),u)
+    :mitKarte('ruderer',k=>breit||praegen(k,r.x,r.y,r.b,r.h,112,u,{ton:[.03,1.],fuss:.12}),u);},
+  ()=>({...mitte($(breit?'#gruppe':'#ruderer'),breit?.51:.60,breit?.10:.80),tempo:breit?1000:620}),{schmal:[.42,.62]});
+/* Preis */
+const TARIF={2:[130,120,110],3:[150,140,130],6:[170,160,150]},Stand={e:3,m:1};
+szene($('.preis'),u=>zahlPraegen(u),()=>({...mitte($('#h-preis'),0,.9),tempo:1500}));
+function zahlMasse(){const e=$('#h-preis'),r=lage(e),fs=parseFloat(getComputedStyle(e).fontSize),cap=fs*.686;
+  return {t:$('#zahl').textContent.replace(/\s/g,' '),x:r.x+fs*.03,y:r.y+(r.h-cap)/2,cap};}
+function zahlPraegen(u){const m=zahlMasse();
+  schreiben(schriftKarte(ZIFFER,[m.t],m.cap,0),m.x,m.y,Wand.b-m.x,m.cap+Wand.p*2,breit?150*wucht():84,.62,u);}
+/* Coaches */
+let kopfAn='mike';
+szene($('.coaches'),u=>coachPraegen(kopfAn,u),()=>({...mitte($('#koepfe'),.5,.3),tempo:1000}),{weit:[.50,.98]});
+function coachPraegen(n,u){const r=lage($('#koepfe'));
+  mitKarte('coach-'+n,k=>{if(n===kopfAn)praegen(k,r.x,r.y,r.b,r.b*k.H/k.B,breit?145*wucht():105,u,{h:r.h,fuss:.5,ton:[.02,1.]});},u);}
+/* Probetraining: das Monogramm */
+szene($('.probe'),u=>{const r=lage($('#mono'));mitKarte('mono',k=>
+  jeStift(r.x,r.y,r.b,r.h,(i,x,y,z)=>{const d=deckung(k,x-r.x,y-r.y,k.B/r.b)>.5;ziel(i,z,d?(breit?110*wucht():70):0,d?.6:GRUNDTON,0,welle(x,y,u));}),u);},
+  ()=>({...mitte($('.probe .griffe'),.1,.5),tempo:900}));
+function mitKarte(n,f,u){const k=Karten[n];if(k&&k.B)return f(k);
+  (n==='mono'?monoLaden():karte(n)).then(k=>{f(k);anstossen();}).catch(()=>{});}
+async function monoLaden(){const i=new Image();i.src='__MONOA__';await i.decode();const B=i.naturalWidth,H=i.naturalHeight,c=document.createElement('canvas');c.width=B;c.height=H;
+  const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,B,H).data,a=new Uint8Array(B*H);for(let j=0;j<a.length;j++)a[j]=d[j*4+3];return Karten.mono={B,H,a,p:0,f:1};}
+
+/* ── Bildschleife ── */
+let lebt=true,yAlt=-1,laenge=0,zaehl=0;
+function bild(t){
+  raf=0;const dt=Math.min(1,Math.max(.001,(t-letzt)/1000));
+  if(!Bild.fest&&lebt&&t-letzt<400){laenge=laenge?laenge*.9+(t-letzt)*.1:t-letzt;   // Regler
+    if(++zaehl>24&&laenge>23&&Bild.guete>.55){Bild.guete*=.85;zaehl=0;laenge=0;masse();}}
+  letzt=t;tick(dt);if(lebt)wecken();
+}
 function tick(dt){
-  Uhr.jetzt+=dt;
-  const y=scrollY,y0=y-Bild.rand;
-  // Auge träge nachführen
-  const ax=Kam.x,ay=Kam.y;
+  Uhr.jetzt+=dt;szenenPruefen();[Kam.fx,Kam.fy]=augeAn(scrollY+vh/2);
+  Licht.feld=.9-.42*Math.max(0,...Szenen.filter(s=>s.el.id==='plan').map(s=>klemm(1-Math.abs((s.y+s.h/2)-(scrollY+vh/2))/(s.h/2+vh*.1),0,.5)*2));   // im Plan gleichmässiger ausgeleuchtet
+  Licht.zStreif=.34+.20*Math.sin(scrollY/vh*1.15);   // beim Scrollen wandert die Lichtwanne über die Platte
+  const y=scrollY,y0=y-Bild.rand,ax=Kam.x,ay=Kam.y;
   Kam.x=daempf(Kam.x,Kam.zx,dt,3.2);Kam.y=daempf(Kam.y,Kam.zy,dt,3.2);
   Hand.x=daempf(Hand.x,Hand.zx,dt,16);Hand.y=daempf(Hand.y,Hand.zy,dt,16);Hand.druck=daempf(Hand.druck,Hand.zd,dt,9);
-  for(const [k,z,s] of [['weiss','zWeiss',1.6],['blau','zBlau',1.1],['az','zAz',1.15],['streif','zStreif',1.15]])Licht[k]=daempf(Licht[k],Licht[z],dt,s);
-  const z0=Math.floor((y0-130)/Wand.r)+OBEN,F=G.feld,R=F.R;
-  const a0=Math.max(0,z0),a1=Math.min(Wand.Z,z0+R);
-  if(z0<0)F.daten.fill(0,0,-z0*Wand.C*4);
-  let rege=schritt(dt,a0,a1,F.daten.subarray((a0-z0)*Wand.C*4));
-  if(a1<z0+R)F.daten.fill(0,(a1-z0)*Wand.C*4);
-  const H=vh+Bild.rand*2,el=.36,ce=Math.cos(el);
-  zeichnen(G,{z0:z0-OBEN,y0,b:Wand.b,h:H,zl:Kam.zl,auge:[Wand.b*((breit?.34:.30)+Kam.x),Bild.rand+vh*((breit?.98:1.0)+Kam.y),Kam.D],
-    lk:[Math.cos(Licht.az)*ce,Math.sin(Licht.az)*ce,Math.sin(el)],lb:[-.80,.60],
-    weiss:Licht.weiss,blau:Licht.blau,feld:.9,streif:Licht.streif,bel:1.25});
+  for(const [k,z,s] of [['weiss','zWeiss',1.6],['blau','zBlau',1.1],['az','zAz',1.15],['streif','zStreif',1.5],['glanz','zGlanz',.9]])Licht[k]=ruhig?Licht[z]:daempf(Licht[k],Licht[z],dt,s);
+  const z0=Math.floor((y0-VOR)/Wand.r)+OBEN,F=G.feld,R=F.R,C4=Wand.C*4,a0=klemm(z0,0,Wand.Z),a1=klemm(z0+R,0,Wand.Z);
+  if(z0<0)F.daten.fill(0,0,Math.min(R,-z0)*C4);
+  let rege=schritt(dt,a0,a1,F.daten.subarray((a0-z0)*C4));
+  if(a1<z0+R)F.daten.fill(0,Math.max(0,a1-z0)*C4);
+  const H=vh+Bild.rand*2,ce=Math.cos(.36),dr=new Float32Array(32),dt4=new Float32Array(32);let dn=0;
+  for(const l of Druck.liste)if(dn<8&&l.r.y<y0+H+60&&l.r.y+l.r.h>y0-60){dr.set([l.r.x,l.r.y-y0,l.r.b,l.r.h],dn*4);dt4.set(l.uv,dn*4);dn++;}
+  F.par=(z0&1)?0:1;
+  zeichnen(G,{z0:z0-OBEN,von:Math.floor((VOR-40)/Wand.r),bis:Math.ceil((VOR+H+40)/Wand.r),y0,b:Wand.b,h:H,zl:Kam.zl,auge:[Wand.b*(Kam.fx+Kam.x),Bild.rand+vh*(Kam.fy+Kam.y),Kam.D],
+    lk:[Math.cos(Licht.az)*ce,Math.sin(Licht.az)*ce,Math.sin(.36)],lb:[-.80,.60],weiss:Licht.weiss,blau:Licht.blau,feld:Licht.feld,streif:Licht.streif,glanz:Licht.glanz,bel:1.25,
+    fein:klemm((Wand.p*Bild.dpr-6)/9,0,1),dn,dr,dt:dt4});
   leinwand.style.transform=`translate3d(0,${y0}px,0)`;
-  if(Math.abs(Kam.x-ax)+Math.abs(Kam.y-ay)>1e-5||Math.abs(Licht.az-Licht.zAz)+Math.abs(Licht.weiss-Licht.zWeiss)>.002||Math.abs(Hand.druck-Hand.zd)>.02||y!==yAlt)rege=1;
+  const kam=Math.abs(Kam.x-ax)+Math.abs(Kam.y-ay)>1e-5||y!==yAlt;
+  for(const t of Tasten.values()){if(!t.sicht||t.m.y<y-90||t.m.y>y+vh+90)continue;
+    const h=Wand.h[t.i];if(Math.abs(h-t.h0)>.05||(kam&&Math.abs(h-Kam.zl)>.1)){t.h0=h;mitfahren(t.auf,{x:t.ab.x+t.auf.offsetLeft+t.auf.offsetWidth/2,y:t.ab.y+t.auf.offsetTop+t.auf.offsetHeight/2},h,y);}}
+  if(Auskunft.t)auskunftMitfahren(y);
+  if(kam||Math.abs(Licht.az-Licht.zAz)+Math.abs(Licht.weiss-Licht.zWeiss)+Math.abs(Licht.streif-Licht.zStreif)+Math.abs(Licht.glanz-Licht.zGlanz)>.004||Math.abs(Hand.druck-Hand.zd)>.02)rege=1;
   yAlt=y;lebt=!!rege;
 }
-function wecken(){if(!raf&&G&&!document.hidden){raf=requestAnimationFrame(bild);}}
-function anstossen(){if(!raf){letzt=performance.now()-16;wecken();}}
+function wecken(){if(!raf&&Bild.ok&&!document.hidden)raf=requestAnimationFrame(bild);}
+function anstossen(){if(!raf&&Bild.ok){letzt=performance.now()-16;lebt=true;wecken();}}
 
+/* ── Wochenplan ── */
+const MON=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const Woche={tage:[],von:0};
+const el=(n,k,t)=>{const e=document.createElement(n);if(k)e.className=k;if(t!=null)e.textContent=t;return e;};
+const minute=z=>{const [h,m]=z.split(':').map(Number);return h*60+m;};
+async function wocheLaden(){
+  const plan=await ladePlan(),W=$('#woche');W.textContent='';
+  const tage=Array.from({length:7},(_,i)=>{const d=new Date(plan.von.getFullYear(),plan.von.getMonth(),plan.von.getDate()+i);
+    return {d,tag:(d.getDay()+6)%7,liste:plan.termine.filter(t=>t.datum.toDateString()===d.toDateString()).map(t=>({...t,a:minute(t.zeit),z:minute(t.zeit)+t.dauer}))};});
+  const ol=el('ol');
+  for(const T of tage){
+    const li=el('li','tag'),h=el('h3','',TAGE[T.tag]+' ');h.append(el('span','',`${T.d.getDate()}. ${MON[T.d.getMonth()]}`));li.append(h);T.li=li;
+    if(!T.liste.length)li.append(el('p','leer','Kein Kurs'));
+    // Zeitgleiches teilt sich eine Zeile (Telefon) bzw. die Spalte (breit)
+    let slot=null,s0='';
+    for(const t of T.liste){
+      if(t.zeit!==s0){slot=el('div','slot');li.append(slot);s0=t.zeit;}
+      const b=el('button','taste kurs');b.type='button';b.setAttribute('aria-haspopup','dialog');
+      const a=el('span','auf');a.append(el('span','zeit',t.zeit),el('b','',t.name.replace(/ & /g,' &\u00a0')));b.append(a);
+      b.addEventListener('click',e=>{e.stopPropagation();auskunft(t,b,e);});slot.append(b);t.b=b;
+    }
+    ol.append(li);
+  }
+  const st=el('ol','stunden');st.setAttribute('aria-hidden','true');W.append(st,ol,$('#auskunft'));
+  Woche.tage=tage;Woche.st=st;
+  const kurz=d=>`${d.getDate()}. ${MON[d.getMonth()]}`;
+  $('#quelle').textContent=plan.live?`${kurz(plan.von)} bis ${kurz(plan.bis)}, live aus dem Buchungssystem. Tipp einen Kurs an.`
+    :`Buchungssystem gerade nicht erreichbar. Das ist der gespeicherte Stand, ${kurz(plan.von)} bis ${kurz(plan.bis)}. Tipp einen Kurs an.`;
+}
+const JE=1.2;   // Pixel je Minute
+/* Breite Fassung: Tage quer, Stunden abwärts. Lücken ohne
+   Kurs an irgendeinem Tag werden auf ein schmales Band gekürzt. */
+function wocheSetzen(){
+  const W=$('#woche'),alle=Woche.tage.flatMap(T=>T.liste);W.classList.toggle('gesetzt',innerWidth>=1000&&alle.length>0);
+  if(innerWidth<1000||!alle.length)return;
+  const p=Wand.p,r=Wand.r,x0=lage(W).x,start=Math.ceil(x0/p)*p-x0,achse=Math.ceil(52/p),frei=Math.floor((W.clientWidth-start)/p)-achse,sp=Math.floor(frei/7);
+  const iv=[];for(const t of [...alle].sort((a,b)=>a.a-b.a)){const l=iv[iv.length-1];if(l&&t.a<l[1]+90)l[1]=Math.max(l[1],t.z);else iv.push([t.a,t.z]);}
+  // Zeitgleiches liegt in voller Breite untereinander; dafür dehnt sich die Zeitachse in diesem Block
+  const gruppen=Woche.tage.map(T=>{const gr=[];for(const t of T.liste){const g=gr[gr.length-1];if(g&&t.a<g.z){g.z=Math.max(g.z,t.z);g.l.push(t);}else gr.push({a:t.a,z:t.z,l:[t]});}return gr;});
+  const block=m=>iv.find(v=>m<=v[1])||iv[iv.length-1],b=(sp-2)*p;
+  for(const v of iv)v[3]=JE;
+  for(const g of gruppen.flat())if(g.l.length>1){const v=block(g.a);v[3]=Math.max(v[3],(g.l.length*72+4)/(g.z-g.a));}
+  let y=74;for(const v of iv){v[0]=Math.floor(v[0]/60)*60;v[2]=y;y+=(v[1]-v[0])*v[3]+52;}
+  const Y=m=>{const v=block(m);return v[2]+(m-v[0])*v[3];};
+  W.style.setProperty('--hoehe',y-52+'px');
+  Woche.tage.forEach((T,i)=>{
+    T.li.style.setProperty('--x',start+(achse+i*sp)*p+'px');T.li.style.setProperty('--w',b+'px');
+    for(const g of gruppen[i]){const n=g.l.length,h=Math.max(45,((g.z-g.a)*block(g.a)[3]-12-(n-1)*8)/n);
+      g.l.forEach((t,j)=>{const s=t.b.style;s.setProperty('--kx','0px');s.setProperty('--kw',b+'px');s.setProperty('--y',Y(g.a)+j*(h+8)+'px');s.setProperty('--kh',h+'px');
+        t.b.classList.toggle('eng',b<130);t.b.classList.toggle('flach',h<56);});}
+  });
+  Woche.st.textContent='';
+  for(const v of iv)for(let m=v[0];m<v[1];m+=60){const l=el('li','',`${String(m/60).padStart(2,'0')}:00`);l.style.setProperty('--y',Y(m)+10+'px');Woche.st.append(l);}
+}
+
+/* ── Auskunft: der angetippte Block wächst ── */
+const Auskunft={t:null,z:0};
+const tafel=$('#auskunft');
+function auskunft(t,b,e){
+  if(Auskunft.t)auskunftZu(false);
+  const i=kursInfo(t.name),pl=t.plaetze||(i&&i.plaetze);
+  $('#a-zeit').textContent=`${TAGE[t.tag]}, ${t.datum.getDate()}. ${MON[t.datum.getMonth()]} · ${t.zeit}–${t.ende}`;
+  $('#a-name').textContent=t.name;
+  $('#a-text').textContent=[i?i.text:'',`${t.dauer} Minuten${pl?`, ${pl} Plätze`:''}.`,i&&i.vorlaeufig?'Beschreibung vorläufig.':''].filter(Boolean).join(' ');
+  const W=$('#woche'),w=lage(W),r=Bild.ok?Tasten.get(b).r:lage(b),p=Wand.p||8,q=Wand.r||7;
+  tafel.style.transform='';tafel.style.width='';tafel.style.left='0px';tafel.style.top=r.y-w.y+'px';
+  const sy=scrollY;tafel.show();if(scrollY!==sy)scrollTo({top:sy,behavior:'instant'});   // show() fokussiert und würde sonst springen
+  let x=breit&&innerWidth>=1000?Math.min(r.x,w.x+w.b-tafel.offsetWidth):w.x,B=innerWidth>=1000?tafel.offsetWidth:w.b;
+  x=Math.round(x/p)*p;B=Math.round(B/p)*p;const y=Math.round(r.y/q)*q;
+  Object.assign(tafel.style,{left:x-w.x+'px',top:y-w.y+'px',width:B+'px'});
+  const H=Math.ceil(tafel.offsetHeight/q)*q;
+  const rest=[];Object.assign(Auskunft,{t,b,rest,r:{x,y,b:B,h:H},z:breit?84:52});
+  for(const T of Tasten.values()){const o=T.r;if(o&&T.e.classList.contains('kurs')&&o.x<x+B&&o.x+o.b>x&&o.y<y+H&&o.y+o.h>y){T.e.classList.add('verdeckt');rest.push(o);}}
+  for(const h of $$('.tag h3,.tag .leer')){const o=lage(h);if(o.y<y+H&&o.y+o.h>y+4&&o.x<x+B&&o.x+o.b>x)h.classList.add('verdeckt');}
+  if(Bild.ok){const u=ruhig?null:{x:e&&e.pageX||r.x+r.b/2,y:e&&e.pageY||r.y+r.h/2,tempo:1500,streu:.03};
+    obenauf=true;for(const o of rest)jeStift(o.x,o.y,o.b,o.h,(i,px,py,z)=>ziel(i,z,0,GRUNDTON,0,welle(px,py,u)));
+    jeStift(x,y,B,H,(i,px,py,z)=>{Wand.plan[i]=1;ziel(i,z,Auskunft.z,TASTENTON,1,welle(px,py,u));});obenauf=false;
+    const zc=Math.floor((y+H/2)/q)+OBEN;Auskunft.i=zc*Wand.C+Math.floor((x+B/2)/p+Wand.RAND);anstossen();}
+  tafel.focus({preventScroll:true});
+  const unten=y+H-scrollY-innerHeight+24;if(unten>0)scrollBy({top:unten,behavior:ruhig?'auto':'smooth'});
+}
+function auskunftMitfahren(y){const A=Auskunft;mitfahren(tafel,{x:A.r.x,y:A.r.y},Wand.h[A.i]||Kam.zl,y);}
+function auskunftZu(fokus=true){
+  const A=Auskunft;if(!A.t)return;tafel.close();$$('.verdeckt').forEach(e=>e.classList.remove('verdeckt'));
+  if(Bild.ok){const u=ruhig?null:{x:A.r.x+A.r.b,y:A.r.y,tempo:1700,streu:.03},w=Wand;
+    obenauf=true;const dm=w.dm;w.dm=new Float32Array(dm.length).fill(1);
+    for(const o of [A.r,...A.rest])jeStift(o.x,o.y,o.b,o.h,(i,x,y,z)=>ziel(i,z,w.gh[i],w.gt[i],w.ga[i],welle(x,y,u)));w.dm=dm;obenauf=false;anstossen();}
+  const b=A.b;A.t=null;if(fokus)b.focus({preventScroll:true});
+}
+$('.zu').addEventListener('click',()=>auskunftZu());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&Auskunft.t)auskunftZu();});
+document.addEventListener('click',e=>{if(Auskunft.t&&!tafel.contains(e.target))auskunftZu(false);});
+
+/* ── Preis ── */
+const WORT={2:'zwei',3:'drei',6:'sechs'};
+$('.stellen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const n of $$('button',b.parentElement)){n.setAttribute('aria-pressed',n===b);if(Bild.ok)tasteSetzen(Tasten.get(n));}
+  if(b.dataset.e)Stand.e=+b.dataset.e;else Stand.m=+b.dataset.m;
+  $('#zahl').textContent=`${TARIF[Stand.e][{1:0,6:1,12:2}[Stand.m]]}\u00a0€`;$('#satz-e').textContent=WORT[Stand.e];
+  if(Bild.ok){zahlPraegen(ruhig?null:{...mitte(b),tempo:2000});if(!breit)drucken();}
+});
+$('#mehr').addEventListener('toggle',()=>{if(Bild.ok)umbau();});
+
+/* ── Coaches ── */
+$('#namen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kopfAn=b.dataset.c;
+  for(const n of $$('button',b.parentElement)){n.setAttribute('aria-pressed',n===b);if(Bild.ok)tasteSetzen(Tasten.get(n));}
+  for(const f of $$('#koepfe .figur'))f.classList.toggle('an',f.dataset.c===kopfAn);
+  if(Bild.ok)coachPraegen(kopfAn,ruhig?null:{...mitte(b),tempo:1250,streu:.1});
+});
+$$('[data-leer]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+/* ── Eingaben ── */
 addEventListener('scroll',anstossen,{passive:true});
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;
-  Kam.zx=(e.clientX/innerWidth-.5)*.10;Kam.zy=(e.clientY/innerHeight-.5)*.08;
-  handAn(e.clientX,e.clientY+scrollY,1);},{passive:true});
-document.addEventListener('pointerleave',()=>{Hand.zd=0;anstossen();});
-const touch=e=>{const p=e.touches[0];if(p)handAn(p.clientX,p.clientY+scrollY,1);};
-addEventListener('touchstart',touch,{passive:true});addEventListener('touchmove',touch,{passive:true});
-for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{Hand.zd=0;anstossen();},{passive:true});
-function handAn(x,y,d){
+document.addEventListener('visibilitychange',anstossen);
+let erste=true;
+if(!ruhig){
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(erste){erste=false;return;}
+    Kam.zx=(e.clientX/innerWidth-.5)*.10;Kam.zy=(e.clientY/innerHeight-.5)*.08;handAn(e.pageX,e.pageY);},{passive:true});
+  document.addEventListener('pointerleave',()=>{Hand.zd=0;anstossen();});
+  const touch=e=>{const p=e.touches[0];if(p)handAn(p.pageX,p.pageY);};
+  addEventListener('touchstart',touch,{passive:true});addEventListener('touchmove',touch,{passive:true});
+  for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{Hand.zd=0;anstossen();},{passive:true});
+}
+function handAn(x,y){if(!Bild.ok)return;
   if(Hand.druck<.02){Hand.x=x;Hand.y=y;}
-  Hand.zx=x;Hand.zy=y;Hand.zd=d*(breit?46:34);Hand.r=breit?Wand.p*7:Wand.p*7.5;anstossen();
-}
-async function los(){
+  Hand.zx=x;Hand.zy=y;Hand.zd=breit?46:34;Hand.r=Wand.p*7.5;anstossen();}
+let altB=innerWidth;addEventListener('resize',()=>{if(innerWidth!==altB||(innerWidth>=700&&innerHeight!==vh)){altB=innerWidth;clearTimeout(umbau.t);umbau.t=setTimeout(()=>{if(Auskunft.t)auskunftZu(false);Bild.ok?umbau():wocheSetzen();},120);}});
+
+/* ── Start ── */
+/* Ohne WebGL2: Aufnahmen derselben Wand statt der Wand */
+function still(){Bild.ok=false;const k=document.documentElement.classList;k.remove('gl');k.add('still');
+  for(const n of $$('.figur noscript'))n.outerHTML=n.textContent;
+  $$('.auf').forEach(a=>a.style.transform='');document.documentElement.dataset.bereit='';}
+leinwand.addEventListener('webglcontextlost',e=>{e.preventDefault();still();});
+leinwand.addEventListener('webglcontextrestored',()=>{try{G=glAnlegen(leinwand);Bild.ok=true;document.documentElement.classList.replace('still','gl');Wand.h=null;umbau();}catch(_){still();}});
+(async()=>{
   if(wahl.has('guete')){Bild.guete=+wahl.get('guete')||1;Bild.fest=true;}
-  wandAnlegen();G=glAnlegen(leinwand);masse();Bild.ok=true;
-  document.documentElement.classList.add('gl');
-  const k=await karte('heber');
-  const s=document.querySelector('.figur').getBoundingClientRect(),y=s.top+scrollY;
-  Uhr.jetzt=.001;letzt=performance.now();
-  const u=ruhig?null:{x:s.left+s.width*.46,y:y+s.height*.28,tempo:520,warte:.9};
-  praegen(k,s.left,y,s.width,s.height,breit?200:130,u);
-  const cap=vh*.104,kk=schriftKarte(BLOCK,['EIN KURS','PASST','ZU DIR.'],cap,cap*1.2);
-  schreiben(kk,Wand.b*.045,vh*.43,54,.95,u);
-  wecken();
-  document.documentElement.dataset.bereit='';
-}
-window.__w={Wand,Kam,Licht,Hand,Uhr,tick,praegen,karte,jeStift,ziel,anstossen,Bild,
-  vor(t,n=1){window.__halt=true;for(let i=0;i<n;i++)tick(t/n);}};
-los();
-</script></body></html>
+  const plan=wocheLaden();
+  teilung();
+  try{
+    G=glAnlegen(leinwand);if(!G)throw new Error('kein WebGL2');
+    await Promise.all([karte(held()),document.fonts.load('720 100px "Archivo Wand"'),document.fonts.load('600 17px "Archivo W"')]);
+    Bild.ok=true;document.documentElement.classList.add('gl');
+    letzt=performance.now();umbau();
+    document.documentElement.dataset.bereit='';
+  }catch(f){console.info('Stille Fassung:',f.message);still();}
+  await plan;Bild.ok?umbau():(teilung(),wocheSetzen());
+  addEventListener('load',()=>Bild.ok&&umbau());
+})();
+</script>
+</body>
+</html>

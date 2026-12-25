@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trojan Performance, Klagenfurt am Wörthersee</title>
+<meta name="description" content="Sieben Tage die Woche, in jeder Einheit ein Coach mit dir auf der Fläche. Offizieller HYROX Training Club in Klagenfurt. 150 € im Monat für drei Einheiten pro Woche, Probetraining 15 €.">
+<meta name="theme-color" content="#05070d">
+<link rel="preload" href="../assets/fonts/newsreader-titel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-text.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Titel;src:url('../assets/fonts/newsreader-titel.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Lese;src:url('../assets/fonts/newsreader-text.woff2') format('woff2');font-weight:400 560;font-display:swap}
+/* Zwei Tinten: hell für Nacht und Dämmerung, dunkel für den Tag. Welche gilt,
+   entscheidet je Block die gemessene Helligkeit des Himmels dahinter. */
+:root{--hell:#f7f3ea;--dunkel:#060d15;--rand:clamp(20px,5.6vw,108px);--fuss:clamp(64px,9svh,84px);--gross:clamp(44px,min(6.5vw,12.5svh),118px);
+  color-scheme:dark;scroll-padding:96px 0 34svh}
+*{margin:0;padding:0;box-sizing:border-box}
+picture{display:contents}
+html{background:#05070d;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 18px/1.5 Lese,Georgia,serif;color:var(--hell);overflow-x:clip;font-feature-settings:"pnum","kern"}
+#bild,#vorn{position:fixed;inset:0;width:100%;height:100%;height:100lvh;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;height:100lvh;background:linear-gradient(#0b1528,#22324f 62%,#0a1220 66%,#04070d)}
+#bild{z-index:0;opacity:0;transition:opacity 1s}
+[data-bereit]:not(.still) #bild{opacity:1}
+#vorn{z-index:2}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:2px}
+h1,h2,h3,.zahl,.kurse b{font-family:Titel,Georgia,serif;font-weight:300;letter-spacing:-.022em;line-height:1.02}
+h1,h2{font-size:var(--gross);text-wrap:balance}
+.zeile{display:block}
+.vor{font-size:clamp(19px,1.62vw,27px);line-height:1.42;max-width:31em;text-wrap:pretty;letter-spacing:-.003em}
+.klein,.hinweis{font-size:clamp(16px,1.15vw,19px);line-height:1.45}
+[data-tinte]{color:var(--hell);transition:color .5s}
+[data-tinte].tag-tinte{color:var(--dunkel)}
+[data-tinte].tag-tinte :focus-visible{outline-color:var(--dunkel)}
+.sprung{position:fixed;left:12px;top:-80px;z-index:9;background:var(--hell);color:var(--dunkel);padding:12px 18px}
+.sprung:focus{top:12px}
+
+/* Kopf und Stand gehören zum Vordergrund: sie ziehen nicht mit */
+.kopf{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:clamp(10px,2svh,26px) var(--rand);padding-top:max(clamp(10px,2svh,26px),env(safe-area-inset-top))}
+.marke{display:flex;align-items:center;min-height:44px}
+.marke img{width:clamp(112px,9vw,150px);height:auto;filter:brightness(0) invert(.96);transition:filter .5s}
+.tag-tinte .marke img{filter:brightness(0) opacity(.86)}
+.kopf nav{display:flex;gap:clamp(4px,1.6vw,28px);margin-right:-10px}
+.kopf nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-size:17px}
+.kopf nav a:hover{text-decoration:underline}
+.stand{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,3vw,48px);min-height:var(--fuss);padding:0 var(--rand);padding-bottom:env(safe-area-inset-bottom);color:var(--hell)}
+/* Abendschatten unter der Leiste, wenn die Coaches davor stehen */
+.stand::before{content:"";position:absolute;z-index:-1;inset:-9svh 0 0;background:linear-gradient(#04080e00,#04080ecc 62%);opacity:var(--sch,0);pointer-events:none}
+.uhr{display:flex;align-items:baseline;gap:.7em;font-size:16px;white-space:nowrap}
+.uhr b{font:300 30px/1 Titel,Georgia,serif;font-feature-settings:"tnum";letter-spacing:-.01em;min-width:2.35em}
+.uhr span{min-width:9.5em}
+.achse{position:relative;height:44px}
+.achse::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid;opacity:.42}
+.achse i{position:absolute;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:currentColor;opacity:.75}
+.achse i.jetzt{width:1px;height:15px;margin:-15px 0 0;border-radius:0;opacity:.9}
+.achse i.jetzt::after{content:"jetzt";position:absolute;left:5px;top:-7px;font:400 14px/1 Lese,serif;font-style:normal}
+.achse i.jetzt.rechts::after{left:auto;right:5px}
+.achse i.sonne{width:13px;height:13px;margin:-6.5px;opacity:1;background:#ffd9a0;box-shadow:0 0 14px 2px #ffb45c88}
+.achse em{position:absolute;top:calc(50% + 8px);font:400 14px/1 Lese,serif;opacity:.8;transform:translateX(-50%)}
+.achse em:first-of-type{transform:none}.achse em:last-of-type{transform:translateX(-100%)}
+.buchen{display:flex;align-items:center;min-height:44px;font-size:17px;text-decoration:underline;white-space:nowrap}
+.buchen span{white-space:pre}
+.buchen:hover{text-decoration-thickness:2px}
+
+/* Was zum Himmel gehört, steht hinter den Bergen (z 1), das Vordere (z 3) davor */
+.szene{position:relative}
+.szene>*{margin-inline:var(--rand)}
+.block,.kurse,.satz{position:relative;z-index:1}
+.vorne{z-index:3}
+.pfahl{position:absolute;width:1px;height:1px}
+#anfang{height:178svh}
+.satz{position:absolute;inset:clamp(92px,17svh,190px) 0 auto}
+.unten{position:absolute;inset:0 0 auto;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--fuss) + 1.6svh);pointer-events:none;opacity:var(--da,1)}
+.unten p{text-shadow:0 0 18px #050a14,0 0 4px #050a1499}
+.unten .klein{margin-top:.5em}
+.tag .block{padding-bottom:9svh}
+.block .hinweis{margin-top:1em;max-width:36em}
+.wahl{display:flex;flex-wrap:wrap;margin:clamp(20px,3.4svh,36px) 0 0 -12px}
+.wahl button{min-width:52px;min-height:54px;padding:4px 12px;text-align:left;line-height:1.15;font-size:16px;opacity:.86;position:relative}
+.wahl button small{display:block;font-size:15px}
+.wahl button::after{content:"";position:absolute;left:12px;right:12px;bottom:0;border-top:1px solid;transform:scaleX(0);transform-origin:0 0;transition:transform .35s}
+.wahl button:hover::after{transform:scaleX(.4)}
+.wahl button[aria-pressed=true]{opacity:1;font-weight:560}
+.wahl button[aria-pressed=true]::after{transform:none;border-top-width:2px}
+.kurse li{padding:4svh 0 11svh}
+.kurse li:nth-child(even){padding-left:28%}
+.kurse button{display:block;text-align:left;padding:6px 0}
+.kurse b{display:block;font-size:clamp(92px,15vw,270px);line-height:.86;letter-spacing:-.045em;font-feature-settings:"tnum" 0}
+.kurse .was{display:block;margin-top:1.1em}
+.kurse .name{display:inline-block;font-size:clamp(21px,2vw,34px);line-height:1.2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.kurse button:hover .name{text-decoration-color:currentColor}
+.kurse .weiter{display:block;font-size:clamp(16px,1.15vw,19px);margin-top:.25em}
+
+.woche{padding-top:14svh}
+.plan{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto auto auto;column-gap:clamp(12px,1.5vw,28px);margin-top:clamp(20px,3.4svh,40px)}
+.tagz{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+.plan .kopfz{font:520 19px/1.25 Lese,Georgia,serif;letter-spacing:0;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,currentColor 55%,transparent)}
+.plan .kopfz small{display:block;font-size:16px;font-weight:400}
+.plan .feld{padding-top:8px;grid-row:2}
+.plan .feld.sp{grid-row:3}
+.plan .leer{padding-top:14px;font-size:16px}
+.plan button{display:block;width:100%;min-height:50px;padding:6px 0;text-align:left;font-size:16px;line-height:1.25;hyphens:auto}
+.plan button b{display:block;font-weight:560;font-size:18px;font-feature-settings:"tnum"}
+.plan button:hover span{text-decoration:underline;text-underline-offset:.2em}
+
+.preis{padding-top:46svh}
+.preis .zahl{margin-top:.13em}
+.zahl{display:flex;align-items:flex-start;font-size:clamp(168px,29vw,540px);line-height:.78;letter-spacing:-.055em;margin:0 0 .16em -.05em;font-feature-settings:"pnum"}
+.euro{font-size:.34em;line-height:1;margin:.02em 0 0 .16em;letter-spacing:0}
+.knopf{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border:1px solid currentColor;border-radius:28px;font-size:18px;text-decoration:none;transition:background-color .25s,color .25s}
+.preis .knopf{margin-top:1.6em}
+.knopf:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.knopf.voll{background:var(--hell);color:var(--dunkel);border-color:var(--hell)}
+.knopf.voll:hover{background:#fff}
+.tag-tinte .knopf.voll{background:var(--dunkel);color:var(--hell);border-color:var(--dunkel)}
+.grund{padding-top:62svh}
+.grund .vor,.probe .vor{margin-top:1.2em}
+
+.coaches{height:250svh;margin-top:52svh}
+.steh{position:sticky;top:0;height:100svh;margin:0;padding:clamp(84px,13svh,140px) var(--rand) 0;z-index:1}
+.steh.vorne{margin-top:-100svh;padding:0;overflow:clip;z-index:3;pointer-events:none}
+.steh h2{font-size:clamp(38px,min(5.2vw,10svh),92px)}
+.gruppe{position:absolute;left:50%;bottom:0;display:flex;align-items:flex-end;justify-content:center;transform:translate(-50%,var(--ab,0%));will-change:transform}
+.gruppe li{position:relative;flex:none;height:min(60svh,40vw);margin:0 -2.2vw}
+.gruppe img{height:100%;width:auto;display:block;filter:brightness(var(--hl,1))}
+.gruppe li:nth-child(2),.gruppe li:nth-child(4){z-index:1}
+.gruppe span{opacity:var(--name,1);position:absolute;left:50%;top:8.5%;transform:translate(-50%,-100%);padding-bottom:30px;font-size:19px}
+.gruppe span::after{content:"";position:absolute;left:50%;bottom:4px;height:20px;border-left:1px solid}
+
+#abend{margin-top:20svh}
+.probe{padding-top:34svh}
+.griffe{display:flex;flex-wrap:wrap;gap:14px;margin-top:2em}
+.fuss{height:176svh}
+.fuss .block{position:absolute;inset:calc(76svh + clamp(80px,13svh,140px)) 0 auto}
+.fuss h2{font-size:min(var(--gross),7.6vw)}
+.fuss h2 br{display:none}
+.fuss .spalten{position:absolute;inset:auto 0 calc(var(--fuss) + 2svh)}
+.spalten{display:grid;grid-template-columns:1.5fr 1.25fr .8fr 1fr;gap:28px;text-shadow:0 0 14px #050a14}
+.spalten,address{font-style:normal;font-size:17px;line-height:1.55}
+.spalten small{font-size:16px}
+.spalten li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:none}
+.spalten li a:hover{text-decoration:underline}
+.spalten li.still{min-height:44px;display:flex;align-items:center}
+address{padding-top:9px}
+
+dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(640px,100%);max-height:min(88svh,880px);overflow:auto;border:0;background:#f5f1e8;color:#101a24;padding:clamp(26px,4vw,48px);padding-bottom:max(32px,env(safe-area-inset-bottom));border-radius:6px 6px 0 0;color-scheme:light}
+dialog::backdrop{background:#04070d99}
+dialog[open]{animation:hoch .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes hoch{from{transform:translateY(40px);opacity:0}}
+dialog h3{font-size:clamp(34px,4.6vw,50px);padding-right:48px}
+dialog p{margin-top:1em}
+dialog .wann{margin:0 48px .5em 0}
+dialog .mass{font-weight:520}
+dialog .knopf{margin-top:1.6em}
+dialog .knopf.voll{background:#101a24;color:#f5f1e8;border-color:#101a24}
+.zu{position:absolute;right:14px;top:14px;width:48px;height:48px;display:grid;place-items:center}
+.zu svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+dialog table{width:100%;border-collapse:collapse;margin-top:1.4em;font-feature-settings:"tnum"}
+caption{text-align:left;padding-bottom:.6em}
+dialog th,dialog td{font-weight:400;text-align:right;padding:11px 0;border-top:1px solid #101a2433;white-space:nowrap}
+dialog th:first-child{text-align:left}
+dialog thead th{font-size:15px}
+dialog .wir>*{font-weight:560}
+dialog dl{margin-top:1.4em;border-bottom:1px solid #101a2433}
+dialog dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid #101a2433}
+dialog dd{white-space:nowrap}
+
+@media(max-width:900px){
+  .plan{display:block}
+  .plan .tagz{grid-template:auto/114px 1fr;border-top:1px solid color-mix(in srgb,currentColor 45%,transparent);padding:8px 0 12px}
+  .plan .kopfz{border:0;padding:8px 0 0;grid-row:1/4}
+  .plan .feld,.plan .feld.sp{grid-row:auto}
+  .plan .feld,.plan .feld.sp{padding-top:0;grid-column:2}
+  .plan .leer{grid-column:2;padding-top:10px}
+  .plan button{display:grid;grid-template-columns:3.3em 1fr;align-items:baseline;min-height:44px;padding:9px 0;font-size:17px}
+  .achse,.uhr span{display:none}
+  .stand{grid-template-columns:1fr auto}
+  .spalten{grid-template-columns:1.35fr 1.4fr .7fr .8fr;gap:16px}
+  .spalten,address{font-size:16px}
+}
+@media(max-width:700px){
+  :root{--gross:clamp(41px,12.1vw,56px)}
+  .kopf nav .weit{display:none}
+  .satz{top:clamp(78px,13svh,124px)}
+  .kurse li:nth-child(even){padding-left:0;text-align:right}
+  .kurse li:nth-child(even) button{margin-left:auto;text-align:right}
+  .kurse b{font-size:clamp(100px,31vw,150px)}
+  .zahl{font-size:47vw}
+  .gruppe{width:100vw}
+  .gruppe li{height:min(38svh,80vw);width:24vw;margin:0;display:flex;justify-content:center}
+  .gruppe img{flex:none}
+  .gruppe li:nth-child(1){left:-1vw}.gruppe li:nth-child(4){left:2vw}
+  .gruppe li:nth-child(1),.gruppe li:nth-child(4){margin-bottom:3.4svh;z-index:0}
+  .gruppe li:nth-child(2),.gruppe li:nth-child(3){z-index:1}
+  .gruppe span{padding-bottom:20px;font-size:17px}.gruppe span::after{height:13px}
+  .wahl{display:grid;grid-template-columns:repeat(7,1fr);margin:22px 0 0}
+  .wahl button{min-width:0;padding:4px 0}.wahl button::after{left:0;right:10px}
+  .wahl button small{font-size:14px}
+  .fuss h2{font-size:var(--gross)}.fuss h2 br{display:inline}
+  .spalten{display:block;line-height:1.4}
+  address{padding:0 0 6px}
+  .netz{display:flex;gap:0 22px}
+  .spalten li.still{min-height:0;padding:4px 0}.netz li.still{padding:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Stille Fassung ohne WebGL: vier Aufnahmen desselben Tages, die vordere Lage am Grat ausgeschnitten */
+.lage{position:fixed;inset:0;height:100lvh;pointer-events:none;z-index:0}
+.lage.davor{z-index:2;-webkit-mask:url('../assets/horizont/grat.webp') 50% 100%/cover;mask:url('../assets/horizont/grat.webp') 50% 100%/cover}
+.lage i{position:absolute;inset:0;background:50% 100%/cover;opacity:0;transition:opacity .9s}
+.lage i.da{opacity:1}
+.still #bild,.still #vorn{display:none}
+.still [data-tinte]{text-shadow:none}
+
+.unter{pointer-events:none}
+.nb{white-space:nowrap}
+
+</style>
+<noscript><style>body::before{background:url('../assets/horizont/still-nacht.webp') 50% 100%/cover}.unten{opacity:1}#wahl,.achse,.uhr{display:none}#anfang{height:104svh}.tag{padding-top:6svh}.grund,.coaches,.fuss .block{margin-top:0}</style></noscript>
+</head>
+<body>
+<a class="sprung" href="#woche">Zum Wochenplan</a>
+<canvas id="bild" aria-hidden="true"></canvas>
+
+<header class="kopf" data-tinte>
+  <a class="marke" href="#anfang" aria-label="Trojan Performance, zum Anfang"><img src="__LOGO__" alt="Trojan Performance" width="800" height="205"></a>
+  <nav aria-label="Seite">
+    <a href="#woche">Woche</a><a href="#preis">Preis</a><a class="weit" href="#coaches">Coaches</a><a class="weit" href="#probe">Probetraining</a>
+  </nav>
+</header>
+
+<main>
+<section class="szene" id="anfang" data-szene="anfang">
+  <div class="satz" data-tinte="gross"><h1 id="h1">Um sechs geht<br> bei uns das Licht an.</h1></div>
+  <div class="vorne unten" id="unten">
+    <p class="vor">Sieben Tage die Woche, in jeder Einheit ein Coach mit dir auf der Fläche.</p>
+    <p class="klein">Offizieller HYROX Training Club in Klagenfurt am Wörthersee</p>
+  </div>
+  <i class="pfahl" data-zeit="auf+.62" style="top:88svh"></i>
+</section>
+
+<section class="szene tag" id="tag" data-szene="morgen" aria-labelledby="tagh">
+  <div class="block" data-tinte>
+    <h2 id="tagh">Ein Tag bei uns</h2>
+    <div class="wahl" role="group" aria-label="Tag wählen" id="wahl" hidden></div>
+    <p class="hinweis" id="tagtext"></p>
+  </div>
+  <ol class="kurse" id="morgens"></ol>
+</section>
+
+<section class="szene woche" id="woche" data-szene="woche" aria-labelledby="wocheh">
+  <div class="block" data-tinte>
+    <h2 id="wocheh">Die ganze Woche</h2>
+    <p class="hinweis" id="planstand">Der Wochenplan kommt aus dem Buchungssystem. Lädt er hier nicht, sagen wir ihn dir am Telefon: <a href="tel:+4367682277302">+43 676 8227 7302</a>.</p>
+    <div class="plan" id="plan"></div>
+  </div>
+</section>
+
+<section class="szene preis" id="preis" data-szene="preis" aria-labelledby="preish">
+  <div class="block" data-tinte>
+    <p class="hinweis" id="mittag">Mittag</p>
+    <h2 id="preish" class="zahl"><span>150</span><span class="euro">€</span></h2>
+    <p class="vor">im Monat für drei Einheiten pro Woche.<br> Keine Einschreibgebühr.</p>
+    <button class="knopf" type="button" data-auf="preise">Alle Preise und Laufzeiten</button>
+  </div>
+</section>
+
+<section class="szene grund" id="grund" data-szene="grund" aria-labelledby="grundh">
+  <div class="block" data-tinte>
+    <h2 id="grundh">In jedem Kurs<br> steht ein Coach.</h2>
+    <p class="vor">Er korrigiert dich, er sagt nicht nur an. Die kleinsten Kurse sind bei 12&nbsp;Leuten voll, die meisten bei&nbsp;16. Eine Einheit dauert 75&nbsp;Minuten.</p>
+  </div>
+</section>
+
+<section class="szene coaches" id="coaches" data-szene="coaches" aria-labelledby="coachh">
+  <div class="steh"><h2 id="coachh" data-tinte="gross">Vier Coaches,<br> zwei davon Brüder.</h2></div>
+  <div class="steh vorne">
+    <ul class="gruppe" id="gruppe" data-tinte>
+      <li style="--i:0"><img src="../assets/horizont/benni.webp" alt="Benni, dunkle Locken, verschränkte Arme" loading="lazy" width="480" height="720"><span>Benni</span></li>
+      <li style="--i:1"><img src="../assets/horizont/mike.webp" alt="Mike, kahl mit Vollbart" loading="lazy" width="536" height="720"><span>Mike</span></li>
+      <li style="--i:2"><img src="../assets/horizont/dominik.webp" alt="Dominik, blond, lacht" loading="lazy" width="443" height="720"><span>Dominik</span></li>
+      <li style="--i:3"><img src="../assets/horizont/diego.webp" alt="Diego, dunkler Vollbart" loading="lazy" width="537" height="720"><span>Diego</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="szene tag" id="abend" data-szene="abend" aria-labelledby="abendh">
+  <div class="block" data-tinte>
+    <h2 id="abendh">Nach der Arbeit</h2>
+    <p class="hinweis" id="abendtext"></p>
+  </div>
+  <ol class="kurse" id="abends"></ol>
+</section>
+
+<section class="szene probe" id="probe" data-szene="probe" aria-labelledby="probeh">
+  <div class="block" data-tinte>
+    <h2 id="probeh">Einmal mittrainieren,<br> 15&nbsp;€.</h2>
+    <p class="vor">Eine Einheit, ein Coach, 75&nbsp;Minuten. Vorkenntnisse brauchst du keine. Handtuch, Trinkflasche, Hallenschuhe mit sauberer Sohle, mehr braucht es nicht.</p>
+    <p class="griffe"><a class="knopf voll" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a> <a class="knopf" href="tel:+4367682277302">+43 676 8227 7302</a></p>
+  </div>
+</section>
+
+<footer class="szene fuss" id="fuss" data-szene="fuss">
+  <div class="block" data-tinte="gross"><h2>Um zehn geht<br> das Licht aus.</h2></div>
+  <div class="vorne spalten">
+    <address>Trojan Performance<br>Sebastiangasse 1<br>9020 Klagenfurt am Wörthersee<br>Gratis Parkplätze rund ums Gebäude</address>
+    <ul><li><a href="mailto:office@trojanperformance.at">office@trojanperformance.at</a></li><li><a href="tel:+4367682277302">+43 676 8227 7302</a></li><li class="still">Open Gym täglich 06:00–22:00</li></ul>
+    <ul class="netz"><li><a href="https://www.instagram.com/trojan.performance/" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/trojanperformanceofficial" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/channel/UChUZebvjDwrWEdOCa86xNiA" rel="noopener">YouTube</a></li></ul>
+    <ul class="netz"><li><a href="#" data-leer>Impressum</a></li><li><a href="#" data-leer>Datenschutz</a></li><li class="still">© 2026</li></ul>
+  </div>
+</footer>
+</main>
+
+<canvas id="vorn" aria-hidden="true"></canvas>
+
+<aside class="stand" aria-label="Schnellzugriff">
+  <p class="uhr" aria-hidden="true"><b id="uhr">06:00</b><span id="phase"></span></p>
+  <div class="achse" id="achse" aria-hidden="true"></div>
+  <a class="buchen" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining<span> buchen</span></a>
+</aside>
+
+<dialog id="kurs" aria-labelledby="kurst">
+  <button class="zu" type="button" data-zu aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <p class="wann" id="kursw"></p><h3 id="kurst"></h3><p id="kursd"></p><p class="mass" id="kursm"></p>
+  <a class="knopf voll" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a>
+</dialog>
+
+<dialog id="preise" aria-labelledby="preiset">
+  <button class="zu" type="button" data-zu aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h3 id="preiset">Alle Preise</h3>
+  <table><caption>Pro Monat, je nach Bindung</caption>
+    <thead><tr><th scope="col">Einheiten</th><th scope="col">1&nbsp;Monat</th><th scope="col">6&nbsp;Monate</th><th scope="col">12&nbsp;Monate</th></tr></thead>
+    <tbody><tr><th scope="row">2 pro Woche</th><td>130&nbsp;€</td><td>120&nbsp;€</td><td>110&nbsp;€</td></tr>
+    <tr class="wir"><th scope="row">3 pro Woche</th><td>150&nbsp;€</td><td>140&nbsp;€</td><td>130&nbsp;€</td></tr>
+    <tr><th scope="row">6 pro Woche</th><td>170&nbsp;€</td><td>160&nbsp;€</td><td>150&nbsp;€</td></tr></tbody></table>
+  <p>Wenn du neu anfängst, empfehlen wir drei Einheiten: zwei für die Kraft, eine für die Ausdauer. Ein eigener Kraftaufbauplan ist immer dabei.</p>
+  <dl><div><dt>Probetraining</dt><dd>15&nbsp;€</dd></div><div><dt>Drop-in</dt><dd>25&nbsp;€</dd></div><div><dt>10er-Block, ein Jahr gültig</dt><dd>200&nbsp;€</dd></div><div><dt>Personal Training</dt><dd>100&nbsp;€</dd></div><div><dt>Open Gym, täglich 06:00–22:00, monatlich kündbar</dt><dd>60&nbsp;€</dd></div></dl>
+  <p>Pause: bei 6&nbsp;Monaten einmal, bei 12&nbsp;Monaten zweimal, je bis 4&nbsp;Wochen. Bei triftigem Grund ist der Vertrag übertragbar.</p>
+  <p>Selbstständig und SVS-versichert? Die SVS überweist dir 100&nbsp;€, für jeden Tarif ausser Open Gym und für den 10er-Block.</p>
+</dialog>
+
+<script>
+/* ── Himmel, Berge, Wasser: Shader ─────────────────────────────────────────
+   Aufbau nach Hillaire 2020: Durchlässigkeit und Mehrfachstreuung einmal,
+   Himmel/Luftperspektive/Umgebungslicht nur, wenn sich die Uhrzeit ändert.
+   Einheiten: km, Grad. Alle Strahldichten sind schon belichtet (uSl usw.
+   enthalten die Kameraeinstellung), sonst reicht Halbgenau nachts nicht. */
+const ATMO=`precision highp float;precision highp int;
+const float PI=3.14159265,RG=6360.,RT=6460.;
+const vec3 BR=vec3(5.802,13.558,33.1)*1e-3,BO=vec3(1.8,1.95,.09)*1e-3;
+const float BMS=.003996,BME=.00444;
+uniform float uDunst;                       // Aerosol, 1 = klare Luft
+in vec2 v;
+void stoffe(float h,float d,out vec3 sR,out float sM,out vec3 ex){
+  float a=exp(-h/1.2)*d;sR=BR*exp(-h/8.);sM=BMS*a;ex=sR+BME*a+BO*max(0.,1.-abs(h-25.)/15.);}
+vec2 tUv(float r,float mu){float H=sqrt(RT*RT-RG*RG),q=sqrt(max(0.,r*r-RG*RG)),
+  d=max(0.,-r*mu+sqrt(max(0.,r*r*(mu*mu-1.)+RT*RT))),a=RT-r;return vec2((d-a)/(q+H-a),q/H);}
+float weg(float r,float mu){            // Strecke bis zum Boden oder Rand
+  float g=r*r*(mu*mu-1.)+RG*RG;if(mu<0.&&g>0.)return -r*mu-sqrt(g);
+  return -r*mu+sqrt(max(0.,r*r*(mu*mu-1.)+RT*RT));}
+vec3 richt(float az,float el){az=radians(az);el=radians(el);return vec3(sin(az)*cos(el),cos(az)*cos(el),sin(el));}
+float pR(float c){return .0596831*(1.+c*c);}
+float pM(float c){const float g=.8;return .1193662*(1.-g*g)*(1.+c*c)/((2.+g*g)*pow(1.+g*g-2.*g*c,1.5));}
+`, SLICHT=`uniform sampler2D tT;
+vec3 tSonne(float r,float mu){          // weiche Erdkante, dazu ein halbes Grad Refraktion
+  float m0=-sqrt(max(0.,1.-RG*RG/(r*r)));
+  return texture(tT,tUv(r,max(mu,m0+.0005))).rgb*smoothstep(-.0155,-.0035,mu-m0);}
+`, STRECKE=`uniform sampler2D tMs;uniform float uGrat;
+vec3 mehrfach(float h,float mu){return texture(tMs,vec2(mu*.5+.5,h/(RT-RG))).rgb;}
+void strecke(vec3 o,vec3 d,vec3 s,float L,int N,float nah,out vec3 R,out vec3 M,out vec3 T){
+  R=M=vec3(0);T=vec3(1);float t0=0.,c=pR(dot(d,s));
+  for(int i=0;i<N;i++){float x=float(i+1)/float(N),t1=L*x*x,t=mix(t0,t1,.5),dt=t1-t0;t0=t1;
+    vec3 p=o+d*t;float r=length(p),h=r-RG,mu=dot(p,s)/r,sM;vec3 sR,ex;stoffe(h,uDunst,sR,sM,ex);
+    float z=nah*BMS*exp(-h/.45);sM+=z;ex+=z*1.1;
+    vec3 Ts=tSonne(r,mu),ms=mehrfach(h,mu),St=exp(-ex*dt),q=T*(1.-St)/ex;
+    // Vor dem Kamm liegt die Luft im Schatten der Karawanken, bis die Sonne darüber steht
+    if(uGrat>0.)Ts*=mix(smoothstep(-1.,1.4,degrees(asin(s.z))-uGrat*20./max(20.-t,1.5)),1.,smoothstep(21.,26.,t));
+    R+=q*(sR*(Ts*c+ms)+sM*ms);M+=q*sM*Ts;T*=St;}}
+`;
+const FS={
+transmittanz:ATMO+`out vec4 o;void main(){float H=sqrt(RT*RT-RG*RG),q=H*v.y,r=sqrt(q*q+RG*RG),a=RT-r,d=a+v.x*(q+H-a),
+  mu=d<=0.?1.:clamp((H*H-q*q-d*d)/(2.*r*d),-1.,1.);vec3 s=vec3(0);
+  for(int i=0;i<40;i++){float t=(float(i)+.5)/40.*d,h=sqrt(r*r+t*t+2.*r*mu*t)-RG;vec3 a,e;float b;stoffe(h,uDunst,a,b,e);s+=e*d/40.;}
+  o=vec4(exp(-s),1);}`,
+mehrfach:ATMO+SLICHT+`out vec4 o;void main(){float mu=v.x*2.-1.,r=RG+.01+v.y*(RT-RG-.02);vec3 S=vec3(sqrt(1.-mu*mu),0,mu),L=vec3(0),F=vec3(0);
+  for(int a=0;a<8;a++)for(int b=0;b<8;b++){float ph=(float(a)+.5)/8.*2.*PI,ct=1.-2.*(float(b)+.5)/8.,st=sqrt(1.-ct*ct);
+    vec3 d=vec3(cos(ph)*st,sin(ph)*st,ct),T=vec3(1);float D=weg(r,ct),dt=D/20.;
+    for(int i=0;i<20;i++){vec3 p=vec3(0,0,r)+d*dt*(float(i)+.5);float q=length(p),sM;vec3 sR,ex;stoffe(q-RG,uDunst,sR,sM,ex);
+      vec3 St=exp(-ex*dt),w=T*(1.-St)/ex,s=sR+sM;L+=w*s*tSonne(q,dot(p,S)/q)/(4.*PI);F+=w*s;T*=St;}
+    if(ct<0.&&r*r*(ct*ct-1.)+RG*RG>0.){vec3 p=vec3(0,0,r)+d*D;float q=length(p),m=dot(p,S)/q;L+=T*tSonne(RG+.02,m)*max(0.,m)*.3/PI;}}
+  L/=64.;F/=64.;o=vec4(L/(1.-F),1);}`,
+himmel:ATMO+SLICHT+STRECKE+`layout(location=0) out vec4 oR;layout(location=1) out vec4 oM;
+  uniform vec2 uAz;uniform float uEl,uSl,uMl;uniform vec3 uS,uMo;uniform int uN;
+  void main(){vec3 d=richt(uAz.x+uAz.y*v.x,uEl*v.y*v.y+.05),o=vec3(0,0,RG+.5),R,M,T;float L=weg(o.z,d.z);
+  strecke(o,d,uS,L,uN,0.,R,M,T);oR=vec4(R*uSl,1);oM=vec4(M*uSl,1);
+  if(uMl>0.){strecke(o,d,uMo,L,12,0.,R,M,T);oR.rgb+=(R+M*pM(dot(d,uMo)))*uMl;}}`,
+luft:ATMO+SLICHT+STRECKE+`layout(location=0) out vec4 oR;layout(location=1) out vec4 oM;layout(location=2) out vec4 oT;
+  uniform vec2 uAz;uniform float uSl,uMl,uNah,uKlar;uniform vec3 uS,uMo;
+  void main(){vec3 d=richt(uAz.x+uAz.y*v.x,1.4),o=vec3(0,0,RG+.6),R,M,T;float L=70.*v.y*v.y*uKlar;
+  strecke(o,d,uS,L,14,uNah,R,M,T);oR=vec4(R*uSl,1);oM=vec4(M*uSl,1);oT=vec4(T,1);
+  if(uMl>0.){strecke(o,d,uMo,L,8,uNah,R,M,T);oR.rgb+=(R+M*.1)*uMl;}}`,
+/* Umgebungslicht je Flächennormale (Azimut × Neigung), geteilt durch π */
+umgebung:ATMO+SLICHT+`out vec4 o;uniform sampler2D tR,tM;uniform vec3 uS,uNacht;uniform float uSl;
+  void main(){vec3 n=richt(v.x*360.,v.y*90.),s=vec3(0);vec3 bod=vec3(0);
+  for(int a=0;a<16;a++)for(int b=0;b<8;b++){vec2 q=(vec2(a,b)+.5)/vec2(16,8);float el=90.*q.y*q.y;vec3 d=richt(q.x*360.,el);
+    vec3 L=texture(tR,q).rgb+texture(tM,q).rgb*min(pM(dot(d,uS)),1.5)+uNacht*1.6;
+    float w=cos(radians(el))*radians(180.*q.y/8.)*(2.*PI/16.);s+=L*w*max(0.,dot(n,d));bod+=L*w*d.z;}
+  bod+=tSonne(RG+.5,uS.z)*uSl*max(0.,uS.z);s+=bod*.32*(1.-n.z)*.5;o=vec4(s/PI,1);}`,
+/* Kachelbares Rauschen, einmal gebacken: R Zirren, G Schäfchen, B weich, A fein */
+wolken:`precision highp float;in vec2 v;out vec4 o;
+  vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
+  float g(vec2 p,vec2 T){vec2 i=floor(p),f=p-i,u=f*f*f*(f*(f*6.-15.)+10.);
+    #define G(a) dot(h2(mod(i+a,T)+7.)*2.-1.,f-a)
+    return mix(mix(G(vec2(0)),G(vec2(1,0)),u.x),mix(G(vec2(0,1)),G(vec2(1)),u.x),u.y);}
+  float f(vec2 p,vec2 T,int n){float s=0.,a=.5;p*=T;for(int i=0;i<n;i++){s+=a*g(p,T);p*=2.;T*=2.;a*=.5;}return s;}
+  void main(){vec2 w=vec2(f(v+.13,vec2(2),3),f(v+.71,vec2(2),3)),w2=vec2(f(v+.31,vec2(6,4),3),f(v+.57,vec2(6,4),3)),p=v+w*.10+w2*vec2(.05,.020);
+    // Eisfahnen: drei verschieden stark gestreckte Lagen, dazu Felder, die sie bündeln
+    float a=f(p,vec2(3,14),7),b=f(p+.37,vec2(5,38),6),c=f(p+.11,vec2(10,90),5),gr=f(v+w*.1+.4,vec2(3,4),6);
+    float ci=pow(smoothstep(-.10,.75,(a+b*.8*(.6+gr)+c*.45)*1.3+gr*1.25+.06),1.35)*smoothstep(-.22,.30,gr+a*.5);
+    float sc=smoothstep(.0,.55,f(v+w*.05+w2*.02,vec2(20,26),5)*1.6+f(v+.2,vec2(3),4)*1.3-.10);
+    o=vec4(ci,sc,f(v+w*.1,vec2(5),6)*.9+.5,f(v+w2*.1,vec2(24),5)*.9+.5);}`,
+/* Neigungen eines Wellenfelds und deren Quadrate: die Mip-Stufen geben damit
+   von selbst die Rauheit an, die in ein Pixel nicht mehr hineinpasst. */
+wellen:`precision highp float;in vec2 v;out vec4 o;
+  void main(){vec2 s=vec2(0);for(int i=0;i<96;i++){float a=float(i),h=fract(sin(a*12.9898)*43758.5),q=fract(sin(a*78.233)*12543.1),r=fract(sin(a*39.42)*9134.7);
+    float k=3.+58.*h*h,th=(q-.5)*4.2;vec2 K=round(vec2(sin(th),cos(th))*k);float l=length(K)+.01;
+    s+=K/l*cos(2.*PI*(dot(K,v)+r))*pow(l,-.32);}s*=.17;o=vec4(s,s*s);}`.replace('in vec2 v;','const float PI=3.14159265;in vec2 v;'),
+szene:ATMO+SLICHT+`out vec4 o;
+  uniform sampler2D tR,tM,tLR,tLM,tLT,tU,tNx,tNy,tSt,tW,tSch,tK,tUf,tWo;
+  uniform vec2 uAz,uMitte;uniform vec3 uS,uMo,uNacht;uniform float uEl,uSl,uMl,uPpd,uEX,uKurs,uKn,uE,uNebel,uSchnee,uWolk,uLicht,uHalle,uHalleAz,uUhr,uScheibe,uGrat;
+  const float A0=104.,AS=152.,E0=-.9,ES=6.2;
+  float hoch(float y){float l=(y-uMitte.y)/(uPpd*uEX);return l<6.?l:l+uKn*(l-6.)*(l-6.);}
+  float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+  vec3 umg(vec3 n){return texture(tU,vec2(atan(n.x,n.y)/(2.*PI)+(n.x<0.?1.:0.),clamp(n.z,0.,1.))).rgb;}
+  void main(){float tal=smoothstep(-1.,1.6,degrees(asin(uS.z))-uGrat*1.35);
+    vec3 uNebF=umg(vec3(0,0,1))*.80+uNacht*1.4+tSonne(RG+.55,uS.z)*uSl*.035*tal;
+    float az=uKurs+(gl_FragCoord.x-uMitte.x)/uPpd,e=hoch(gl_FragCoord.y);
+    float u=(az-A0)/AS,k=texture(tK,vec2(u,.5)).r,pxE=1./(uPpd*uEX);
+    float berg=clamp((k-e)/pxE+.5,0.,1.);vec3 d=richt(az,e),c=vec3(0);float cs=dot(d,uS);
+    vec2 suv=vec2((az-uAz.x)/uAz.y,sqrt(max(e-.05,0.)/uEl));
+    if(berg<1.){
+      vec3 mi=texture(tM,suv).rgb;c=texture(tR,suv).rgb+mi*pM(cs);
+      c+=uNacht*(1.+2.2*exp(-max(e,0.)/9.))*vec3(1.);
+      // Zirren auf 9 km: sie stehen früher und länger in der Sonne als das Tal
+      float se=sin(radians(max(e,.6))),D=-RG*se+sqrt(RG*RG*se*se+2.*RG*9.+81.);
+      vec2 w=vec2(sin(radians(az)),cos(radians(az)))*D/74.;w=mat2(.82,.57,-.57,.82)*w+vec2(.21,.37)+uUhr*vec2(.012,.004);
+      vec4 a=texture(tWo,w),b=texture(tWo,w*3.7+.3);
+      float ci=a.r*(.6+.8*b.r),n=ci*uWolk*(1.-exp(-e*.28))*exp(-D/210.);
+      vec3 q=vec3(0,0,RG)+d*D;float r=length(q),mu=dot(q,uS)/r;
+      vec3 li=tSonne(r,mu)*uSl*(.055+.55*(pM(cs)*.35+.03)),mo=uMl*vec3(.8,.9,1.)*.05;
+      float tr=1.-exp(-n*1.5);c=mix(c,c*.92+li*vec3(1.05,1.,.97)*1.05+mo,tr);
+      // Sonne: 0,53° Scheibe mit Randverdunkelung, dazu ihr Hof
+      vec2 ds=vec2((az-degrees(atan(uS.x,uS.y)))*cos(radians(e)),e-degrees(asin(uS.z)));ds.y*=uEX*(e<6.?1.:1./sqrt(1.+4.*uKn*(e-6.)));float rs=length(ds);
+      vec3 Ts=tSonne(RG+.5,uS.z)*uSl;
+      float sch=smoothstep(.30,.24,rs)*uScheibe;c+=Ts*(sch*(1.-tr*.6)*(60.+140.*sqrt(max(0.,1.-rs*rs/.09)))+.9*exp(-rs*1.9)+.10*exp(-rs*.42));
+      if(uMl>0.){vec2 dm=vec2((az-degrees(atan(uMo.x,uMo.y)))*cos(radians(e)),e-degrees(asin(uMo.z)));float rm=length(dm);
+        c+=uMl*vec3(1.,.95,.86)*(smoothstep(.28,.24,rm)*900.+1.2*exp(-rm*1.6));}
+    }
+    if(berg>0.){
+      float em=min(e,k-.01);vec2 g=vec2(u,1.-(em-E0)/ES);
+      float ld=texture(tW,g).r,dist=exp(mix(log(260.),log(68000.),ld))*1e-3;
+      vec3 n=vec3(texture(tNx,g).r,texture(tNy,g).r,0)*2.-1.;n.z=sqrt(max(.02,1.-dot(n.xy,n.xy)));n=normalize(n);
+      float st=texture(tSt,g).r,wald=1.-smoothstep(.10,.42,st),fels=smoothstep(.10,.42,st)*(1.-smoothstep(.56,.84,st));
+      float alt=.486+dist*tan(radians(em))+dist*dist*.000068;
+      float korn=texture(tWo,vec2(az*.9,em*.8)).a,fein=texture(tWo,vec2(az*3.1,em*2.4)).a;
+      float sn=smoothstep(uSchnee-.18,uSchnee+.30,alt+(korn-.5)*.5);
+      vec3 offen=mix(mix(vec3(.105,.098,.062),vec3(.16,.14,.10),fein),vec3(.80,.83,.87)*(.93+.14*fein),sn);
+      vec3 tann=mix(vec3(.020,.030,.019),vec3(.030,.038,.026),fein);tann=mix(tann,vec3(.30,.33,.36),sn*sn*.42*smoothstep(.25,.75,fein+.12));
+      vec3 st3=mix(vec3(.17,.165,.16),vec3(.27,.26,.245),korn);st3=mix(st3,vec3(.7,.73,.78),sn*smoothstep(.45,.8,fein)*.5);st3=mix(mix(offen,vec3(.05,.06,.04),.45),st3,smoothstep(.85,1.25,alt));
+      vec3 alb=mix(mix(offen,st3,fels),tann,wald);
+      // Schlagschatten aus vorab gerechneten Horizontwinkeln
+      float sa=degrees(atan(uS.x,uS.y));if(sa<0.)sa+=360.;float hk=clamp((sa-60.)/20.,0.,11.999),h0=floor(hk),y=clamp((em-E0)/ES,.008,.992);
+      float hw=mix(texture(tSch,vec2(u,(h0+1.-y)/13.)).r,texture(tSch,vec2(u,(h0+2.-y)/13.)).r,hk-h0)*64.-2.,se=degrees(asin(uS.z));
+      float sicht=smoothstep(-.9,.9,se-hw),nl=max(0.,dot(n,uS));
+      vec3 Ts=tSonne(RG+alt,uS.z)*uSl;
+      // Schnee streut vorwärts: Gegenlicht zeichnet Kanten
+      float rand=pow(clamp(1.-dot(n,-d),0.,1.),3.)*pow(clamp(cs,0.,1.),6.);
+      vec3 L=Ts*sicht*(nl+rand*.5*sn*(1.-wald))/PI;
+      L+=umg(n)*mix(.72,1.,sn)*(1.-.45*wald);
+      L+=uMl*vec3(.86,.93,1.)*max(0.,dot(n,uMo))/PI;L+=uNacht*1.6;
+      c=mix(c,vec3(0),0.);vec3 b=alb*L;
+      vec2 lu=vec2((az-uAz.x)/uAz.y,sqrt(min(dist,70.)/70.));
+      vec3 lT=texture(tLT,lu).rgb,lS=texture(tLR,lu).rgb+texture(tLM,lu).rgb*pM(cs);
+      // Talnebel: exponentielle Schicht, entlang der Sichtlinie aufsummiert
+      float nz=texture(tWo,vec2(az*.021+uUhr*.02,ld*1.7)).b,Hf=.034+.030*nz,h1=max(alt+(nz-.5)*.09,.452),h9=.500;
+      float dh=h1-h9;float eb=exp(-(h9-.446)/Hf),ta=uNebel*max(dist,2.6)*(abs(dh)<.004?eb:Hf*(eb-exp(-(h1-.446)/Hf))/dh);
+      ta=max(0.,ta)*mix(.35,1.5,nz);
+      // Lichter im Tal: kleine Ortschaften auf der Ebene
+      if(uLicht>0.&&em<.42){vec2 gz=vec2(.16,.045),z=vec2(az,em)/gz,id=floor(z);float nah=texture(tWo,vec2(az*.017+.2,.37)).b;
+        for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){vec2 q=id+vec2(i,j);float r1=hs(q+3.),r2=hs(q+71.),r3=hs(q+157.);
+          if(r1>.42*smoothstep(.46,.74,nah+.10-.35*abs(q.y*gz.y+.18)))continue;
+          vec2 ab=((q+.15+.7*vec2(r2,r3))*gz-vec2(az,em))*vec2(uPpd,uPpd*uEX);
+          float hell=pow(hs(q+9.),7.)*9.+.22;vec3 f=r3>.72?vec3(1.,.93,.82):r3>.12?vec3(1.,.62,.27):vec3(.72,.86,1.);
+          b+=f*hell*uLicht*exp(-dot(ab,ab)/1.1);}}
+      b=b*lT+lS;b=mix(uNebF+Ts*pM(cs)*.10*tal,b,exp(-ta));
+      // Baumreihe am Ufer
+      float uf=texture(tUf,vec2(u,.5)).r*.9-.50,ufa=clamp((uf-em)/pxE+.5,0.,1.);
+      vec3 ub=vec3(.016,.021,.015)*(umg(vec3(0,-1,.1))+uNacht*1.6)*2.2;ub=mix(ub,uNebF,min(.55,uNebel*.10));
+      b=mix(b,ub,ufa);
+      // Die Halle: ein Fensterband am Ufer
+      if(uHalle>0.){vec2 q=vec2(az-uHalleAz,em+.405);float ap=1./uPpd;
+        vec2 hb=vec2(.62,.052);float kas=clamp((hb.x-abs(q.x))/ap+.5,0.,1.)*clamp((hb.y-abs(q.y))/pxE+.5,0.,1.);
+        float sp=abs(fract((q.x+hb.x)/(2.*hb.x)*7.)-.5)*2.*hb.x/7.;float ste=clamp((sp-.012)/ap*1.,0.,1.);
+        ste=1.-clamp((hb.x/7.-sp-.010)/ap,0.,0.)*0.;float pf=smoothstep(.0,1.,(hb.x/7.-sp)/ap/1.1);
+        float inn=.55+.75*hs(vec2(floor((q.x+hb.x)/(2.*hb.x)*7.),4.));
+        float ver=mix(1.,.55,smoothstep(-.03,.05,q.y));
+        float dach=clamp((hb.x+.06-abs(q.x))/ap,0.,1.)*clamp((q.y+.09)/pxE,0.,1.)*clamp((.10-q.y)/pxE,0.,1.);
+        b=mix(b,ub*.6,dach);b+=vec3(1.,.70,.36)*uHalle*kas*pf*inn*ver;
+        float sch=length(q*vec2(1.,1.5));b+=vec3(1.,.62,.30)*uHalle*.012*exp(-sch*2.4);}
+      c=mix(c,b,berg);
+    }
+    o=vec4(max(c,0.),1);}`,
+kleiner:`precision highp float;in vec2 v;out vec4 o;uniform sampler2D tB;uniform vec2 uPx;uniform float uWy,uErst;
+  vec3 h(vec2 p){if(uErst>0.&&p.y<uWy){p.y=2.*uWy-p.y;return min(textureLod(tB,p,1.).rgb*.45,24.);}return min(textureLod(tB,p,uErst>0.?1.:0.).rgb,24.);}
+  void main(){vec3 s=h(v)*4.;s+=h(v+uPx)+h(v-uPx)+h(v+vec2(uPx.x,-uPx.y))+h(v-vec2(uPx.x,-uPx.y));o=vec4(s/8.,1);}`,
+groesser:`precision highp float;in vec2 v;out vec4 o;uniform sampler2D tB,tC;uniform vec2 uPx;uniform float uM;
+  void main(){vec3 s=vec3(0);s+=texture(tB,v+vec2(-uPx.x*2.,0)).rgb+texture(tB,v+vec2(uPx.x*2.,0)).rgb+texture(tB,v+vec2(0,uPx.y*2.)).rgb+texture(tB,v-vec2(0,uPx.y*2.)).rgb;
+  s+=2.*(texture(tB,v+uPx).rgb+texture(tB,v-uPx).rgb+texture(tB,v+vec2(uPx.x,-uPx.y)).rgb+texture(tB,v+vec2(-uPx.x,uPx.y)).rgb);
+  o=vec4(mix(texture(tC,v).rgb,s/12.,uM),1);}`,
+/* Wasser, Lichthof, Film */
+bild:ATMO+SLICHT+`out vec4 o;uniform sampler2D tS,tB,tWe,tWo,tU,tK;
+  uniform vec2 uG,uMitte;uniform vec3 uS,uMo,uNacht;uniform float uSl,uMl,uPpd,uEX,uKurs,uKn,uWy,uZeit,uWind,uDunstW,uSicht,uSat,uKon,uFuss,uND,uGrat;uniform vec3 uWeiss;
+  float lin(float e){return e<6.?e:6.+(-1.+sqrt(1.+4.*uKn*(e-6.)))/(2.*uKn);}
+  vec3 szene(float x,float e,float l){float y=uMitte.y+lin(e)*uPpd*uEX;return textureLod(tS,vec2(x,max(y,uWy+1.))/uG,l).rgb;}
+  vec3 wasser(vec2 f){
+    float p=uWy-f.y+.35,de=p/(uPpd*uEX),dr=radians(de),D=3.2/tan(dr);
+    float az=uKurs+(f.x-uMitte.x)/uPpd;vec2 r=vec2(sin(radians(az)),cos(radians(az))),w=r*D,q=vec2(r.y,-r.x);
+    vec4 a=texture(tWe,w/8.3+uZeit*vec2(.019,.013)),b=texture(tWe,mat2(.8,.6,-.6,.8)*w/21.7+uZeit*vec2(-.010,.012)),
+         c=texture(tWe,mat2(.6,-.8,.8,.6)*w/67.+uZeit*vec2(.005,-.004));
+    float boe=smoothstep(.30,.72,texture(tWo,w/760.+uZeit*.0004+.1).b*.7+texture(tWo,w/190.+uZeit*.0011).b*.3)*1.5*uWind+.10*uWind;
+    vec2 s=(a.xy*.030+b.xy*.034+c.xy*.016)*boe;
+    float va=(dot(a.zw-a.xy*a.xy,vec2(.5))*.0009+dot(b.zw-b.xy*b.xy,vec2(.5))*.00115+dot(c.zw-c.xy*c.xy,vec2(.5))*.00026)*boe*boe+2e-7;
+    float sy=dot(s,r),sx=dot(s,q),si=sqrt(va);
+    float jit=fract(52.9829189*fract(dot(floor(f),vec2(.06711056,.00583715))))-.5;
+    vec3 L=vec3(0);float W=0.;float spr=degrees(si)*2.*uPpd*uEX,lo=clamp(log2(spr*.55+.6),0.,5.);
+    for(int i=-3;i<4;i++){float t=(float(i)+jit)*.62,g=exp(-.5*t*t),e=abs(de+2.*degrees(sy+t*si));
+      L+=g*szene(f.x+degrees(2.*sx*dr)*uPpd,e-.50+.0,lo);W+=g;}
+    L/=W;
+    float co=clamp(sin(dr)+si*.7+max(0.,sy)*.8,0.,1.),F=.02+.98*pow(1.-co,5.);
+    vec3 k=texture(tU,vec2(.5,.98)).rgb,uNebF=k*.80+uNacht*1.4+tSonne(RG+.55,uS.z)*uSl*.035*smoothstep(-1.,1.6,degrees(asin(uS.z))-uGrat*1.35);
+    vec3 aus=L*F+(1.-F)*(k+uNacht*1.6)*vec3(.010,.030,.036);
+    // Glitzerpfad nach Cox–Munk: welche Neigung müsste die Welle haben, um die Sonne herzuspiegeln, und wie weit ist sie davon weg
+    float ds=radians(az)-0.;vec3 V=vec3(-r*cos(dr),sin(dr));vec2 sg=vec2(max(si*1.1,.010+.012*uWind+.06*sin(dr)),max(si*1.2,.020+.022*uWind));
+    vec3 H=V+uS;mat2 dr2=mat2(r.y,r.x,-r.x,r.y);vec2 so=dr2*(-H.xy/max(H.z,.004)),sd=dr2*s;
+    // Funkeln: nur die Wellenflanken, die gerade richtig stehen, blitzen
+    vec2 fz=vec2(az*.55,log(p+4.)*2.6);
+    float f1=texture(tWo,fz*vec2(1.,1.9)+vec2(uZeit*.006,-uZeit*.013)).a,f2=texture(tWo,fz*vec2(2.7,4.3)+vec2(-uZeit*.011,.4+uZeit*.017)).a;
+    float fu=smoothstep(.45,.70,f1*.55+f2*.5+a.y*.06);
+    vec2 e1=(so-sd)/sg;float q2=dot(e1,e1),s1=exp(-.5*q2),s2=exp(-.5*(e1.x*e1.x/11.+e1.y*e1.y/2.));
+    aus+=tSonne(RG+.5,uS.z)*uSl*uSicht*F*(s1*(.08+.85*fu)+s2*.32*fu*fu);
+    if(uMl>0.&&uMo.z>0.){H=V+uMo;so=dr2*(-H.xy/max(H.z,.004));e1=(so-sd)/sg;aus+=vec3(.9,.95,1.)*uMl*F*exp(-.5*dot(e1,e1))*(.3+3.*fu);}
+    // Dunst über dem Wasser
+    float du=uDunstW*exp(-p/(uPpd*uEX)*2.2)*mix(.5,1.35,texture(tWo,vec2(az*.05+uZeit*.0012,D*.0002+uZeit*.0006)).b);
+    return mix(aus,uNebF,clamp(du,0.,.85));}
+  vec3 agx(vec3 c){const mat3 A=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104),
+    B=mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116);
+    c=clamp((log2(max(A*c,1e-10))+12.47393)/16.5,0.,1.);vec3 x=c*c,y=x*x;
+    c=15.5*y*x-40.14*y*c+31.96*y-6.868*x*c+.4298*x+.1191*c-.00232;c=pow(max(c,0.),vec3(uKon));
+    float l=dot(c,vec3(.2126,.7152,.0722));return clamp(B*max(l+(c-l)*uSat,0.),0.,1.);}
+  float hh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+  void main(){vec2 f=v*uG;vec3 c=f.y>uWy?textureLod(tS,v,0.).rgb:wasser(f);
+    vec3 b=textureLod(tB,v,0.).rgb;c=mix(c,b,.045)+max(b-.8,0.)*vec3(.050,.022,.010);
+    c*=mix(1.,1.-uND,smoothstep(.42,1.,v.y));                         // Verlaufsfilter
+    c*=1.-uFuss*smoothstep(.23,.05,v.y);vec2 z=v-.5;c*=1.-.30*dot(z,z);
+    c=agx(c*uWeiss);float g=hh(f+fract(uZeit*7.)*91.)+hh(f*1.31+17.)-1.;
+    o=vec4(c+g*(1.2/255.+.012*(1.-c)*sqrt(max(c.g,.0))*.6),1);}`};
+const VS=`#version 300 es
+out vec2 v;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(v*2.-1.,0,1);}`;
+const VS_STERN=`#version 300 es
+precision highp float;layout(location=0) in vec4 a;uniform sampler2D tK;uniform vec2 uG,uMitte;uniform float uPpd,uEX,uKurs,uKn,uStern,uDpr;out vec4 c;
+void main(){float e=a.y,l=e<6.?e:6.+(-1.+sqrt(1.+4.*uKn*(e-6.)))/(2.*uKn),x=uMitte.x+(a.x-uKurs)*uPpd,y=uMitte.y+l*uPpd*uEX;
+  float k=texture(tK,vec2((a.x-104.)/152.,.5)).r;float I=pow(10.,-.4*(a.z-1.2))*uStern*exp(-.32/sin(radians(max(e,.8)+.6)));
+  float gr=1.15*uDpr*(1.+.30*clamp(1.4-a.z,0.,3.));gl_PointSize=gr*5.;
+  gl_Position=(e<k||uStern<=0.)?vec4(2,2,0,1):vec4(x/uG.x*2.-1.,y/uG.y*2.-1.,0,1);
+  vec3 f=mix(vec3(.72,.84,1.),vec3(1.,.80,.58),clamp(a.w,0.,1.));c=vec4(f*I/(gr*gr),gr);}`;
+const FS_STERN=`precision highp float;in vec4 c;out vec4 o;void main(){vec2 p=(gl_PointCoord-.5)*5.;o=vec4(c.rgb*(exp(-dot(p,p)*1.6)*2.2+.04*exp(-dot(p,p)*.45)),0);}`;
+
+/* ── Gestirne ────────────────────────────────────────────────────────────── */
+const ORT={breite:46.6235,laenge:14.3},RAD=Math.PI/180,mod=(a,n)=>((a%n)+n)%n,klemm=(x,a,b)=>Math.min(b,Math.max(a,x));
+const mische=(a,b,t)=>a+(b-a)*t,stufe=(a,b,x)=>{x=klemm((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const HEUTE=(()=>{const n=/*DEV*/new URLSearchParams(location.search).get('datum')?new Date(new URLSearchParams(location.search).get('datum')):/*VED*/new Date(),t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna'}).format(n).split('-').map(Number);
+  // Versatz Wien–UTC zu Mittag dieses Tages, damit Sommerzeit stimmt
+  const m=Date.UTC(t[0],t[1]-1,t[2],12),h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vienna',hour:'2-digit',hour12:false}).format(m);
+  return {null:Date.UTC(t[0],t[1]-1,t[2])-(h-12)*36e5,tagImJahr:(Date.UTC(t[0],t[1]-1,t[2])-Date.UTC(t[0],0,1))/864e5}})();
+const jd=t=>(HEUTE.null+t*36e5)/864e5+2440587.5-2451545;          // Tage seit J2000
+const horizontal=(ra,de,t)=>{const H=(mod(280.46061837+360.98564736629*jd(t),360)+ORT.laenge-ra)*RAD,f=ORT.breite*RAD,d=de*RAD;
+  const el=Math.asin(Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H));
+  return {el:el/RAD,az:mod(Math.atan2(-Math.sin(H)*Math.cos(d),Math.sin(d)*Math.cos(f)-Math.cos(d)*Math.sin(f)*Math.cos(H))/RAD,360)}};
+const ausEkl=(l,b,n)=>{const e=(23.439-4e-7*n)*RAD;l*=RAD;b*=RAD;return [Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l))/RAD,Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l))/RAD]};
+function sonne(t){const n=jd(t),g=(357.529+.98560028*n)*RAD,l=280.459+.98564736*n+1.915*Math.sin(g)+.02*Math.sin(2*g);return {...horizontal(...ausEkl(l,0,n),t),l};}
+function mond(t){const n=jd(t),L=218.316+13.176396*n,M=(134.963+13.064993*n)*RAD,F=(93.272+13.22935*n)*RAD,D=(297.85+12.190749*n)*RAD,Ms=(357.529+.98560028*n)*RAD;
+  const l=L+6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+.658*Math.sin(2*D)+.214*Math.sin(2*M)-.186*Math.sin(Ms)-.114*Math.sin(2*F),b=5.128*Math.sin(F);
+  const h=horizontal(...ausEkl(l,b,n),t),p=mod(l-sonne(t).l,360);return {...h,voll:Math.pow((1-Math.cos(p*RAD))/2,2.2)};}
+const vek=(az,el)=>[Math.sin(az*RAD)*Math.cos(el*RAD),Math.cos(az*RAD)*Math.cos(el*RAD),Math.sin(el*RAD)];
+const SONNE=(()=>{let auf=null,unter=null;for(let t=0;t<24;t+=1/60){const a=sonne(t).el>-.83,b=sonne(t+1/60).el>-.83;if(!a&&b)auf=t;if(a&&!b)unter=t;}
+  return {auf,unter,azAuf:sonne(auf).az,azUnter:sonne(unter).az}})();
+/* Schneegrenze der Karawanken nach Jahreszeit, km. Grob, aber im Juli ist keiner da. */
+const SCHNEE=1.78-.92*Math.cos((HEUTE.tagImJahr-38)/365*2*Math.PI)+(Math.cos((HEUTE.tagImJahr-38)/365*2*Math.PI)<-.2?1:0);
+
+/* ── Kamera: Blende nach Sonnenhöhe (log2), abgestimmt an fertigen Bildern ── */
+const kurve=(T,x)=>{let i=1;while(i<T.length-1&&x>T[i][0])i++;const [a,p]=T[i-1],[b,q]=T[i];const t=klemm((x-a)/(b-a),0,1);return p+(q-p)*t};
+const BLENDE=[[-20,21.3],[-18,21.2],[-15,20.5],[-12,18.1],[-9,14.9],[-6,11.5],[-4,9.3],[-2,7.5],[0,6.35],[2,5.65],[5,5.35],[10,5.1],[20,4.85],[40,4.75],[70,4.6]];
+function licht(t,ev=0){ // ev: Belichtungskorrektur in Blenden
+  const s=sonne(t),m=mond(t),E=2**(kurve(BLENDE,s.el)+ev),a=t-SONNE.auf,u=t-SONNE.unter,nacht=stufe(-5,-14,s.el);
+  // Weissabgleich: tiefe Sonne wärmer, blaue Stunde etwas kühler
+  const w=stufe(-4,0,s.el)*stufe(14,5,s.el),kalt=stufe(-3,-7,s.el);
+  return {t,s,m,E,weiss:[1+.10*w-.03*kalt,1,1-.13*w+.03*kalt],S:vek(s.az,s.el),M:vek(m.az,m.el),uSl:E,uMl:m.el>0?E*1.6e-7*m.voll*stufe(0,8,m.el)*stufe(-4,-10,s.el):0,
+    nacht:[.50,.80,1.45].map(c=>c*E*1.0e-8),stern:E*7e-6*(1-.45*m.voll),nachtN:nacht,
+    nebel:.05+1.0*stufe(-2.4,-.3,a)*stufe(3.6,1.1,a)+.30*stufe(-.6,1.2,u),
+    klar:.46+.30*stufe(3.5,1.2,a)+.24*stufe(-2,-.3,u),
+    dunst:.10+.10*stufe(-1,.3,a)*stufe(2.6,.8,a)+.12*stufe(-1.5,.2,u)*stufe(2.5,1,u),
+    wolk:kurve([[-4,.10],[-1.6,.35],[-.7,.95],[.6,1],[2,.55],[4,.30]],a)*stufe(1.2,-1.2,a-(SONNE.unter-SONNE.auf)/1.4)+(.12+.88*stufe(-2.2,-.7,u)*stufe(2.2,.9,u))*stufe(-3.2,-1.6,u),
+    wind:.16+.75*stufe(1.2,4,a)*stufe(-.2,-2.2,u)+.10*stufe(.5,3,u),
+    dunstW:.75*stufe(-2,-.4,a)*stufe(3,.8,a)+.22*stufe(-.3,1,u)+.12,
+    licht:E*2.6e-7*stufe(1,-3,s.el)};}
+
+/* ── Zeichnen ────────────────────────────────────────────────────────────── */
+async function buehne(cv,ruhig){
+  const Q=new URLSearchParams(location.search),fest=parseFloat(Q.get('guete'));
+  const gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  if(!gl||!gl.getExtension('EXT_color_buffer_float')&&!gl.getExtension('EXT_color_buffer_half_float'))throw Error('kein WebGL2');
+  if(gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096)throw Error('Texturgrenze');
+  const ani=gl.getExtension('EXT_texture_filter_anisotropic');gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  const basis='../assets/horizont/',bild=async n=>{const r=await fetch(basis+n);if(!r.ok)throw Error(n);return createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})};
+  const bin=async n=>{const r=await fetch(basis+n);if(!r.ok)throw Error(n);return r.arrayBuffer()};
+  // Programme zuerst anstossen: sie übersetzen, während die Bilder laden
+  const P={};const mk=(n,vs,fs)=>{const p=gl.createProgram(),z=[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,'#version 300 es\n'+fs]].map(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h);return h});gl.linkProgram(p);P[n]={p,z}};
+  for(const n in FS)mk(n,VS,FS[n]);mk('stern',VS_STERN,FS_STERN);
+  const [nx,ny,st,we,sc,ka,sb]=await Promise.all([bild('hang-ost.webp'),bild('hang-nord.webp'),bild('stoff.webp'),bild('weite.webp'),bild('schatten.webp'),bin('kante.bin'),bin('sterne.bin')]);
+  for(const n in P){const {p,z}=P[n];if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(n+': '+z.map(h=>gl.getShaderInfoLog(h)).join('')+gl.getProgramInfoLog(p));
+    const u={};for(let i=0,N=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<N;i++){const a=gl.getActiveUniform(p,i);u[a.name]=[gl.getUniformLocation(p,a.name),a.type]}P[n]={p,u};}
+  const tex=(w,h,i,f,t,d,mip,wdh)=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);if(d&&!ArrayBuffer.isView(d))gl.texImage2D(gl.TEXTURE_2D,0,i,f,t,d);else gl.texImage2D(gl.TEXTURE_2D,0,i,w,h,0,f,t,d||null);
+    if(mip&&d)gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    const c=wdh?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wdh===2?gl.CLAMP_TO_EDGE:c);return {t:x,w,h}};
+  const ziel=(w,h,n=1,mip,wdh,fmt)=>{const x=[...Array(n)].map(()=>fmt?tex(w,h,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,null,mip,wdh):tex(w,h,gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT,null,mip,wdh)),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+    x.forEach((a,i)=>gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,a.t,0));gl.drawBuffers(x.map((_,i)=>gl.COLOR_ATTACHMENT0+i));return {f,x,w,h}};
+  const grau=(b,mip)=>tex(0,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,b,mip);
+  const T={nx:grau(nx,1),ny:grau(ny,1),st:grau(st,1),we:grau(we,0),sc:grau(sc,0)};
+  const K=Float32Array.from(new Int16Array(ka,0,8192),x=>x/1000);
+  const halb=gl.getParameter(gl.MAX_TEXTURE_SIZE)<8192,U8=new Uint8Array(ka,16384,8192);
+  T.ka=halb?tex(4096,1,gl.R16F,gl.RED,gl.FLOAT,K.filter((_,i)=>i%2)):tex(8192,1,gl.R16F,gl.RED,gl.FLOAT,K);
+  T.uf=halb?tex(4096,1,gl.R8,gl.RED,gl.UNSIGNED_BYTE,U8.filter((_,i)=>i%2)):tex(8192,1,gl.R8,gl.RED,gl.UNSIGNED_BYTE,U8);
+  const stern=(()=>{const d=new DataView(sb),n=sb.byteLength/6|0,o=[];for(let i=0;i<n;i++)o.push({ra:d.getUint16(i*6,true)/65535*360,de:d.getUint16(i*6+2,true)/65535*180-90,m:d.getUint8(i*6+4)/32-2,c:(d.getUint8(i*6+5)/100-.4)/1.7});return o})();
+  const sBuf=gl.createBuffer(),sVao=gl.createVertexArray(),leer=gl.createVertexArray();let sN=0,sT=-9;
+  gl.bindVertexArray(sVao);gl.bindBuffer(gl.ARRAY_BUFFER,sBuf);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);
+  const male=(n,z,u,modus)=>{const g=P[n];gl.useProgram(g.p);gl.bindFramebuffer(gl.FRAMEBUFFER,z?z.f:null);gl.viewport(0,0,z?z.w:cv.width,z?z.h:cv.height);let e=0;
+    for(const k in g.u){const [l,t]=g.u[k],w=u[k];if(w===undefined)continue;
+      if(t===gl.SAMPLER_2D){gl.activeTexture(gl.TEXTURE0+e);gl.bindTexture(gl.TEXTURE_2D,w.t);gl.uniform1i(l,e++);}
+      else if(t===gl.INT)gl.uniform1i(l,w);else if(t===gl.FLOAT)gl.uniform1f(l,w);else if(t===gl.FLOAT_VEC2)gl.uniform2f(l,...w);else gl.uniform3f(l,...w);}
+    if(modus){gl.bindVertexArray(sVao);gl.drawArrays(gl.POINTS,0,sN);}else{gl.bindVertexArray(leer);gl.drawArrays(gl.TRIANGLES,0,3);}};
+  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+  const zT=ziel(256,64),zMs=ziel(32,32),zH=ziel(192,160,2),zA=ziel(48,24,2,0,2),zL=ziel(48,40,3),zU=ziel(24,10,1,0,2),zWo=ziel(1024,1024,1,1,1,1),zWe=ziel(512,512,1,1,1),zM=ziel(24,32,1,0,0,1);
+  const mips=z=>{gl.bindTexture(gl.TEXTURE_2D,z.x[0].t);gl.generateMipmap(gl.TEXTURE_2D)};
+  male('transmittanz',zT,{uDunst:1.25});male('mehrfach',zMs,{uDunst:1.25,tT:zT.x[0]});male('wolken',zWo,{});mips(zWo);male('wellen',zWe,{});mips(zWe);
+  for(const z of [zWe,zWo])if(ani){gl.bindTexture(gl.TEXTURE_2D,z.x[0].t);gl.texParameterf(gl.TEXTURE_2D,ani.TEXTURE_MAX_ANISOTROPY_EXT,z===zWe?8:4);}
+  let zS=null,zB=[],q=fest>0?Math.min(fest,2):1;
+  const los=z=>{if(z){z.x.forEach(a=>gl.deleteTexture(a.t));gl.deleteFramebuffer(z.f)}};
+  const messe=(b,h,dpr)=>{const f=fest>0?q:dpr*q,W=Math.max(2,Math.round(b*f)),H=Math.max(2,Math.round(h*f));if(zS&&cv.width===W&&cv.height===H)return false;
+    cv.width=W;cv.height=H;los(zS);zB.forEach(los);zS=ziel(W,H,1,1);zB=[];let w=W,k=H;for(let i=0;i<6;i++){w=Math.max(2,w>>1);k=Math.max(2,k>>1);zB.push(ziel(w,k));}return true};
+  const pbo=gl.createBuffer();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pbo);gl.bufferData(gl.PIXEL_PACK_BUFFER,24*32*4,gl.STREAM_READ);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);let zaun=null;
+  let G=null;
+  /* k: Kamera {x,hy,kurs,ppd,knick,nd}, l: Licht. ganz=false zeichnet nur das Wasser neu. */
+  function zeichne(l,k,zeit,ganz){
+    const grat=K[klemm((l.s.az-104)/152*8192|0,0,8191)],W=cv.width,H=cv.height,f=W/k.b,EX=k.ex,hy=(1-k.hy)*H,ppd=k.ppd*f,wy=hy-.5*ppd*EX,sp=W/ppd;
+    if(ganz){
+      const uAz=[k.kurs-k.x*W/ppd-3,sp+6],elO=(()=>{const a=(H-hy)/(ppd*EX);return (a<6?a:a+k.knick*(a-6)**2)+2})();
+      const g={uS:l.S,uMo:l.M,uSl:l.uSl,uMl:l.uMl,uDunst:1.25,tT:zT.x[0],tMs:zMs.x[0]};
+      male('himmel',zH,{...g,uGrat:0,uMl:l.uMl*.09,uAz,uEl:elO,uN:k.schritte});male('himmel',zA,{...g,uGrat:0,uMl:l.uMl*.09,uAz:[0,360],uEl:90,uN:16});
+      male('luft',zL,{...g,uGrat:grat,uAz,uNah:l.dunst*3.2,uKlar:l.klar});male('umgebung',zU,{...g,tR:zA.x[0],tM:zA.x[1],uNacht:l.nacht});
+      G={...g,uGrat:grat,uAz,uEl:elO,uMitte:[k.x*W,hy],uPpd:ppd,uEX:EX,uKurs:k.kurs,uKn:k.knick,uNacht:l.nacht,uG:[W,H],uWy:wy};
+      male('szene',zS,{...G,tR:zH.x[0],tM:zH.x[1],tLR:zL.x[0],tLM:zL.x[1],tLT:zL.x[2],tU:zU.x[0],tNx:T.nx,tNy:T.ny,tSt:T.st,tW:T.we,tSch:T.sc,tK:T.ka,tUf:T.uf,tWo:zWo.x[0],
+        uNebel:l.nebel,uSchnee:SCHNEE,uWolk:l.wolk,uLicht:l.licht,uHalle:l.halle||0,uHalleAz:k.halle,uUhr:l.t,uScheibe:k.scheibe});
+      if(l.stern>.004&&l.s.el<-3){if(Math.abs(l.t-sT)>.02){sT=l.t;const a=[];for(const s of stern){const h=horizontal(s.ra,s.de,l.t);if(h.el>1&&h.el<75&&h.az>70&&h.az<290)a.push(h.az,h.el,s.m,s.c)}sN=a.length/4;gl.bindBuffer(gl.ARRAY_BUFFER,sBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW);}
+        gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);male('stern',zS,{...G,tK:T.ka,uStern:l.stern*k.stern,uDpr:Math.max(.85,f)},1);gl.disable(gl.BLEND);}
+      mips(zS);
+      let v=zS.x[0];zB.forEach((z,i)=>{male('kleiner',z,{tB:v,uPx:[.5/z.w,.5/z.h],uWy:wy/H,uErst:i?0:1});v=z.x[0]});
+      // zurück nach oben: jede Stufe mischt ihren Schein in die nächstfeinere
+      for(let i=zB.length-1;i>0;i--){const a=zB[i-1],t=zwischen(i-1,a);male('groesser',t,{tB:i===zB.length-1?zB[i].x[0]:zwischen(i,zB[i]).x[0],tC:a.x[0],uPx:[1/a.w,1/a.h],uM:.62});}
+    }
+    const b={...G,tS:zS.x[0],tB:zwischen(0,zB[0]).x[0],tWe:zWe.x[0],tWo:zWo.x[0],tU:zU.x[0],tK:T.ka,uZeit:zeit,uWind:l.wind,uDunstW:l.dunstW,uSicht:stufe(grat-.35,grat+.35,l.s.el),uWeiss:l.weiss,uSat:k.satt-.20*stufe(-10,-7,l.s.el)*stufe(-1,-4,l.s.el),uKon:k.kontrast,uFuss:k.fuss,uND:k.nd};
+    if(!ganz){gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,Math.ceil(wy)+1);}
+    male('bild',null,b);gl.disable(gl.SCISSOR_TEST);
+    if(ganz&&!zaun&&k.messen){male('bild',zM,{...b,uG:[W,H]});gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pbo);gl.bufferData(gl.PIXEL_PACK_BUFFER,24*32*4,gl.STREAM_READ);gl.readPixels(0,0,24,32,gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);zaun=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}
+  }
+  const zw=[];function zwischen(i,a){const z=zw[i];if(z&&z.w===a.w&&z.h===a.h)return z;los(z);return zw[i]=ziel(a.w,a.h)}
+  function lies(){if(!zaun)return null;const s=gl.clientWaitSync(zaun,0,0);if(s===gl.TIMEOUT_EXPIRED)return null;gl.deleteSync(zaun);zaun=null;
+    const d=new Uint8Array(24*32*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pbo);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,d);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);
+    const li=x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4},o=new Float32Array(24*32);for(let i=0;i<768;i++)o[i]=.2126*li(d[i*4])+.7152*li(d[i*4+1])+.0722*li(d[i*4+2]);return o}
+  return {gl,zeichne,messe,lies,kante:K,offen:()=>!!zaun,get q(){return q},set q(x){q=x},fest:fest>0};
+}
+
+/* ── Kurse aus dem Buchungssystem ─ Baustein zum Einfügen ───────────────────
+   Unterschied zu den ersten zweiundzwanzig Entwürfen: kein „Diese Woche ab
+   Montag", sondern sieben Tage ab dem nächsten Termin. Am Donnerstag vor
+   Weihnachten war der alte Plan leer, obwohl ab Montag dreizehn Kurse stehen.
+
+   ladePlan() → {live, von:Date, bis:Date, termine:[{datum:Date, tag:0–6 (0=Mo),
+     schluessel:'2026-12-28', zeit:'08:15', ende:'09:30', dauer:75, name, farbe,
+     plaetze}]}  — sortiert, nie leer, wirft nie.
+   Namen stammen aus fremder Quelle: nur mit textContent einsetzen. */
+const PLAN_STAND=[
+  [1,'06:00',75,'Performance'],[3,'06:00',75,'Performance'],
+  [0,'08:15',75,'FBB/Strength & Power'],[1,'08:15',75,'Performance'],
+  [2,'08:15',75,'FBB/Strength & Power'],[4,'08:15',75,'Performance'],
+  [5,'08:15',75,'FBB/Strength & Power'],[5,'09:30',75,'Community TeamWOD'],
+  [4,'09:45',45,'Mama reloaded'],[2,'10:00',45,'Mama reloaded'],[4,'10:45',45,'Mama reloaded'],
+  [2,'16:00',75,'Powercircle'],[4,'16:00',75,'FBB/Strength & Power'],
+  [0,'17:15',75,'Powercircle'],[0,'17:15',75,'Performance'],
+  [1,'17:15',75,'FBB/Strength & Power'],[2,'17:15',75,'Team-WOD'],
+  [3,'17:15',75,'Performance'],[4,'17:15',75,'Hyrox'],
+  [0,'18:30',75,'FBB/Strength & Power'],[1,'18:30',75,'Performance'],
+  [2,'18:30',75,'Hyrox'],[3,'18:30',75,'FBB'],[3,'18:30',75,'Powercircle']];
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+/* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
+const KURSINFO={
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
+ 'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
+ 'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+/* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
+   bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
+const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);
+async function ladePlan(){
+  const z=n=>String(n).padStart(2,'0'), T=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+  const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const jetzt=new Date(), heute=plus(jetzt,0);
+  const fenster=(liste,live)=>{
+    liste=liste.filter(e=>e.name&&e.beginn>jetzt).sort((a,b)=>a.beginn-b.beginn||a.name.localeCompare(b.name,'de'));
+    if(!liste.length) return null;
+    const von=plus(liste[0].beginn,0), bis=plus(von,7);
+    return {live,von,bis:plus(von,6),termine:liste.filter(e=>e.beginn<bis).map(e=>({datum:e.beginn,
+      tag:(e.beginn.getDay()+6)%7,schluessel:T(e.beginn),zeit:`${z(e.beginn.getHours())}:${z(e.beginn.getMinutes())}`,
+      ende:`${z(e.ende.getHours())}:${z(e.ende.getMinutes())}`,dauer:Math.round((e.ende-e.beginn)/6e4)||75,
+      name:e.name,farbe:e.farbe||null,plaetze:e.plaetze||null}))};
+  };
+  try{
+    const ab=new AbortController(), uhr=setTimeout(()=>ab.abort(),6000);
+    const r=await fetch(`https://gymkloud.com/api/public/course-event/trojan_performance?from=${T(heute)}T00:00:00.000Z&to=${T(plus(heute,21))}T00:00:00.000Z&groupNames=Kurse`,{signal:ab.signal});
+    clearTimeout(uhr); if(!r.ok) throw 0;
+    const f=fenster((await r.json()).map(e=>({beginn:new Date(e.startTime),ende:new Date(e.endTime),
+      name:(e.course&&e.course.name||'').trim(),farbe:/^#[0-9a-f]{6}$/i.test(e.course&&e.course.color)?e.course.color:null,
+      plaetze:e.maxParticipants})),true);
+    if(f) return f;
+  }catch(_){}
+  const l=[]; for(let i=0;i<14;i++){const d=plus(heute,i),t=(d.getDay()+6)%7;
+    PLAN_STAND.forEach(([tag,zeit,dauer,name])=>{if(tag!==t)return;const [h,m]=zeit.split(':').map(Number);
+      const b=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m);l.push({beginn:b,ende:new Date(+b+dauer*6e4),name})})}
+  return fenster(l,false);
+}
+
+/* ── Seite ───────────────────────────────────────────────────────────────── */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RUHIG=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const uhrzeit=t=>{const m=klemm(Math.round(t*60),0,1439);return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},dez=s=>{const [h,m]=s.split(':');return +h+m/60};
+const el=(n,k,t)=>{const e=document.createElement(n);if(k)e.className=k;if(t!=null)e.textContent=t;return e};
+// Um sechs dunkel? Das stimmt nur im Winterhalbjahr, also rechnen wir nach.
+const T0=Math.min(6,SONNE.auf-1.45),elSechs=sonne(6).el;
+{const z=elSechs<-3?['Um sechs ist es noch dunkel.','Bei uns brennt Licht.']:elSechs<4?['Um sechs geht die Sonne auf.','Bei uns ist schon offen.']:['Um sechs ist es schon hell.','Bei uns ist offen.'];
+ $('#h1').replaceChildren(...z.map(t=>el('span','zeile',t+' ')));}
+
+/* Der Weg durch den Tag. Jede Szene hält eine Kamera [breit, Telefon]:
+   hy = Höhe des Horizonts im Bild, kurs = Blickrichtung, nd = Verlaufsfilter. */
+const SZENEN={
+  anfang:{hy:[.70,.64],kurs:127.5,nd:.0},
+  morgen:{hy:[.82,.83],kurs:133,nd:.1},
+  woche:{hy:[1.0,.975],kurs:195,nd:.0},
+  preis:{hy:[.84,.84],kurs:150,nd:.0},
+  grund:{hy:[.80,.80],kurs:163,nd:.0},
+  coaches:{hy:[.70,.72],kurs:150,nd:.1},
+  abend:{hy:[.82,.82],kurs:226,nd:.15},
+  probe:{hy:[.87,.93],kurs:196,nd:.1},
+  fuss:{hy:[.60,.47],kurs:196,nd:0}};
+let schmal=innerWidth<700,vh=innerHeight,zeitK=[],kamK=[],azAbendHalle=203;
+function vermesse(){
+  schmal=innerWidth<700;vh=innerHeight;kopfH=$('.kopf').offsetHeight;const oben=e=>{const r=e.getBoundingClientRect();return [r.top+scrollY,r.bottom+scrollY]};
+  const z=[[0,T0],[.64*vh,SONNE.auf+.66]],i=schmal?1:0;kamK=[];
+  for(const s of $$('[data-szene]')){const n=s.dataset.szene,S=SZENEN[n],[a,b]=oben(s);let k0=a-.62*vh,k1=b-.95*vh;
+    if(n==='anfang'){k0=0;k1=.75*vh}if(n==='fuss'){k0=a+.30*vh;k1=1e6}if(n==='woche'){k0=a-.35*vh;k1=b-.80*vh}if(n==='preis')k0=a-.40*vh;
+    kamK.push([k0,S.hy[i],S.kurs,S.nd],[Math.max(k0+1,k1),S.hy[i],S.kurs,S.nd]);
+    if(n==='woche')z.push([a-.2*vh,9.75],[b-.7*vh,11.4]);
+    if(n==='preis')z.push([a+.1*vh,11.9],[b-.6*vh,12.9]);
+    if(n==='grund')z.push([b-.75*vh,14.0]);
+    if(n==='coaches')z.push([a-.1*vh,klemm(SONNE.unter-1.0,14.3,15.0)],[b-1.05*vh,klemm(SONNE.unter-.32,15.2,15.95)]);
+    if(n==='probe')z.push([b-.95*vh,20.2]);
+    if(n==='fuss'){const e=document.documentElement.scrollHeight-vh;z.push([a,20.9],[e-70,21.9],[e-4,22]);}}
+  for(const e of $$('[data-uhr]')){const [a,b]=oben(e);z.push([(a+b)/2-.46*vh,+e.dataset.uhr]);}
+  z.sort((a,b)=>a[0]-b[0]);zeitK=[];let v=-1;for(const [y,t] of z){v=Math.max(v+.004,t);zeitK.push([y,v]);}
+  zeitK[zeitK.length-1][1]=22;
+}
+const wegK=(K,x,f,g)=>{let i=1;while(i<K.length-1&&x>K[i][0])i++;const a=K[i-1],b=K[i];let t=klemm((x-a[0])/Math.max(1,b[0]-a[0]),0,1);if(g)t=t*t*(3-2*t);return a[f]+(b[f]-a[f])*t};
+
+/* ── Wochenplan ──────────────────────────────────────────────────────────── */
+let woche=null,tagWahl=null;
+const kurz=d=>d.toLocaleDateString('de-AT',{day:'numeric',month:'numeric'}),lang=d=>d.toLocaleDateString('de-AT',{day:'numeric',month:'long'});
+function zeigeKurs(t){
+  $('#kursw').textContent=`${TAGE[t.tag]}, ${lang(t.datum)}, ${t.zeit}–${t.ende}`;$('#kurst').textContent=t.name;
+  const i=kursInfo(t.name);$('#kursd').textContent=i?i.text:'';$('#kursd').hidden=!i;
+  const p=t.plaetze||(i&&i.plaetze);$('#kursm').textContent=`${t.dauer} Minuten${p?`, ${p} Plätze`:''}`;$('#kurs').showModal();
+}
+function zeichnePlan(){
+  const P=$('#plan');P.replaceChildren();
+  for(let i=0;i<7;i++){const d=new Date(woche.von.getFullYear(),woche.von.getMonth(),woche.von.getDate()+i),z=el('div','tagz'),h=el('h3','kopfz',TAGE[(d.getDay()+6)%7]);
+    h.append(el('small','',lang(d)));z.append(h);const heute=woche.termine.filter(t=>t.datum.toDateString()===d.toDateString());
+    if(!heute.length)z.append(el('p','leer','Kein Kurs'));
+    else for(const spaet of [false,true]){const l=heute.filter(t=>(dez(t.zeit)>=13)===spaet);const f=el('ul','feld'+(spaet?' sp':''));
+      for(const t of l){const li=el('li'),b=el('button');b.type='button';b.append(el('b','',t.zeit),el('span','',t.name.replace('/','/\u200b')));b.onclick=()=>zeigeKurs(t);li.append(b);f.append(li);}z.append(f);}
+    P.append(z);}
+  // Vormittage auf gleiche Höhe, damit die Abende eine Linie bilden
+  const v=[...P.querySelectorAll('.feld:not(.sp)')],n=Math.max(...v.map(f=>f.children.length));P.style.setProperty('--vor',n);
+  $('#planstand').textContent=woche.live?`${lang(woche.von)} bis ${lang(woche.bis)}, direkt aus dem Buchungssystem. Tipp einen Kurs an, dann steht dort, was dich erwartet.`
+    :`${lang(woche.von)} bis ${lang(woche.bis)}. Das Buchungssystem antwortet gerade nicht, das ist der übliche Plan. Ob dein Kurs stattfindet, sagen wir dir am Telefon.`;
+  const w=$('#wahl');w.hidden=false;w.replaceChildren();
+  for(let i=0;i<7;i++){const d=new Date(woche.von.getFullYear(),woche.von.getMonth(),woche.von.getDate()+i),n=TAGE[(d.getDay()+6)%7],b=el('button','',schmal?n.slice(0,2):n);
+    b.type='button';b.setAttribute('aria-label',`${n}, ${lang(d)}`);b.append(el('small','',kurz(d)));b.onclick=()=>waehle(i);w.append(b);}
+  const mitte=woche.termine.some(t=>{const h=dez(t.zeit);return h>=12&&h<14.5});$('#mittag').textContent=mitte?'Zu Mittag über Geld reden.':'Mittags läuft kein Kurs. Zeit, über Geld zu reden.';
+  waehle(0);
+}
+function waehle(i){
+  tagWahl=i;const d=new Date(woche.von.getFullYear(),woche.von.getMonth(),woche.von.getDate()+i),n=TAGE[(d.getDay()+6)%7],K=woche.termine.filter(t=>t.datum.toDateString()===d.toDateString());
+  $$('#wahl button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#tagh').replaceChildren(`${n}, `,el('span','nb',lang(d)));
+  const fr=K.filter(t=>dez(t.zeit)<13),sp=K.filter(t=>dez(t.zeit)>=13);
+  $('#tagtext').textContent=!K.length?'An diesem Tag läuft kein Kurs. Die Halle ist für Open Gym von 06:00 bis 22:00 offen.':!fr.length?`Am Vormittag läuft kein Kurs. Der erste beginnt um ${sp[0].zeit}.`:'';
+  $('#abendh').textContent=sp.length?`${n}abend`:`${n}abend, kein Kurs`;$('#abendtext').textContent=sp.length?'':'Die Halle bleibt für Open Gym bis 22:00 offen.';
+  for(const [id,l] of [['#morgens',fr],['#abends',sp]]){const o=$(id);o.replaceChildren();
+    const zeiten=[...new Set(l.map(t=>t.zeit))];
+    for(const z of zeiten){const li=el('li');li.dataset.uhr=dez(z);
+      l.filter(t=>t.zeit===z).forEach((t,j)=>{const b=el('button');b.type='button';if(!j){const u=el('b','',z);u.dataset.tinte='gross';b.append(u)}else b.setAttribute('aria-label',`${z} ${t.name}`);
+        const w=el('span','was');w.dataset.tinte='';w.append(el('span','name',t.name));if(!j)w.append(el('span','weiter',`${t.dauer} Minuten`));b.append(w);b.onclick=()=>zeigeKurs(t);li.append(b);});o.append(li);}}
+  zeichneAchse(K);vermesse();bloecke=$$('[data-tinte]');wecke();
+}
+const aufAchse=t=>klemm((t-6)/16,0,1)*100+'%';
+function zeichneAchse(K){const A=$('#achse');A.replaceChildren();
+  for(const z of new Set(K.map(t=>t.zeit))){const i=el('i');i.style.left=aufAchse(dez(z));A.append(i);}
+  const n=new Intl.DateTimeFormat('de-AT',{timeZone:'Europe/Vienna',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()),j=dez(n);
+  if(j>=6&&j<=22){const i=el('i','jetzt'+(j>19?' rechts':''));i.style.left=aufAchse(j);A.append(i);}
+  A.append(el('em','','06'),el('em','','22'));const e=A.querySelectorAll('em');e[0].style.left='0';e[1].style.left='100%';
+  const s=el('i','sonne');s.id='sonnenlauf';A.append(s);}
+
+/* ── Ablauf ──────────────────────────────────────────────────────────────── */
+let B=null,bloecke=$$('[data-tinte]'),wach=false,letzt=0,bild=0,zustand=null,letzteUhr='',hallenlicht=RUHIG?1:0,startZeit=0,gemessen=0,mittelDauer=0,zahlBilder=0,ruhBilder=0;
+const cv=$('#bild'),vorn=$('#vorn'),vx=vorn.getContext('2d');
+const phase=(t,h)=>h<-13?'Nacht':t<12?(h<-6?'Erstes Licht':h<-.9?'Morgendämmerung':Math.abs(t-SONNE.auf)<.5&&h<4?'Sonnenaufgang':t<11.4?'Vormittag':'Mittag'):t<13.6?'Mittag':h>7.5?'Nachmittag':h>1.2?'Goldene Stunde':h>-1.2?'Sonnenuntergang':h>-9?'Blaue Stunde':'Nacht';
+function kamera(hy,kurs,nd){const b=innerWidth,h=vh,ppd=schmal?Math.max(20.5,h*.0262):Math.max(b/46,h*.030),halbB=b/ppd/2;
+  return {b,h,hy,kurs:klemm(kurs,104.3+halbB,255.7-halbB),nd,x:.5,ppd,ex:schmal?1.6:1.4,knick:.16,schritte:schmal?26:32,scheibe:1,stern:1,satt:1.28,kontrast:1.14,fuss,messen:true,halle:0};}
+let ziel_=null;
+function soll(){const y=scrollY;/*DEV*/if(window.__s)return window.__s(y);/*VED*/return RUHIG?{t:SONNE.auf+1.05,hy:schmal?.90:.88,kurs:150,nd:0}:{t:wegK(zeitK,y,1),hy:wegK(kamK,y,1,1),kurs:wegK(kamK,y,2,1),nd:wegK(kamK,y,3,1)}}
+function gratPfad(k){const W=vorn.width,H=vorn.height,f=W/k.b,ppd=k.ppd*f,hy=k.hy*H,p=new Path2D();p.moveTo(0,H);
+  for(let x=0;x<=W+2;x+=2){const az=k.kurs+(x-k.x*W)/ppd,q=(az-104)/152*8192,i=klemm(q|0,0,8190),a=B.kante[i]+(B.kante[i+1]-B.kante[i])*(q-i);p.lineTo(x,hy-a*ppd*k.ex);}
+  p.lineTo(W+2,H);p.closePath();return p;}
+let vornAn=false,kopfH=80;
+function vordergrund(k,ganz){
+  // Nur kopieren, wenn gerade Schrift hinter dem Grat oder unter dem Kopf steht
+  const grat=k.hy*vh-5.6*k.ppd*k.ex,S=kopfH*1.25;let an=false;
+  for(const b of bloecke){if(b.closest('.kopf,.vorne'))continue;const r=b.getBoundingClientRect();if(r.bottom>0&&r.top<vh+40&&(r.bottom>grat||r.top<S)){an=true;break}}
+  if(!an){if(vornAn){vornAn=false;vorn.style.visibility='hidden'}return}
+  const W=cv.width,H=cv.height,f=H/vh;
+  if(!vornAn||ganz){if(vorn.width!==W||vorn.height!==H){vorn.width=W;vorn.height=H}
+    vx.globalCompositeOperation='copy';vx.fillStyle='#000';vx.fill(gratPfad(k));vx.globalCompositeOperation='source-in';vx.drawImage(cv,0,0);
+    // Oben löst sich die Schrift im Himmel auf, bevor sie den Kopf erreicht
+    const s=S*f;vx.save();vx.beginPath();vx.rect(0,0,W,s);vx.clip();vx.globalCompositeOperation='copy';vx.drawImage(cv,0,0,W,s,0,0,W,s);
+    const g=vx.createLinearGradient(0,0,0,s);g.addColorStop(.58,'#000');g.addColorStop(1,'#0000');vx.globalCompositeOperation='destination-in';vx.fillStyle=g;vx.fillRect(0,0,W,s);vx.restore();vx.globalCompositeOperation='source-over';
+    if(!vornAn){vornAn=true;vorn.style.visibility='visible'}}
+  else{const y=Math.max(0,Math.floor((k.hy*vh+.5*k.ppd*k.ex)*f));if(y<H)vx.drawImage(cv,0,y,W,H-y,0,y,W,H-y);}
+}
+/* Belichtungsmesser: L sind 24×32 Leuchtdichten des Bildes, Zeile 0 unten. Jeder Textblock bekommt die Tinte,
+   die auf seinem Stück Himmel besser steht. Reicht der Kontrast nicht, korrigiert die Kamera um Bruchteile einer
+   Blende (ev) und dunkelt das Wasser unter der Fussleiste ab (fuss). */
+let ev=0,fuss=.5,regelt=false,letztesL=null;
+function tinte(L,k){
+  const himmel=k.hy*vh-3.4*k.ppd*k.ex,reihe=y=>klemm(31-(y/vh*32|0),0,31),spalte=x=>klemm(x/innerWidth*24|0,0,23);
+  const spanne=(o,u,x0,x1)=>{let mi=9,ma=0;for(let z=reihe(u);z<=reihe(o);z++)for(let x=x0;x<=x1;x++){const l=L[z*24+x];mi=Math.min(mi,l);ma=Math.max(ma,l)}return [mi,ma]};
+  let auf=-9,ab=9;
+  for(const b of bloecke){const gr=b.id==='gruppe',vor=gr||b.classList.contains('kopf'),r=(gr?b.querySelector('span'):b).getBoundingClientRect();
+    if(!vor)b.classList.toggle('unter',r.top>k.hy*vh);
+    if(r.bottom<0||r.top>vh||!r.height)continue;
+    // Verdeckt der Grat den Block noch, zählt der Himmel knapp darüber
+    let o=klemm(r.top,0,vh-1),u=klemm(r.bottom,0,vh-1);if(!vor){u=Math.min(u,himmel);o=Math.min(o,u)}
+    const [mi,ma]=spanne(o,u,vor?0:spalte(r.left),vor?23:spalte(Math.min(r.right,r.left+innerWidth*.62)));
+    const dunkel=(mi+.05)/.0537,hell=.95/(ma+.05),jetzt=b.classList.contains('tag-tinte'),neu=jetzt?dunkel*1.2>hell:dunkel>hell*1.2;
+    b.classList.toggle('tag-tinte',neu);
+    if(!vor&&r.top>himmel)continue;
+    const muss=b.dataset.tinte==='gross'?3.2:4.75;
+    if(neu)auf=Math.max(auf,Math.log2((muss*.0537-.05)/mi));else ab=Math.min(ab,Math.log2((.95/muss-.05)/ma));
+    /*DEV*/{const k=neu?dunkel:hell;if(k<(muss<4?3:4.5))console.warn('KONTRAST',uhrzeit(zustand.t),b.id||b.className,(b.textContent||'').trim().slice(0,16),k.toFixed(1),'ev',ev.toFixed(2))}/*VED*/
+  }
+  const lo=ev+auf,hi=ev+ab,ez=klemm(lo>hi?(lo+hi)/2:klemm(0,lo,hi),-.8,.8);
+  const f=$('.stand').getBoundingClientRect(),[,fm]=spanne(f.top+6,Math.min(vh-1,f.bottom-6),0,23),fz=klemm(1-(1-fuss)*Math.min(2,(.15/fm)**1.3),.45,.975);
+  regelt=Math.abs(ez-ev)>.03||Math.abs(fz-fuss)>.02;
+  if(regelt){ev+=(ez-ev)*.4;fuss+=(fz-fuss)*.45}
+  /*DEV*/if(fm>.166)console.warn('FUSS',uhrzeit(zustand.t),(.95/(fm+.05)).toFixed(1),fuss.toFixed(2));/*VED*/
+}
+function takt(n){
+  if(!wach||!B)return;requestAnimationFrame(takt);
+  const dt=Math.min(.1,(n-letzt)/1000||.016);bild++;
+  const s=soll();if(!zustand)zustand={...s};
+  const f=1-Math.exp(-dt*(RUHIG||/*DEV*/window.__s||/*VED*/0?99:5.2));let bewegt=false;
+  for(const i in s){const d=s[i]-zustand[i];if(Math.abs(d)>({t:.0012,hy:.0003,kurs:.004,nd:.002})[i]){zustand[i]+=d*f;bewegt=true}else if(d){zustand[i]=s[i];bewegt=true}}
+  // Um sechs geht drüben das Licht an, um zweiundzwanzig Uhr aus
+  const an=(zustand.t<21.96&&(zustand.t>=5.99||T0<5.9&&zustand.t>5.99))&&n-startZeit>900?1:0,hd=an-hallenlicht;
+  if(Math.abs(hd)>.002){hallenlicht+=hd*(1-Math.exp(-dt*(an?4.5:3)));if(!RUHIG)bewegt=true}else hallenlicht=an;
+  if(RUHIG)hallenlicht=1;
+  const neu=B.messe(innerWidth,Math.max(vh,cv.clientHeight),Math.min(devicePixelRatio||1,schmal?1.5:1.75));
+  const ganz=bewegt||neu||regelt||!bild_.da;
+  if(!ganz&&RUHIG){const L=B.lies();if(L)letztesL=L;if(letztesL)tinte(letztesL,bild_.k);vordergrund(bild_.k,false);if(!regelt&&!B.offen())wach=false;return}
+  if(!ganz&&++ruhBilder%2)return;
+  letzt=n;
+  const k=kamera(zustand.hy,zustand.kurs,zustand.nd),l=licht(zustand.t,ev),W=k.b/k.ppd;
+  k.halle=zustand.t<12?SZ_AZ(127.5,k,schmal?.27:.29):SZ_AZ(196,k,schmal?.22:.27);
+  l.halle=l.E*3.4e-6*hallenlicht*stufe(3,-2,l.s.el);
+  B.zeichne(l,k,RUHIG?3:n/1000,ganz);bild_.da=true;bild_.k=k;
+  vordergrund(k,ganz);
+  if(ganz){const u=uhrzeit(zustand.t);if(u!==letzteUhr){letzteUhr=u;$('#uhr').textContent=u;$('#phase').textContent=phase(zustand.t,l.s.el);const a=$('#sonnenlauf');if(a)a.style.left=aufAchse(zustand.t);
+      const c=$('#gruppe');c.style.setProperty('--hl',mische(.55,1,stufe(-6,1.5,l.s.el)).toFixed(3));}}
+  const L=B.lies();if(L){letztesL=L;tinte(L,k)}
+  abgang();
+  if(!('bereit' in document.documentElement.dataset))document.documentElement.dataset.bereit='';
+  // Regler: misst die Dauer bewegter Bilder und senkt die innere Auflösung
+  if(!B.fest&&ganz&&dt<.09){mittelDauer=mittelDauer?mittelDauer*.92+dt*.08:dt;if(++zahlBilder>24){const q=B.q;if(mittelDauer>.0225&&q>.45){B.q=Math.max(.45,q*.86);zahlBilder=0;mittelDauer=0}else if(mittelDauer<.0125&&q<1&&zahlBilder>150){B.q=Math.min(1,q*1.1);zahlBilder=0;mittelDauer=0}}}
+}
+const bild_={da:false},SZ_AZ=(kurs,k,x)=>{const h=k.b/k.ppd/2;return klemm(kurs,104.3+h,255.7-h)+x*k.b/k.ppd};
+/* Die Coaches gehen, wie die Sonne geht: nach unten */
+function abgang(){$('#unten').style.setProperty('--da',klemm(1-scrollY/(vh*.2),0,1));const s=$('#coaches'),r=s.getBoundingClientRect(),u=r.bottom-vh;$('.stand').style.setProperty('--sch',klemm((vh*.75-r.top)/(vh*.2),0,1)*klemm(u/(vh*.1)+1,0,1));const ab=klemm(1.1-u/(vh*.55),0,1.3),g=$('#gruppe');g.style.setProperty('--ab',ab*100+'%');g.style.visibility=ab>1.25?'hidden':'visible';g.style.setProperty('--name',klemm(Math.min(1-r.top/(vh*.3),1-ab*4),0,1));}
+function wecke(){if(!B||document.hidden)return;if(!wach){wach=true;letzt=performance.now();requestAnimationFrame(takt)}}
+addEventListener('scroll',()=>{abgang();wecke()},{passive:true});
+let rb=0;addEventListener('resize',()=>{cancelAnimationFrame(rb);rb=requestAnimationFrame(()=>{vermesse();bild_.da=false;wecke()})});
+document.addEventListener('visibilitychange',()=>{wach=false;wecke()});
+document.fonts&&document.fonts.ready.then(()=>{vermesse();wecke()});
+$$('[data-auf]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.auf).showModal());
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-zu]'))d.close()}));
+$$('[data-leer]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+vermesse();
+const planZeit=ladePlan().then(p=>{woche=p;zeichnePlan()});
+buehne(cv,RUHIG).then(b=>{B=b;startZeit=performance.now();bloecke=$$('[data-tinte]');vermesse();
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();B=null;wach=false;still()});wecke();
+}).catch(e=>{console.info('Stille Fassung:',e.message);still()});
+/* Ohne WebGL: vier fertige Aufnahmen desselben Tages, nach Uhrzeit überblendet */
+function still(){
+  const w=document.documentElement;if(w.classList.contains('still'))return;w.classList.add('still');
+  const N=['nacht','morgen','tag','abend'],L=['lage','lage davor'].map(k=>{const d=el('div',k);d.setAttribute('aria-hidden','true');for(const n of N){const i=el('i');i.style.backgroundImage=`url(../assets/horizont/still-${n}.webp)`;d.append(i)}document.body.append(d);return d});
+  for(const s of Object.values(SZENEN))s.hy=[.88,.88];vermesse();
+  const stelle=()=>{const t=wegK(zeitK,scrollY,1),n=t<7.3?0:t<9.4?1:t<14.6?2:t<16.6?3:0;for(const d of L)[...d.children].forEach((e,i)=>e.classList.toggle('da',i===n));
+    bloecke=$$('[data-tinte]');bloecke.forEach(b=>b.classList.toggle('tag-tinte',n>0));$('#uhr').textContent=uhrzeit(t);$('#phase').textContent=phase(t,sonne(t).el);const a=$('#sonnenlauf');if(a)a.style.left=aufAchse(t);};
+  addEventListener('scroll',stelle,{passive:true});planZeit.then(stelle);stelle();w.dataset.bereit='';}
+
+</script>
+</body>
+</html>
