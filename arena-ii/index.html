@@ -15,7 +15,7 @@
    derselbe Satz, aus dem die Halle ihre Buchstaben baut. */
 @font-face{font-family:'Arena Halle';src:url('../assets/fonts/arena-halle.woff2') format('woff2');font-weight:900;font-display:swap}
 @font-face{font-family:'Arena Text';src:url('../assets/fonts/arena-text.woff2') format('woff2');font-weight:400 800;font-stretch:100% 125%;font-display:swap}
-:root{--nacht:#04070d;--wand:#0a111d;--blau:#3971b7;--licht:#6faaf0;--hell:#eef4fc;--text:#c9d5e6;--leise:#93a5bf;--lampe:#ffb765;
+:root{--nacht:#04070d;--wand:#0a111d;--blau:#3971b7;--licht:#6faaf0;--hell:#eef4fc;--text:#d3deed;--leise:#bccadd;--lampe:#ffb765;
   --rand:clamp(18px,3.2vw,56px);--zug:cubic-bezier(.2,.7,.1,1);
   --kerbe:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
 *{box-sizing:border-box;margin:0}
@@ -40,31 +40,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .knopf.still:hover{background:rgba(28,48,80,.85)}
 .knopf:focus-visible,.oben a:focus-visible{outline-offset:-5px;outline-color:#fff}
 /* ── Leiste ── */
-.oben{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;height:72px;padding:0 var(--rand);transition:background .4s}
+.oben{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;height:72px;padding:0 var(--rand);transition:transform .35s var(--zug)}
+.oben.weg:not(:focus-within){transform:translateY(-160%)}
 .oben::before{content:'';position:absolute;inset:0 0 -34px;background:linear-gradient(rgba(4,7,13,.92),rgba(4,7,13,.74) 55%,transparent);opacity:0;transition:opacity .4s;pointer-events:none}
 .unten-los .oben::before{opacity:1}
 .oben>*{position:relative}
 .oben img{height:30px;width:auto;filter:brightness(0) invert(1);display:block}
 .oben .marke{display:flex;align-items:center;min-height:48px;margin-right:auto}
 .oben .wege{display:flex;gap:2px}
-.oben .wege a{display:flex;align-items:center;min-height:48px;padding:0 15px;text-decoration:none;font-weight:600;font-size:15px;color:var(--text);transition:color .2s}
+.oben .wege a{display:flex;align-items:center;min-height:48px;padding:0 15px;text-decoration:none;font-weight:600;font-size:15px;color:var(--hell);transition:color .2s}
 .oben .wege a:hover{color:#fff}
 .oben .knopf{min-height:46px;padding:0 20px;font-size:15px;margin-left:12px}
 /* ── Räume: ein Abschnitt, der länger ist als der Schirm; darin steht die Bühne ── */
 .raum{position:relative;height:calc(100svh + var(--weg,70svh))}
 .buehne{position:sticky;top:0;height:100svh;min-height:540px;overflow:clip}
 .z{display:block;white-space:nowrap;position:absolute;line-height:.9}
-.gl .z{color:transparent}
+.gl .da .z{color:transparent}
 .still-bild{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--nacht)}
-.still-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.62)}
-.still-bild::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,13,.55),transparent 30%,rgba(4,7,13,.35) 60%,rgba(4,7,13,.92)),linear-gradient(#12315e,#0b1d3b);mix-blend-mode:multiply}
-.still-bild::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(111,170,240,.0) 52%,rgba(111,170,240,.34) 52.3%,rgba(57,113,183,.12));mix-blend-mode:screen}
+.still-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(1.35)}
+.still-bild::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,13,.5),transparent 30%,rgba(4,7,13,.2) 60%,rgba(4,7,13,.92)),linear-gradient(#2f66ad,#183e76);mix-blend-mode:multiply}
+.still-bild::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(111,170,240,0) 52%,rgba(111,170,240,.26) 52.15%,rgba(57,113,183,.10));mix-blend-mode:screen}
 .gl .still-bild{display:none}
 /* ohne Halle trägt ein Verlauf den Text; mit Halle macht sie es unten selbst dunkel */
-html:not(.gl) .buehne::after{content:'';position:absolute;inset:auto 0 0;height:min(300px,40svh);background:linear-gradient(transparent,rgba(4,7,13,.88) 62%);z-index:-1}
+html:not(.gl) .buehne::after,html:not(.gl) .schild::after{content:'';position:absolute;inset:auto 0 0;height:min(300px,40svh);background:linear-gradient(transparent,rgba(4,7,13,.88) 62%);z-index:-1}
 .vorspann{color:var(--text);max-width:27em}
 /* ── Halle ── */
-.hero{--weg:62svh}
+.hero{--weg:44svh}
 .hero .a{left:var(--rand);top:max(84px,12.2svh);font-size:min(calc((100vw - 2*var(--rand))/12.95),15svh)}
 .hero .b{left:calc(var(--rand) - .02em);bottom:calc(max(122px,14svh) - .13em);font-size:min(18.8vw,36svh)}
 .hero .fuss{position:absolute;left:var(--rand);right:var(--rand);bottom:clamp(20px,3.4svh,40px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
@@ -72,7 +73,7 @@ html:not(.gl) .buehne::after{content:'';position:absolute;inset:auto 0 0;height:
 .taten{display:flex;gap:10px;flex-wrap:wrap}
 /* ── Lichttafel ── */
 .dicht{position:relative;padding:clamp(72px,12svh,132px) var(--rand) clamp(84px,14svh,150px)}
-.dicht::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgba(4,7,13,.58) 16%,rgba(4,7,13,.58) 88%,transparent)}
+.dicht::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgba(4,7,13,.60) 13%,rgba(4,7,13,.60) 94%,transparent)}
 .ohnegl .dicht::before{background:linear-gradient(#04070d,#071022 40%,#04070d)}
 .titel{font-size:clamp(34px,5.6vw,92px);max-width:16em;text-wrap:balance}
 .tafel-kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,5svh,54px)}
@@ -94,7 +95,7 @@ html:not(.gl) .buehne::after{content:'';position:absolute;inset:auto 0 0;height:
 .los .an .schalter::before{animation:zuenden .5s linear}
 @keyframes zuenden{0%,9%,26%,46%{background:#22324b;box-shadow:none}4%,34%{background:#ffcf96;box-shadow:0 0 10px 1px rgba(255,183,101,.5)}58%{background:#ffe9cd;box-shadow:0 0 20px 3px rgba(255,183,101,.6)}}
 .liste{grid-row:2;list-style:none;padding:10px 0 26px;position:relative;isolation:isolate}
-.liste::before{content:'';position:absolute;inset:-46px -9px 0;z-index:-1;background:radial-gradient(120% 100% at 50% 0,rgba(111,150,205,.30),rgba(57,113,183,.13) 45%,transparent 78%);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);opacity:0;transition:opacity .3s}
+.liste::before{content:'';position:absolute;inset:-74px -9px 0;z-index:-1;background:radial-gradient(120% 100% at 50% 0,rgba(111,150,205,.30),rgba(57,113,183,.13) 45%,transparent 78%);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);opacity:0;transition:opacity .3s}
 .an .liste::before{opacity:1}
 .kurs{display:block;width:100%;min-height:52px;padding:7px 4px 8px;color:var(--text);line-height:1.25;border-radius:2px;transition:color .25s,background .2s}
 .kurs time{display:block;font-weight:750;font-size:clamp(18px,1.55vw,25px);font-stretch:112%;font-variant-numeric:tabular-nums;color:#dbe5f3;line-height:1.15}
@@ -102,25 +103,32 @@ html:not(.gl) .buehne::after{content:'';position:absolute;inset:auto 0 0;height:
 .an .kurs time,.an .kurs{color:#fff}
 .kurs:hover{background:rgba(111,170,240,.17);color:#fff}
 .leer{padding:9px 4px;color:var(--leise);font-size:15px}
-.hinweis{margin-top:22px;color:var(--leise);font-size:15.5px}
+.hinweis{margin-top:22px;color:var(--text);font-size:15.5px}
 /* ── Coach ── */
-.grund{--weg:78svh}
-.grund h2 .klein{position:absolute;left:var(--rand);bottom:calc(max(104px,13.5svh) + min((100vw - 2*var(--rand))/5.34,40svh)*.70 + 18px);font-size:clamp(20px,2.25vw,36px);line-height:1.02}
+.grund{--weg:50svh}
+.grund h2 .klein::before{content:'';position:absolute;inset:-1.5em -2.2em -1.3em;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,13,.84),rgba(4,7,13,.72) 55%,transparent)}
+.grund h2 .klein{position:absolute;isolation:isolate;left:var(--rand);bottom:calc(max(104px,13.5svh) + min((100vw - 2*var(--rand))/5.34,40svh)*.70 + 18px);font-size:clamp(20px,2.25vw,36px);line-height:1.02}
 .grund .z{left:calc(var(--rand) - .02em);bottom:calc(max(104px,13.5svh) - .13em);font-size:min(calc((100vw - 2*var(--rand))/5.34),40svh)}
 .grund .vorspann{position:absolute;left:var(--rand);right:var(--rand);bottom:clamp(20px,3.4svh,40px);max-width:52em}
 /* ── Preis ── */
-.preis{--weg:62svh}
-.preis h2 .z{left:calc(var(--rand) - .04em);top:max(92px,13.5svh);font-size:min(calc((100vw - 2*var(--rand))/3.5),50svh)}
+.schild{position:relative;height:100svh;min-height:540px}
+/* das Dunkel unter dem Text wandert mit ihm über die Kettlebells */
+.preis .schild::before{content:'';position:absolute;inset:auto 0 0;height:min(230px,30svh);z-index:-1;background:linear-gradient(90deg,rgba(4,7,13,.76),rgba(4,7,13,.56) 34%,rgba(4,7,13,0) 62%);-webkit-mask:linear-gradient(transparent,#000 85%);mask:linear-gradient(transparent,#000 85%)}
+.preis h2 .z{left:calc(var(--rand) - .04em);top:max(64px,10.5svh);font-size:min(calc((100vw - 2*var(--rand))/3.5),50svh)}
 .preis .neben{position:absolute;left:var(--rand);right:var(--rand);bottom:clamp(24px,4svh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
 .preis .neben p{font-size:clamp(19px,1.9vw,29px);line-height:1.25;color:#fff;font-weight:600;font-stretch:108%;max-width:21em}
-.tarife{max-width:1180px;margin:0 auto}
+.tarife{position:relative;padding:clamp(40px,8svh,90px) var(--rand) clamp(80px,17svh,170px)}
+.tarife::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,7,13,.76),rgba(4,7,13,.56) 34%,rgba(4,7,13,0) 62%);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.tarife:has(details[open])::before{background:linear-gradient(transparent,rgba(4,7,13,.72) 130px),linear-gradient(90deg,rgba(4,7,13,.76),rgba(4,7,13,.56) 34%,rgba(4,7,13,0) 62%);-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+.tarife>*{max-width:1180px}
 .tarife>p{font-size:clamp(18px,1.5vw,21px);max-width:33em;margin-bottom:30px}
 details{border-top:1px solid rgba(147,165,191,.32);border-bottom:1px solid rgba(147,165,191,.32)}
 summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;font-weight:700;font-stretch:112%;font-size:clamp(17px,1.4vw,20px);color:#fff;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 /* der Griff ist ein Wippschalter */
-summary::after{content:'';flex:none;width:46px;height:24px;border-radius:3px;background:linear-gradient(90deg,var(--lampe) 0 50%,transparent 50%) 0/200% 100%,#1a2940;background-size:92px 24px;background-position:46px 0;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(147,165,191,.5);transition:background-position .25s var(--zug)}
-details[open] summary::after{background-position:23px 0;background-size:46px 24px;background-image:linear-gradient(var(--lampe),var(--lampe))}
+summary::after{content:'';flex:none;width:50px;height:26px;border-radius:3px;background:linear-gradient(#8fa3c0,#8fa3c0) 4px 4px/20px 18px no-repeat,#16233a;box-shadow:inset 0 0 0 1px rgba(147,165,191,.6);transition:background-position .25s var(--zug)}
+summary:hover::after{background-color:#22365a}
+details[open] summary::after{background-image:linear-gradient(#fff0dc,#ffb765);background-position:26px 4px;box-shadow:inset 0 0 0 1px rgba(255,183,101,.7),0 0 16px rgba(255,183,101,.35)}
 .preise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(28px,4vw,64px);padding:12px 0 38px}
 .preise h3{font-size:16px;margin-bottom:8px}
 .preise dl{display:grid;grid-template-columns:auto 1fr;font-size:16px}
@@ -129,10 +137,11 @@ details[open] summary::after{background-position:23px 0;background-size:46px 24p
 .preise .lauf{grid-template-columns:1fr auto auto auto}.preise .lauf .k{color:var(--leise);font-size:14px;font-weight:400}
 .preise .text dd{text-align:left}
 /* ── Coaches ── */
-.coaches{--weg:46svh}
+.coaches{--weg:40svh}
 .coaches h2{position:absolute;left:var(--rand);top:max(92px,12.5svh);font-size:clamp(28px,4.1vw,70px);line-height:.96}
 .namen{position:absolute;inset:auto 0 0;height:70%;list-style:none;padding:0}
 .namen li{position:absolute;inset:0 auto 0 calc(var(--m)*100%);width:23%;transform:translateX(-50%)}
+.namen::before{content:'';position:absolute;inset:auto 0 0;height:min(190px,27svh);z-index:-1;background:linear-gradient(transparent,rgba(4,7,13,.80) 46%,rgba(4,7,13,.88))} /* Unterarme sind hell, Namen auch */
 .name{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 6px clamp(26px,4.6svh,48px);color:var(--text)}
 .name b{font-family:'Arena Halle';font-weight:900;text-transform:uppercase;font-size:clamp(17px,2.15vw,38px);line-height:1;color:#dfe8f4;transition:color .3s;text-shadow:0 1px 14px #04070d}
 .name span{font-size:16px;min-height:1.5em;margin-top:6px;text-shadow:0 1px 10px #04070d}
@@ -140,16 +149,18 @@ details[open] summary::after{background-position:23px 0;background-size:46px 24p
 .name b::after{content:'';display:block;height:5px;border-radius:3px;margin:12px auto 0;width:64%;background:#2a3d5b;transition:background .2s,box-shadow .2s}
 .name[aria-pressed=true] b::after{background:#fff6ea;box-shadow:0 0 18px 3px rgba(255,183,101,.6)}
 .reihe-still{display:none}
-.ohnegl .reihe-still{display:grid;grid-template-columns:repeat(4,1fr);position:absolute;inset:auto 0 0;height:76%;z-index:-1}
-.ohnegl .reihe-still img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(.75) brightness(.8)}
+html:not(.gl) .reihe-still{display:block;position:absolute;inset:auto 0 0;z-index:-1}
+.reihe-still img{display:none}
+.reihe-still .ganz{display:block;width:100%;height:auto;filter:saturate(.6) brightness(1.25);-webkit-mask:linear-gradient(transparent,#000 18%);mask:linear-gradient(transparent,#000 18%)}
 /* ── Start ── */
-.start{--weg:44svh}
+.start{--weg:26svh}
 .start .a{left:var(--rand);top:max(96px,15svh);font-size:min(calc((100vw - 2*var(--rand))/11.2),13svh)}
 .start .b{left:calc(var(--rand) - .02em);bottom:calc(max(196px,27svh) - .13em);font-size:min(calc((100vw - 2*var(--rand))/11.1),24svh)}
 .start .fuss{position:absolute;left:var(--rand);right:var(--rand);bottom:clamp(24px,4svh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:22px 40px;flex-wrap:wrap}
 .start .fuss p{max-width:34em;color:#dbe4f1}
+@media (min-width:760px){.start .fuss{flex-wrap:nowrap}.start .fuss .taten{flex:none}}
 /* ── Fuss ── */
-footer{position:relative;background:linear-gradient(rgba(4,7,13,.0),var(--nacht) 90px);padding:110px var(--rand) 34px;font-size:16px}
+footer{position:relative;padding:64px var(--rand) 34px;font-size:16px}
 .fussraster{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
 footer img{height:34px;filter:brightness(0) invert(1);display:block;margin-bottom:18px}
 footer h3{font-size:16px;margin-bottom:6px}
@@ -177,39 +188,45 @@ dialog .innen .knopf{margin-top:26px}
   .hero .fuss{flex-direction:column;align-items:flex-start;gap:16px}
   .hero .fuss p{font-size:16px;max-width:24em}
   .dicht{padding-top:88px}
-  .tafel{grid-template-columns:repeat(7,1fr);gap:0 5px}
+  .tafel{grid-template-columns:repeat(7,1fr);gap:0;margin:0 -3px}
+  .schalter::before{left:3px;right:3px}
   .schalter{padding:26px 0 10px;text-align:center;min-height:78px}
   .schalter .lang{display:none}.schalter .kurz{display:inline}
   .schalter b{font-size:16px}.schalter span{font-size:14px}
   .liste{display:none;grid-row:2;grid-column:1/-1;padding:22px 14px 26px;min-height:276px}
   .an .liste{display:block}
-  .liste::before{inset:-6px -18px 0;clip-path:none;background:radial-gradient(100% 90% at calc((var(--i) + .5)/7*100%) 0,rgba(111,150,205,.36),rgba(57,113,183,.12) 50%,transparent 80%)}
+  .liste::before{inset:-64px -18px 0;clip-path:none;-webkit-mask:linear-gradient(transparent,#000 70px);mask:linear-gradient(transparent,#000 70px);background:radial-gradient(100% 90% at calc((var(--i) + .5)/7*100%) 0,rgba(111,150,205,.36),rgba(57,113,183,.12) 50%,transparent 80%)}
   .kurs{display:grid;grid-template-columns:5.1em 1fr;align-items:baseline;min-height:56px;padding:12px 2px;border-bottom:1px solid rgba(147,165,191,.2);border-radius:0}
   .kurs time{font-size:22px}.kurs span{font-size:18px;color:#fff}
   .grund h2 .klein{font-size:min(29px,7.6vw);bottom:auto;top:84px;max-width:11em}
   .grund .z{bottom:calc(max(262px,33svh) - .13em)}
   .grund .vorspann{left:var(--rand);max-width:none;font-size:16.5px}
   .preis h2 .z{top:max(96px,15svh);font-size:calc((100vw - 2*var(--rand))/3.5)}
+  .preis .schild::before{height:300px;background:rgba(4,7,13,.76)}.tarife::before{background:rgba(4,7,13,.76);-webkit-mask:none;mask:none}
+  .tarife{padding-bottom:64px}
   .preis .neben{gap:18px}.preis .neben .knopf{width:100%}
   .preise{grid-template-columns:1fr;gap:26px}
   .coaches{--weg:120svh}.coaches h2{font-size:clamp(25px,7.6vw,34px);top:86px}
+  html:not(.gl) .reihe-still{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4px;padding:0 8px;bottom:126px}.reihe-still .ganz{display:none}.reihe-still img:not(.ganz){display:block;width:100%;aspect-ratio:1/3;object-fit:cover;object-position:50% 20%;filter:saturate(.6) brightness(1.2)}
   .namen li{position:static;width:auto;transform:none}
+  .namen::before{inset:-70px 0 -18px;height:auto}
   .namen{display:grid;height:auto;grid-template-columns:repeat(4,1fr);padding:0 8px;bottom:18px}
   .name{padding:0 0 10px;min-height:92px;justify-content:flex-end}
   .name b{font-size:clamp(11.5px,3.35vw,15px)}.name span{font-size:14px;min-height:1.4em}
   .start .a{font-size:min(calc((100vw - 2*var(--rand))/5.3),64px);top:94px}
-  .start .b{font-size:calc((100vw - 2*var(--rand))/11.1);bottom:calc(max(292px,37svh) - .13em)}
+  .start .b{font-size:calc((100vw - 2*var(--rand))/11.1);bottom:calc(max(326px,38.5svh) - .13em)}
   .start .fuss{gap:18px}.start .fuss .knopf{width:100%}
   .fussraster{grid-template-columns:1fr 1fr;gap:26px 18px}.fussraster>:first-child{grid-column:1/-1}
 }
 @media (min-width:760px){.hero .schmal{display:none}}
+@media (min-width:760px) and (max-aspect-ratio:19/20){.hero .b{font-size:calc((100vw - 2*var(--rand))/3.62);bottom:calc(max(210px,21svh) - .13em)}.hero .fuss .taten{flex:none}}
 .hero .schmal .z{font-size:calc((100vw - 2*var(--rand))/5.95);left:var(--rand)}
 .hero .schmal .z:nth-child(1){top:76px}.hero .schmal .z:nth-child(2){top:calc(76px + .84em)}.hero .schmal .z:nth-child(3){top:calc(76px + 1.68em)}
 /* niedrige Fenster: erst kürzt die Luft, dann die Schrift */
 @media (max-height:640px) and (min-width:760px){.oben{height:60px}.hero .a{top:70px}.hero .b{bottom:calc(112px - .13em)}.grund .z{bottom:calc(126px - .13em)}.vorspann{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
-<noscript><style>.raum{height:auto}.buehne{position:relative}.tafel{display:none}</style></noscript>
+<noscript><style>.oben{position:absolute}.quelle{display:none}.raum{height:auto}.buehne{position:relative}.tafel{display:none}</style></noscript>
 </head>
 <body>
 <canvas id="halle" aria-hidden="true"></canvas>
@@ -256,9 +273,9 @@ dialog .innen .knopf{margin-top:26px}
   </div>
 </section>
 
-<section id="preise" aria-label="Preise">
-  <div class="raum preis" data-raum="kettle">
-    <div class="buehne">
+<!-- Die Kettlebells bleiben stehen, die Zahl fährt mit dem Text nach oben davon. -->
+<section class="preis" id="preise" aria-label="Preise" data-raum="kettle">
+    <div class="schild">
       <div class="still-bild"><picture><source type="image/webp" srcset="../assets/o-kettle.webp"><img src="../assets/o-kettle.jpg" alt="Eine Reihe Kettlebells" loading="lazy"></picture></div>
       <h2><span class="z" data-z="1.5">150&nbsp;€</span></h2>
       <div class="neben">
@@ -266,8 +283,6 @@ dialog .innen .knopf{margin-top:26px}
         <a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen, 15&nbsp;€</a>
       </div>
     </div>
-  </div>
-  <div class="dicht" data-raum="kettle2">
     <div class="tarife">
       <p>Wenn du neu anfängst, empfehlen wir drei Einheiten pro Woche: zwei für die Kraft, eine für die Ausdauer. Ein eigener Kraftaufbauplan ist in jedem Tarif dabei.</p>
       <details>
@@ -283,13 +298,12 @@ dialog .innen .knopf{margin-top:26px}
         </div>
       </details>
     </div>
-  </div>
 </section>
 
 <section class="raum coaches" id="coaches" data-raum="reihe">
   <div class="buehne">
     <h2>Vier Coaches.<br>Zwei davon Brüder.</h2>
-    <div class="reihe-still" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/o-coachmike.webp"><img src="../assets/o-coachmike.jpg" alt="" loading="lazy"></picture><picture><source type="image/webp" srcset="../assets/o-coachdominik.webp"><img src="../assets/o-coachdominik.jpg" alt="" loading="lazy"></picture><picture><source type="image/webp" srcset="../assets/o-coachdiego.webp"><img src="../assets/o-coachdiego.jpg" alt="" loading="lazy"></picture><picture><source type="image/webp" srcset="../assets/o-coachbenni.webp"><img src="../assets/o-coachbenni.jpg" alt="" loading="lazy"></picture></div>
+    <div class="reihe-still" aria-hidden="true"><img class="ganz" src="../assets/arena-ii/reihe.webp" alt="" width="1781" height="720" loading="lazy"><picture><source type="image/webp" srcset="../assets/o-coachmike.webp"><img src="../assets/o-coachmike.jpg" alt="" loading="lazy"></picture><picture><source type="image/webp" srcset="../assets/o-coachdominik.webp"><img src="../assets/o-coachdominik.jpg" alt="" loading="lazy"></picture><picture><source type="image/webp" srcset="../assets/o-coachdiego.webp"><img src="../assets/o-coachdiego.jpg" alt="" loading="lazy"></picture><picture><source type="image/webp" srcset="../assets/o-coachbenni.webp"><img src="../assets/o-coachbenni.jpg" alt="" loading="lazy"></picture></div>
     <ul class="namen" id="namen">
       <li style="--m:0.149"><button class="name" type="button" aria-pressed="false"><b>Mike</b><span>Gründer</span></button></li>
       <li style="--m:0.373"><button class="name" type="button" aria-pressed="false"><b>Dominik</b><span>Gründer</span></button></li>
@@ -422,6 +436,8 @@ uniform vec4 uKeil;      // Scheinwerfer, w: Helligkeit
 uniform vec3 uFlanke[4]; // vier Ebenen durch den Scheinwerfer: die Blendenschieber
 uniform vec4 uHand;      // Handlampe, w: Helligkeit
 uniform float uZeit;
+uniform vec3 uGrund;      // Farbe des Grundlichts
+uniform float uWand;      // 1: über dem Foto geht die Wand weiter, nicht die Halle
 const vec3 KEILF=vec3(.66,.83,1.), WARM=vec3(1.,.60,.27);
 vec2 zuPx(vec3 q){ return vec2(q.x/q.z*uG.z+uG.x*.5, q.y/q.z*uG.z+uG.w); }
 float bodenW(float py){ return max((py-uG.w)/(uG.z*max(uHalle.x,.01)),.0); }
@@ -431,7 +447,7 @@ float vorn(vec2 p){
   vec2 c=clamp(p,vec2(1.),uG.xy-1.);
   float e=texture(tKante,vec2(c.x/uG.x*.5,c.y/uG.y)).r, w=e*e*uBild.w;
   if(uHalle.x>0.&&p.y>uG.y-24.) w=mix(w,bodenW(p.y),smoothstep(-24.,6.,p.y-uG.y));
-  if(p.y<12.) w=mix(w,max(deckeW(p.y),.04),smoothstep(12.,-20.,p.y));
+  if(p.y<12.&&uWand<.5) w=mix(w,max(deckeW(p.y),.04),smoothstep(12.,-20.,p.y));
   return w; }
 // 8 Bit reichen dem Boden nicht: wo die Karte Boden zeigt, gilt die Ebene
 float glattW(vec2 p,float w){ float b=bodenW(p.y); return uHalle.x>0.&&p.y>uG.w+20.?mix(b,w,smoothstep(.07,.16,abs(w-b)/w)):w; }
@@ -480,11 +496,12 @@ Flaeche ding(vec2 p,float w,vec3 d,vec3 C){
   float weit=max(p.y-uG.y,0.);
   if(aus>0.){ vec2 m=vec2(s.P.x,s.P.z)*95.; m=abs(mod(m,2.*uStueck.zw)-uStueck.zw); f=mix(f,texture(tFoto,(uStueck.xy+m)/uG.xy).rgb*.9,aus); }
   else f*=exp(-weit/26.);
+  if(uWand>.5){ if(auf>0.){ vec2 m=abs(mod(p-uStueck.xy,2.*uStueck.zw)-uStueck.zw); vec2 t=(uStueck.xy+m)/uG.xy; f=mix(f,mix(texture(tFoto,t).rgb,texture(tFoto,t,5.).rgb,.72),auf)*mix(1.,.10,smoothstep(20.,-330.,p.y)); auf=0.; } }
   f=mix(f,vec3(.0045),auf); if(uOben>0.) f*=mix(.06,1.,smoothstep(0.,uOben,p.y));
   if(uFenster.z>0.){ vec2 q=abs(p-uFenster.xy)/uFenster.zw; float i=smoothstep(1.,.85,max(q.x,q.y)); f=mix(f,vec3(.012,.03,.075),i*smoothstep(.12,.42,f.b)); }
   vec2 n=vec2(kachel(0,p).r,kachel(1,p).r)*2.-1.; n.y=-n.y;
   // feines Relief aus dem Foto selbst: Prägung der Scheiben, Falten, Muskeln
-  if(aus<=0.){ float l0=haupt(f).r; vec2 e=1.2/uG.xy; float lx=haupt(texture(tFoto,uv+vec2(e.x,0)).rgb).r, ly=haupt(texture(tFoto,uv+vec2(0,e.y)).rgb).r;
+  if(aus<=0.&&uWand<.5){ float l0=haupt(f).r; vec2 e=1.2/uG.xy; float lx=haupt(texture(tFoto,uv+vec2(e.x,0)).rgb).r, ly=haupt(texture(tFoto,uv+vec2(0,e.y)).rgb).r;
     n-=clamp(vec2(lx-l0,ly-l0)/(l0+.03),-1.,1.)*.32; }
   if(aus>0.) n=mix(n,vec2(0,-1),aus); if(auf>0.) n=mix(n,vec2(0,1),auf);
   float nn=min(dot(n,n),.98); n*=min(1.,.99/max(sqrt(dot(n,n)),.99)); s.N=vec3(n,-sqrt(1.-nn));
@@ -501,8 +518,8 @@ vec3 front(vec3 Q,vec3 N){ vec3 v=Q-uKeil.xyz; float d2=dot(v,v); vec3 L=-v*inve
   return c*.80; }
 vec3 beleuchte(Flaeche s,vec3 d,vec3 C,float j){
   vec3 V=-normalize(d), l=haupt(s.farbe); vec3 alb=mix(l,s.farbe,uTon.y);
-  bool boden=uHalle.x>0.&&s.N.y<-.75&&abs(s.P.y-uHalle.x)<.16;
-  vec4 E=s.E*uBank; vec3 li=vec3(.055,.12,.26)*uTon.z*(.3+.7*uWach)*(.35+.65*s.ao);
+  float boden=uHalle.x>0.?smoothstep(.60,.86,-s.N.y)*smoothstep(.24,.09,abs(s.P.y-uHalle.x)):0.;
+  vec4 E=s.E*uBank; vec3 li=uGrund*uTon.z*(.3+.7*uWach)*(.35+.65*s.ao);
   for(int i=0;i<4;i++) if(E[i]>.001) li+=uBankF[i]*E[i]*buchstabenschatten(s.P,uBankP[i].xyz,uBankP[i].w*.3);
   li*=mix(.55,1.,s.ao); vec3 c=alb*li, sp=vec3(0);
   for(int i=0;i<4;i++) if(E[i]>.004) sp+=uBankF[i]*E[i]*schein(s.N,normalize(uBankP[i].xyz-s.P),V,38.)*.5;
@@ -515,17 +532,17 @@ vec3 beleuchte(Flaeche s,vec3 d,vec3 C,float j){
     if(a*nl>.012){ a*=mix(dingschatten(s.P+s.N*(.03+.03*s.P.z),uHand.xyz,uSchritte/3+4,.5,.5),.6,smoothstep(110.,300.,length(zuPx(s.P)-zuPx(uHand.xyz))))*buchstabenschatten(s.P,uHand.xyz,.05);
       c+=mix(l,s.farbe,.80)*WARM*a*nl; sp+=WARM*a*schein(s.N,L,V,40.)*.5; } }
   c+=sp*s.glanz*(.012+l*.9);
-  if(boden){ // Gummiboden, leicht feucht vom Wischen: Schrift und Leuchten stehen matt darin
+  if(boden>.01){ // Gummiboden, leicht feucht vom Wischen: Schrift und Leuchten stehen matt darin
     vec3 r=normalize(vec3(d.x,-abs(d.y),d.z)); float F=.030+.62*pow(1.-clamp(-V.y,0.,1.),4.2);
     for(int i=0;i<uZeilen;i++){ vec4 z=uZeile[i]; float t=(z.z-s.P.z)/r.z; vec3 Q=s.P+r*t;
-      if(t>0.){ float b=.010+.050*t/z.w; vec2 q=(Q.xy-z.xy)/z.w; c+=front(vec3(Q.xy,z.z),vec3(0,0,-1))*smoothstep(b,-b,schrift(i,q))*F*exp(-(s.P.y-Q.y)*.55); }
+      if(t>0.){ float b=.010+.050*t/z.w; vec2 q=(Q.xy-z.xy)/z.w; c+=front(vec3(Q.xy,z.z),vec3(0,0,-1))*smoothstep(b,-b,schrift(i,q))*boden*F*exp(-(s.P.y-Q.y)*.55); }
       // Kontaktschatten am Fuss der Buchstaben
-      vec2 k=vec2(max(schrift(i,vec2((s.P.x-z.x)/z.w,-.012))*z.w,0.),max(max(z.z-s.P.z,s.P.z-z.z-uDicke*z.w),0.)); if(abs(z.y-uHalle.x)<.1) c*=1.-.75*exp(-length(k)*7.); }
+      vec2 k=vec2(max(schrift(i,vec2((s.P.x-z.x)/z.w,-.012))*z.w,0.),max(max(z.z-s.P.z,s.P.z-z.z-uDicke*z.w),0.)); if(abs(z.y-uHalle.x)<.1) c*=1.-.75*boden*exp(-length(k)*7.); }
     for(int i=0;i<uRohre;i++){ vec3 A=uRohr[2*i].xyz,B=uRohr[2*i+1].xyz; float t=(A.y-s.P.y)/r.y; vec2 Q=s.P.xz+r.xz*t, ab=B.xz-A.xz;
-      float h=clamp(dot(Q-A.xz,ab)/dot(ab,ab),0.,1.), e=length(Q-A.xz-ab*h), b=.16+.055*t; c+=mix(vec3(.55,.76,1.),vec3(1.),.2)*uRohr[2*i].w*F*.55*exp(-e*e/(b*b))/(1.+b*2.); }
+      float h=clamp(dot(Q-A.xz,ab)/dot(ab,ab),0.,1.), e=length(Q-A.xz-ab*h), b=.16+.055*t; c+=mix(vec3(.55,.76,1.),vec3(1.),.2)*uRohr[2*i].w*boden*F*.55*exp(-e*e/(b*b))/(1.+b*2.); }
     // die Startlinie: Klebeband, gestrichelt, quer durch die Halle
     if(uStart.z>0.){ float t=(uHalle.x-C.y)/d.y, u=(C.x+d.x*t)/uStart.y*.24, zb=C.z+t, k=uBild.z/uG.z*zb*zb/uHalle.x*.8, m=smoothstep(uStart.y*.5+k,uStart.y*.5-k,abs(zb-uStart.x))*smoothstep(.0,.02,abs(fract(u)-.5)-.21);
-      c=mix(c,vec3(.12,.34,.86)*(li*3.+KEILF*g*2.6+.10*uWach)*(.8+3.*l),m*uStart.z*smoothstep(1.10,1.04,zb/s.P.z)); } }
+      c=mix(c,vec3(.12,.34,.86)*(li*3.+KEILF*g*2.6+.10*uWach)*(.8+3.*l),m*boden*uStart.z*smoothstep(1.10,1.04,zb/s.P.z)); } }
   return c; }
 void main(){
   vec2 px=uBild.xy+vS*uBild.z; vec3 C=uKam.xyz; float j=rausch(gl_FragCoord.xy);
@@ -537,8 +554,8 @@ void main(){
     for(int i=0;i<=n;i++){ if(vorn(p0+dp*w)>=w){ b=w; hit=true; break; } a=w; w=max(w-dw,0.); }
     if(hit) for(int i=0;i<5;i++){ float m=.5*(a+b); if(vorn(p0+dp*m)>=m) b=m; else a=m; }
     w1=max(b,.03); }
-  w1=glattW(p0+dp*w1,w1); vec2 p1=p0+dp*w1; float a1=deckung(p1);
-  if(L>=.4){ vec2 r=dp/length(dp)*1.3; float x=vorn(p1+r),y=vorn(p1-r); a1*=mix(1.,smoothstep(.74,.90,min(x,y)/max(x,y)),smoothstep(.15,.25,max(x,y))); }   // der Vorhang zwischen nah und fern gehört niemandem
+  w1=glattW(p0+dp*w1,w1); vec2 p1=p0+dp*w1; float a1=uWand>.5?1.:deckung(p1);
+  if(L>=.4&&uWand<.5){ vec2 r=dp/length(dp)*1.3; float x=vorn(p1+r),y=vorn(p1-r); a1*=mix(1.,smoothstep(.74,.90,min(x,y)/max(x,y)),smoothstep(.15,.25,max(x,y))); }   // der Vorhang zwischen nah und fern gehört niemandem
   // zweite Schicht nur dort, wo ein Umriss sie freigibt
   Flaeche F=ding(p1,w1,d,C); vec3 cF=beleuchte(F,d,C,j), c; float w2=w1; vec3 cB=cF;
   if(a1<.985){ w2=w1*.7; for(int i=0;i<5;i++) w2=hinten(p0+dp*w2); w2=min(glattW(p0+dp*w2,max(w2,.03)),w1); vec3 f=texture(tHinten,clamp(p0+dp*w2,vec2(.5),uG.xy-.5)/uG.xy).rgb; cB=mix(haupt(f),f,uTon.y)*uBankF[1]*uHintenK; }
@@ -561,13 +578,13 @@ void main(){
       cT=aF>0.?mix(cs,cT,aF):cs; }
     if(aT>.5) wS=max(wS,wT);
     float vor=smoothstep(-uWeich,uWeich,wT*uVorzug/w1-1.);
-    cF=mix(cF,cT,aT*vor); if(wT>w2) cB=mix(cB,cT,aT);
-    if(aT>.5&&(vor>.5||(a1<.5&&wT>w2))) wO=wT; }
+    cF=mix(cF,cT,aT*vor); if(wT*uVorzug>w2) cB=mix(cB,cT,aT);
+    if(aT>.5&&(vor>.5||(a1<.5&&wT*uVorzug>w2))) wO=wT; }
   c=mix(cB,cF,a1);
   // die Leuchten selbst
   for(int i=0;i<uRohre;i++){ vec4 A=uRohr[2*i]; if(A.w<.004) continue; vec3 a=A.xyz-C,b=uRohr[2*i+1].xyz-A.xyz; float dd=dot(d,d),db=dot(d,b),bb=dot(b,b),da=dot(d,a),ba=dot(b,a);
     float h=clamp((da*db-ba*dd)/max(bb*dd-db*db,1e-5),0.,1.); float t=max(dot(a+b*h,d)/dd,.05); float e=length(a+b*h-d*t), pr=pw*t;
-    if(1./t>max(wO*.90,wS)) c+=mix(vec3(.62,.80,1.),vec3(1.,.70,.42),smoothstep(.6,.0,A.w)*.8)*A.w*(26.*smoothstep(.045+pr,.045-pr*.5,e)+.55*exp(-e*7.)); }
+    if(1./t>max(wO*.78,wS)) c+=mix(vec3(.62,.80,1.),vec3(1.,.70,.42),smoothstep(.6,.0,A.w)*.8)*A.w*(26.*smoothstep(.045+pr,.045-pr*.5,e)+.55*exp(-e*7.)); }
   o=vec4(max(c*uTon.x,0.),wO); }`;
 const DUNST=GEMEIN+`
 in vec2 vS,vU; out vec4 o; uniform sampler2D tBild; uniform int uProben; uniform vec2 uDicht;
@@ -596,7 +613,7 @@ const HELL=KOPF+`void main(){ vec2 e=uR/vec2(textureSize(tA,0)); vec3 s=vec3(0);
 const WEICH=KOPF+`void main(){ vec2 e=uR/vec2(textureSize(tA,0)); vec3 s=textureLod(tA,vU,0.).rgb*.196; 
   s+=(textureLod(tA,vU+e*1.41,0.).rgb+textureLod(tA,vU-e*1.41,0.).rgb)*.297; s+=(textureLod(tA,vU+e*3.29,0.).rgb+textureLod(tA,vU-e*3.29,0.).rgb)*.0945; s+=(textureLod(tA,vU+e*5.2,0.).rgb+textureLod(tA,vU-e*5.2,0.).rgb)*.0104; o=vec4(s,1.); }`;
 const FERTIG=GEMEIN+`
-in vec2 vS,vU; out vec4 o; uniform sampler2D tBild,tDampf,tH1,tH2; uniform vec3 uSaum; uniform float uCssG2; uniform float uKorn;
+in vec2 vS,vU; out vec4 o; uniform sampler2D tBild,tDampf,tH1,tH2; uniform vec3 uSaum; uniform float uCssG2; uniform vec4 uRand; /* Naht zum Raum darüber, darunter */ uniform float uKorn;
 vec3 agx(vec3 v){ v=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104)*v;
   v=clamp((log2(max(v,1e-10))+12.47393)/16.5,0.,1.); vec3 a=v*v,b=a*a; v=15.5*b*a-40.14*b*v+31.96*b-6.868*a*v+.4298*a+.1191*v-.00232;
   float l=dot(v,vec3(.2126,.7152,.0722)); v=pow(max(v,0.),vec3(1.34)); l=dot(v,vec3(.2126,.7152,.0722)); v=l+1.5*(v-l);
@@ -610,9 +627,10 @@ void main(){ vec4 b=texture(tBild,vU); vec3 c=b.rgb+dampf(b.a)+texture(tH1,vU).r
       vec4 h=fract(sin(vec4(dot(i,vec2(127.1,311.7)),dot(i,vec2(269.5,183.3)),dot(i,vec2(419.2,371.9)),dot(i,vec2(73.7,157.3))))*43758.5453);
       if(h.z>.20) continue; vec2 q=(fract(g)-.2-.6*h.xy)*.21; float r=.0009+.0016*h.w*h.w, f=uBild.z/uG.z*z; vec3 v=P-uKeil.xyz;
       c+=KEILF*uKeil.w*blende(v)/dot(v,v)*.10*smoothstep(r+f,r*.3,length(q))*min(1.,r*r/(f*f)*2.); } }
+  c*=smoothstep(-.6,uRand.y,vS.y-uRand.x)*smoothstep(-.6,uRand.w,uRand.z-vS.y);
   vec2 q=vU-.5; c*=1.-.62*smoothstep(.25,.95,dot(q,q)*2.);
   float us=uCssG2-vS.y; c*=1.-uSaum.y*smoothstep(uSaum.x,uSaum.x*uSaum.z,us);   // unten wird es dunkel, dort steht Text
-  c=agx(c); float n=rausch(gl_FragCoord.xy+floor(uZeit*0.)*7.), m=rausch(gl_FragCoord.yx+91.7); c+=(n+m-1.)*(.011+.018*(1.-smoothstep(0.,.5,c.g)));
+  c=max(agx(c),vec3(.0157,.0275,.051)); float n=rausch(gl_FragCoord.xy+floor(uZeit*0.)*7.), m=rausch(gl_FragCoord.yx+91.7); c+=(n+m-1.)*(.011+.018*(1.-smoothstep(0.,.5,c.g)));
   o=vec4(clamp(c,0.,1.),1.); }`;
 const ECKE=`#version 300 es
 in vec2 aP; out vec2 vS,vU; uniform vec2 uCssG; void main(){ vU=aP*.5+.5; vS=vec2(vU.x,1.-vU.y)*uCssG; gl_Position=vec4(aP,0.,1.); }`;
@@ -630,39 +648,37 @@ const RAEUME={
   quer:[1,.5,.5,.5,.5],hoch:[.46,.485,.60,.5,.56],z0:5.2,
   bank:[[-6.9,-4.2,12.6,5.2],[-4.3,-4.2,9.4,4.6],[4,-3.6,8.2,4.1],[.2,-3.4,4,6.6]],kraft:[2.6,9,3.4,1.8],
   rohre:[[-4.06,-4.3,12.15,-5.0,-4.3,13.75,0],[-7.7,-4.3,12.1,-8.5,-4.3,13.4,0],[-2.87,-4.3,10.1,-3.75,-4.3,11.6,1],[-6.5,-4.3,10.1,-7.3,-4.3,11.4,1],[-1.7,-4.3,8.1,-2.6,-4.3,9.65,1],[-.5,-4.3,6.1,-1.4,-4.3,7.6,3],[.7,-4.3,4.1,-.2,-4.3,5.6,3]],
-  rohreH:[[-3.1,-4.3,12.3,-3.8,-4.3,14.4,0],[-1.9,-4.3,12.3,-2.35,-4.3,14.0,1],[1.0,-4.3,13.2,1.2,-4.3,16.6,3]],stueck:[60,600,380,130],saum:[250,.86,.42],saumH:[330,.9,.55],
-  keil:[2.06,-3.22,3.3],keilH:[1.17,-3.47,2.9],keilW:95,hand:[.585,.50,6.4],handW:9,ton:[1,.22,1,1],dicht:[.0125,.0006],schriftlicht:1.35,fenster:[1262,50,130,68],start:[.26,.075,.95],vorzug:1.36,dicke:.17,
+  rohreH:[[-3.5,-4.3,13.9,-4.2,-4.3,16.4,0],[-2.15,-4.3,13.9,-2.6,-4.3,16.4,1]],stueck:[60,600,380,130],saum:[250,.86,.42],saumH:[330,.9,.55],
+  keil:[2.06,-3.22,3.3],keilH:[1.17,-3.47,2.9],keilW:95,hand:[.585,.50,6.4],handW:9,ton:[1,.22,1,1],dicht:[.0125,.0006],schriftlicht:1.35,fenster:[1262,50,130,68],start:[.26,.075,.95],vorzug:1.55,vorzugH:2.35,dicke:.17,
   blende:(auf,z,L)=>{ const h=z[z.length-1]||[-3,1,5.6,1]; return strahl(L,auf,h[0]-.42,h[0]+h[3]*3.78,h[1]+.30,h[2],.62); },
   fahrt:p=>[0,0,p*.46,p*.045]},
- ringe:{W:1200,H:939,f:1500,vh:520,wm:.7242,mx:[.1,.2146,.1718,.1616],hg:1.68,hinten:1.2,hg:.8283,
-  quer:[1,.5,.42,.5,.45],hoch:[.62,.47,.45,.5,.45],z0:3,
-  bank:[[-2.8,-2.2,5.2,1.8],[-.85,-2.2,5,2],[1.1,-2.2,5,2],[2.95,-2,5.1,2]],kraft:[34,24,24,30],rohre:[],
-  keil:[1.2,-1.5,.9],keilW:0,hand:[.36,.62,1.6],ton:[.62,.18,1,1],dicht:[.01,.0007],blende:()=>kasten(0,-1,1,-1,1,3),fahrt:p=>[(p-.5)*.16,0,0]},
+ ringe:{W:1200,H:939,f:1500,vh:520,wm:.7242,mx:[.0996,.2161,.1738,.1614],hg:1.687,hinten:1.2,hg:.8283,
+  quer:[1,.47,.44,.66,.52],hoch:[.62,.47,.45,.5,.52],z0:3,
+  bank:[[-2.8,-2.2,5.2,1.8],[-.85,-2.2,5,2],[1.1,-2.2,5,2],[2.95,-2,5.1,2]],kraft:[62,46,46,54],rohre:[],
+  keil:[1.2,-1.5,.9],keilW:0,hand:[.36,.62,1.6],ton:[.80,.22,1.2,1],dicht:[.01,.0006],blende:()=>kasten(0,-1,1,-1,1,3),fahrt:p=>[(p-.5)*.16,0,0]},
  vormachen:{W:909,H:768,f:800,vh:215,boden:1.5,decke:-2.6,wm:.4698,mx:[1.184,.3562,.3654,.1604],hg:1.038,hinten:1.15,hg:1.444,
   quer:[1,.5,0,.5,.068,0],hoch:[.56,.525,.55,.5,.505],z0:4.6,schwenk:.07,stueck:[20,560,280,170],saum:[190,.85,.35],saumH:[300,.9,.5],
   bank:[[0,-2.3,10.5,8],[-2.3,-2.2,4.9,2.6],[2.3,-2.2,4.2,2.4],[1.7,-1.4,1.6,.9]],kraft:[4,10,9,16],rohre:[],
   keil:[-2.3,-2.1,1.5],keilW:14,hand:[.75,.40,3],ton:[.95,.24,1,.35],dicht:[.012,.0009],dicke:.15,
   blende:(auf,z,L)=>{ const h=z[0]||[-1.6,1.2,3.35,1]; return strahl(L,auf,h[0]-.08,h[0]+h[3]*5.3,h[1]+.25,h[2],.5); },
   fahrt:p=>[(p-.5)*.15,0,(p-.5)*.12]},
- kettle:{W:1200,H:800,f:1800,vh:330,wm:1.854,mx:[.9491,1.865,.8485,.7756],hg:.3748,hinten:1.35,hg:.5384,
-  quer:[1,.5,.60,.5,.74,1],hoch:[.62,.36,.60,.5,.66],z0:1.5,schwenk:.02,saum:[230,.88,.4],saumH:[300,.92,.55],oben:90,
+ kettle:{W:1200,H:800,f:1800,vh:330,wm:1.854,mx:[.9475,1.85,.848,.7755],hg:.3744,hinten:1.35,hg:.5384,
+  quer:[1,.5,.60,.5,.74,1],hoch:[.38,.335,.32,.5,.272],z0:1.5,schwenk:.02,saum:[230,.88,.4],saumH:[300,.92,.55],oben:90,
   bank:[[.1,-.9,3.4,2.6],[.45,-.75,2.05,1.3],[-.7,-.22,.7,.46],[.48,-.48,.52,.43]],kraft:[3,2.6,2.2,2.8],rohre:[],
   keil:[.62,-.62,.95],keilW:1.1,hand:[.62,.55,.7],ton:[1.15,.3,1,4],dicht:[.03,.0012],dicke:.16,weich:.14,
   blende:(auf,z,L)=>{ const h=z[0]||[-.4,-.05,1.5,.25]; return strahl(L,auf,h[0]-.03,h[0]+h[3]*3.45,h[1]+.10,h[2],.6); },
   fahrt:p=>[(p-.5)*.05,(p-.5)*-.014,0]},
  reihe:{W:1781,H:720,f:1700,vh:235,wm:.75,mx:[.4429,.5842,.6287,.4405],hg:1.81,hinten:1.2,hg:1.598,foto:'../assets/arena-ii/reihe.webp',
-  quer:[1,.5,1,.5,1,1],hoch:[.27,.15,1,.5,.93],z0:1.6,schwenk:.02,oben:170,saum:[190,.8,.35],saumH:[190,.85,.4],
+  quer:[1,.5,1,.5,1,1],hoch:[.27,.15,1,.5,.93],z0:1.6,schwenk:.02,saum:[190,.8,.35],saumH:[190,.85,.4],
   bank:[[-1.2,-.67,.97,.42],[.35,-.67,.97,.42],[-.3,-.67,.97,.42],[1.2,-.67,.97,.42]],kraft:[2.6,2.6,2.6,2.6],rohre:[],
-  keil:[0,-2,1],keilW:0,hand:[.5,.3,1.2],glimm:.25,licht:[.66,.82,1],ton:[1.9,.85,2.6,.7],dicht:[.01,.0012],blende:()=>kasten(0,-1,1,-1,1,3),fahrt:p=>[(p-.5)*.03,0,0]},
+  keil:[0,-2,1],keilW:0,hand:[.5,.3,1.2],glimm:.4,wand:true,stueck:[802,12,162,255],licht:[.70,.85,1],grund:[.12,.16,.235],ton:[1.6,.88,2.4,.2],dicht:[.01,.0012],blende:()=>kasten(0,-1,1,-1,1,3),fahrt:p=>[(p-.5)*.03,0,0]},
  kursgruppe:{W:1365,H:910,f:1200,vh:390,boden:1.1,decke:-3,wm:.4068,mx:[.06718,.2026,.54,.1547],hg:.8033,hinten:1.12,hg:.818,
-  quer:[1,.5,.62,.5,.60],hoch:[.60,.60,.56,.5,.42],z0:3,stueck:[100,775,800,110],saum:[260,.88,.42],saumH:[380,.92,.55],
+  quer:[1,.5,.62,.5,.60],hoch:[.60,.60,.56,.5,.42],z0:3,stueck:[100,775,800,110],saum:[260,.88,.42],saumH:[330,.9,.55],
   bank:[[-2.2,-2.3,8.5,2.4],[2.5,-2.2,5.6,2.2],[.3,-1.9,3.8,2.4],[-1.8,-1.5,2,1.3]],kraft:[34,8,3.4,5],rohre:[],
-  keil:[-1.9,-2,1.6],keilW:16,hand:[.62,.45,3],ton:[1,.22,1,1],dicht:[.012,.0009],dicke:.16,
+  keil:[-1.9,-2,1.6],keilW:16,hand:[.62,.45,3],ton:[1,.22,1,1],dicht:[.012,.0009],dicke:.16,vorzug:1.1,
   blende:(auf,z,L)=>{ const h=z[z.length-1]||[-1.4,1,2.6,.2]; return strahl(L,auf,h[0]-.05,h[0]+h[3]*9.8,h[1]+.2,h[2],.5); },
   fahrt:p=>[(p-.5)*-.16,0,(p-.5)*.16]}
 };
-/* Der Tariftext steht noch bei den Kettlebells, aber die Zahl ist schon vorbei. */
-RAEUME.kettle2={...RAEUME.kettle,wie:'kettle',zeilen:[],keilW:0,kraft:[1.1,.5,.4,.5],saum:null,saumH:null};
 const EINFACH=matchMedia('(prefers-reduced-motion:reduce)');
 const Halle=(()=>{
   const cv=document.getElementById('halle'), W=document.documentElement;
@@ -680,7 +696,11 @@ const Halle=(()=>{
     for(const k in werte){ const u=pr.u[k]; if(!u) continue; const v=werte[k];
       if(u.t===gl.SAMPLER_2D||u.t===gl.SAMPLER_3D){ gl.activeTexture(gl.TEXTURE0+e); gl.bindTexture(u.t===gl.SAMPLER_3D?gl.TEXTURE_3D:gl.TEXTURE_2D,v||leer); gl.uniform1i(u.o,e++); }
       else if(u.t===gl.INT) gl.uniform1i(u.o,v); else gl[F[GR[u.t]]](u.o,Array.isArray(v)||ArrayBuffer.isView(v)?v:[v]); } }
-  function male(z,b,h){ gl.bindFramebuffer(gl.FRAMEBUFFER,z?z.f:null); gl.viewport(0,0,z?z.b:b,z?z.h:h); gl.drawArrays(gl.TRIANGLES,0,3); }
+  // sch: der Streifen des Schirms [oben,unten], in dem der Raum steht. Zwei Räume
+  // liegen beim Scrollen übereinander wie zwei Stockwerke; jeder malt nur seinen.
+  let sch=null;
+  function male(z,b,h){ gl.bindFramebuffer(gl.FRAMEBUFFER,z?z.f:null); if(z){ b=z.b; h=z.h; } gl.viewport(0,0,b,h); if(sch){ const r=z?2:0, u=Math.max(0,Math.round(h*(1-sch[1]))-r); gl.enable(gl.SCISSOR_TEST); gl.scissor(0,u,b,Math.max(1,Math.min(h,Math.round(h*(1-sch[0]))+r)-u)); } gl.drawArrays(gl.TRIANGLES,0,3); if(sch) gl.disable(gl.SCISSOR_TEST); }
+  function leeren(z){ gl.bindFramebuffer(gl.FRAMEBUFFER,z?z.f:null); if(z) gl.clearColor(0,0,0,.05); else gl.clearColor(4/255,7/255,13/255,1); gl.clear(gl.COLOR_BUFFER_BIT); }
   function flaeche(n,b,h){ let z=ziel[n]; b=Math.max(4,Math.round(b)); h=Math.max(4,Math.round(h)); if(z&&z.b===b&&z.h===h) return z;
     if(z){ gl.deleteTexture(z.t); gl.deleteFramebuffer(z.f); }
     const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,b,h,0,gl.RGBA,gl.HALF_FLOAT,null);
@@ -736,16 +756,20 @@ const Halle=(()=>{
     R.zeilen=roh.map(r=>{ const px=B[0]+r.x*B[2], py=B[1]+r.y*B[2]; let z=parseFloat(r.z); if(r.z==='boden') z=R.f*R.boden/Math.max(py-R.vh,8); else if(R.boden) z=Math.min(z,R.f*R.boden/Math.max(py-R.vh,1)); const m=z/R.f; return [(px-R.W/2)*m,(py-R.vh)*m,z,r.fs*B[2]*m]; }); }
   const flanken=(K,Q)=>{ const s=(a,b)=>a.map((v,i)=>v-b[i]), kr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], pu=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
     const m=[0,1,2].map(i=>(Q[0][i]+Q[1][i]+Q[2][i]+Q[3][i])/4); return Q.flatMap((a,i)=>{ let n=kr(s(a,K),s(Q[(i+1)%4],K)); const l=Math.hypot(...n)||1; n=n.map(v=>v/l); if(pu(n,s(m,K))<0) n=n.map(v=>-v); return n; }); };
-  /* Ein Bild. s: {bank:[4],warm:[4],keil,auf,hand:[x,y,z,w],kam:[3],zeit} */
-  function zeichne(R,s,nurDunst){
-    const B=bild(R); B[1]+=(s.kam[3]||0)*R.H; const fein=klein()?.95:1, b=cv.width*q*fein, h=cv.height*q*fein;
+  /* Ein Bild. s: {bank:[4],warm:[4],keil,auf,hand:[x,y,z,w],kam:[4],zeit}
+     g: {o,u: Streifen in CSS-Pixeln, ab: so weit steht die Bühne unter dem oberen
+     Rand, zug: so weit ist die Schrift gegen das Foto gewandert, naht: zwei Räume} */
+  function zeichne(R,s,g,nurDunst){
+    const B=bild(R); B[1]+=(s.kam[3]||0)*R.H-g.ab*B[2]; sch=g.o>0||g.u<cssH?[g.o/cssH,g.u/cssH]:null; const fein=klein()?.95:1, b=cv.width*q*fein, h=cv.height*q*fein;
     const K=cssB/cssH<.95&&R.keilH||R.keil, farbe=new Float32Array(12); for(let i=0;i<4;i++){ const w=s.warm[i], k=R.licht||[.30,.58,1]; farbe[i*3]=k[0]+(1-k[0])*w; farbe[i*3+1]=k[1]+(.63-k[1])*w; farbe[i*3+2]=k[2]+(.38-k[2])*w; }
     const ro=new Float32Array(128), rohre=cssB/cssH<.95&&R.rohreH||R.rohre; rohre.forEach((r,i)=>{ ro.set([r[0],r[1],r[2],s.bank[r[6]]*(r[7]||1)],i*8); ro.set([r[3],r[4],r[5],0],i*8+4); });
-    const ze=new Float32Array(16), at=new Float32Array(16); R.zeilen.forEach((z,i)=>{ ze.set(z,i*4); at.set(R.schrift.atlas[i],i*4); });
+    const ze=new Float32Array(16), at=new Float32Array(16); R.zeilen.forEach((z,i)=>{ ze.set([z[0],z[1]+g.zug*B[2]*z[2]/R.f,z[2],z[3]],i*4); at.set(R.schrift.atlas[i],i*4); });
+    const klemmt=v=>Math.min(1,Math.max(0,v)), saum=[...((cssB/cssH<.95?R.saumH:R.saum)||[1,0,0])]; saum[1]*=1-.45*klemmt(-g.zug/300);
     const u={uCssG:[cssB,cssH],uBild:B,uG:[R.W,R.H,R.f,R.vh],uKam:[s.kam[0],s.kam[1],s.kam[2],R.z0],uHalle:[R.boden||0,R.decke||-4],uBank:s.bank.map((v,i)=>v*R.kraft[i]),uMx:R.mx,uBankF:farbe,uBankP:R.bank.flat(),
       uRohr:ro,uRohre:rohre.length,uZeile:ze,uAtlas:at,uZeilen:R.zeilen.length,uDicke:R.dicke||.3,uKeil:[...K,s.keil*R.keilW],uFlanke:flanken(K,R.blende(s.auf,R.zeilen,K)),uHand:s.hand,uZeit:s.zeit,
-      uTon:R.ton,uFenster:R.fenster||[0,0,0,0],uVorzug:cssB/cssH<.95&&R.vorzugH||R.vorzug||1,uWeich:R.weich||.05,uSchrift:R.schriftlicht||1,uOben:R.oben||0,uWach:s.wach,uHintenK:(R.hg||0)*(R.hinten||1)*(s.bank[0]+s.bank[1]+s.bank[2]+s.bank[3])*.25,uStueck:R.stueck||[0,0,1,1],uSaum:(cssB/cssH<.95?R.saumH:R.saum)||[1,0,0],uCssG2:innerHeight,uStart:[R.zeilen.length?R.zeilen[R.zeilen.length-1][2]-(R.start||[0])[0]:0,...(R.start||[0,0,0]).slice(1),0],uDicht:R.dicht,uTonD:R.ton[0],uSchritte:klein()?18:28,uProben:klein()?9:14,uKorn:1,...R.tex,tSchrift:R.schrift&&R.schrift.t,tDunst:dunst};
+      uTon:R.ton,uGrund:R.grund||[.055,.12,.26],uWand:R.wand?1:0,uFenster:R.fenster||[0,0,0,0],uVorzug:cssB/cssH<.95&&R.vorzugH||R.vorzug||1,uWeich:R.weich||.05,uSchrift:R.schriftlicht||1,uOben:R.oben||0,uWach:s.wach,uHintenK:(R.hg||0)*(R.hinten||1)*(s.bank[0]+s.bank[1]+s.bank[2]+s.bank[3])*.25,uStueck:R.stueck||[0,0,1,1],uSaum:saum,uCssG2:innerHeight+g.ab,uRand:[g.o,150*klemmt(g.ab/40),g.u,150*klemmt((cssH-g.u)/40)],uStart:[R.zeilen.length?R.zeilen[R.zeilen.length-1][2]-(R.start||[0])[0]:0,...(R.start||[0,0,0]).slice(1),0],uDicht:R.dicht,uTonD:R.ton[0],uSchritte:klein()?18:28,uProben:klein()?9:14,uKorn:1,...R.tex,tSchrift:R.schrift&&R.schrift.t,tDunst:dunst};
     const zb=flaeche('bild',b,h), zd=flaeche('dunst',b/3,h/3), zg=flaeche('glatt',b/3,h/3), h1=flaeche('h1',b/4,h/4), h1b=flaeche('h1b',b/4,h/4), h2=flaeche('h2',b/16,h/16), h2b=flaeche('h2b',b/16,h/16);
+    if(g.naht) for(const z of [zb,zd,zg,h1,h1b,h2,h2b]) leeren(z);
     if(!nurDunst){ nimm(P.raum,u); male(zb); }
     nimm(P.dunst,{...u,tBild:zb.t}); male(zd); nimm(P.glatt,{uCssG:u.uCssG,tA:zd.t,tB:zb.t}); male(zg);
     if(!nurDunst){ const e={uCssG:u.uCssG}; nimm(P.hell,{...e,tA:zb.t,tB:zg.t,uR:[2,1]}); male(h1); nimm(P.weich,{...e,tA:h1.t,uR:[1,0]}); male(h1b); nimm(P.weich,{...e,tA:h1b.t,uR:[0,1]}); male(h1);
@@ -753,7 +777,7 @@ const Halle=(()=>{
     nimm(P.fertig,{...u,tBild:zb.t,tDampf:zg.t,tH1:h1.t,tH2:h2.t}); male(null,cv.width,cv.height);
   }
   grund();
-  return {gl,cv,laden,zeilen,bild,groesse,zeichne,fest:guete>0,get q(){return q},set q(v){q=v},
+  return {gl,cv,laden,leeren,zeilen,bild,groesse,zeichne,fest:guete>0,get q(){return q},set q(v){q=v},
     neu(){ grund(); for(const n in RAEUME){ const R=RAEUME[n]; if(R.bilder&&!R.wie){ hochladen(R); for(const m in RAEUME) if(RAEUME[m].wie===n) RAEUME[m].tex=R.tex; R.satz=null; R.schrift=null; } } }, get mass(){return [cssB,cssH]}};
 });
 /* ── Regie: wer leuchtet, wann, und wohin die Kamera geht ─────────────── */
@@ -770,76 +794,81 @@ function zuenden(t){ if(t<=0) return 0; if(t>=.4) return 1; let i=1; while(STOTT
 
 const Regie=(()=>{
   const abschnitte=[...document.querySelectorAll('[data-raum]')], maus={x:0,y:0,da:false};
-  const s={bank:[0,0,0,0],warm:[1,1,1,1],keil:0,auf:0,hand:[0,0,3,0],kam:[0,0,0,0],wach:0,zeit:3};
-  let raum=null, akt=null, an=0, erst=true, gewicht=[1,1,1,1], gw=[1,1,1,1], hv=[0,0,0], sway=[0,0], tempo=1, wachBis=0, laeuft=0, vor=0, letzte='', dauern=[], fokus=-1, kx=null, bereit=false;
-  const reduziert=()=>EINFACH.matches;
-  /* Der nächste Raum gilt, sobald sein Abschnitt unten hereinkommt: dann gehen
-     hier die Lichter aus. An gehen sie dort erst, wenn die Bühne fast steht —
-     dazwischen glimmt nur die hinterste Bank, und der Text zieht durchs Dunkel. */
-  function lage(){ const h=innerHeight; let a=abschnitte[0]; for(const e of abschnitte) if(e.getBoundingClientRect().top<h*.90) a=e; return a; }
-  const fuss=$('footer'), da=e=>{ const h=innerHeight, t=e.getBoundingClientRect().top; return t<h*(e.classList.contains('raum')?.36:.66)&&!(e===abschnitte[abschnitte.length-1]&&fuss.getBoundingClientRect().top<h*.62); };
-  const fortschritt=e=>{ const r=e.getBoundingClientRect(), w=r.height-innerHeight; return w>40?klemm(-r.top/w):klemm((innerHeight-r.top)/(innerHeight+r.height)); };
+  let laeuft=0, vor=0, wachBis=0, zeit=3, tempo=1, sway=[0,0], fokus=-1, kx=null, bereit=false, letzte='', dauern=[], tag=0;
+  const reduziert=()=>EINFACH.matches, stufe=(a,b,v)=>weich(klemm((v-a)/(b-a)));
+  const neu=()=>({bank:[0,0,0,0],warm:[1,1,1,1],keil:0,auf:0,hand:null,hv:[0,0,0],kam:null,wach:0,gw:null,an:0,bilder:0});
+  /* Räume liegen untereinander wie Stockwerke: jeder Abschnitt gehört einem Raum,
+     und seine Schrift steht in ihm, wo das Blatt sie hinsetzt. ab folgt der
+     klebenden Bühne: erst fährt der Raum herein, dann steht er, dann hinaus. */
+  function lage(){ const h=innerHeight, H=halle.mass[1], l=[]; for(const e of abschnitte){ const r=e.getBoundingClientRect(); if(r.bottom<=1||r.top>=H-1) continue;
+      const ab=r.top>0?r.top:Math.min(0,r.bottom-h), g=e.querySelector('.buehne,.schild'), n=e.dataset.raum, w=r.height-h;
+      l.push({e,n,R:RAEUME[n],o:Math.max(0,r.top),u:Math.min(H,r.bottom),ab,zug:g?g.getBoundingClientRect().top-ab:0,sicht:(Math.min(r.bottom,h)-Math.max(r.top,0))/Math.min(h,r.height),p:w>40?klemm(-r.top/w):klemm((h-r.top)/(h+r.height))}); }
+    for(const x of l) x.naht=l.length>1; return l; }
   function tiefeAn(R,px,py){ if(!R.cpu){ const c=document.createElement('canvas'); c.width=128; c.height=72; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(R.bilder[1],0,0,R.W,R.H,0,0,128,72); R.cpu=x.getImageData(0,0,128,72).data; }
     const i=klemm(Math.floor(px/R.W*128),0,127), j=klemm(Math.floor(py/R.H*72),0,71), e=R.cpu[(j*128+i)*4]/255; let w=e*e*R.wm; if(py>R.H&&R.boden) w=(py-R.vh)/(R.f*R.boden); return 1/Math.max(w,.05); }
-  function handZiel(R,p){ const B=halle.bild(R), [b,h]=halle.mass; let px,py; if(maus.da){ px=B[0]+maus.x*B[2]; py=B[1]+maus.y*B[2]; } else { px=R.hand[0]*R.W+(p-.5)*R.W*.10; py=R.hand[1]*R.H; }
-    const zs=maus.da?Math.min(tiefeAn(R,px,py),R.handMax||9):R.hand[2]; const z=Math.max(zs-klemm(zs*.32,.12,1.7),.35), m=z/R.f; return [(px-R.W/2)*m,(py-R.vh)*m-.05*zs,z]; }
-  function lade(e){ const n=e.dataset.raum; return halle.laden(n).then(R=>{ if(e.classList.contains('raum')&&(!R.fuer||R.fuer===e)){ R.fuer=e; halle.zeilen(R,e.querySelector('.buehne')); } else if(!R.zeilen) R.zeilen=[]; return R; }); }
-  const ist=[0,0,0,0], GLIMM=[.34,.12,.08,.05]; let kIst=0, glimm=0, brennt=false;
-  function schalte(jetzt,soll,dt){ let ruhig=true; if(soll&&!brennt){ brennt=true; an=jetzt; } else if(!soll&&brennt){ brennt=false; erst=false; }
-    const t0=(jetzt-an)/1000, V=erst?[.12,.60,1.0,1.34]:[0,.12,.24,.36], KV=erst?1.72:.46, KD=erst?.95:.62, R0=reduziert();
-    glimm=R0||erst?0:glimm+((raum===akt.dataset.raum?1:0)-glimm)*(1-Math.exp(-dt*6));
-    for(let i=0;i<4;i++){ const t=t0-V[i]; ist[i]=R0?+soll:brennt?Math.max(zuenden(t),t>.4?1:0):ist[i]*Math.exp(-dt*(9+i*4)); s.warm[i]=R0?0:brennt?Math.exp(-Math.max(t,0)*2.6):s.warm[i]*Math.exp(-dt*3);
-      gw[i]=R0?gewicht[i]:gw[i]+(gewicht[i]-gw[i])*(1-Math.exp(-dt*13)); const v=Math.max(ist[i],glimm*GLIMM[i]*(RAEUME[raum].glimm??1))*gw[i]; if(Math.abs(v-s.bank[i])>.0015||s.warm[i]>.02) ruhig=false; s.bank[i]=v; }
-    const wz=R0?+soll:brennt?.45+.55*Math.max(...ist):erst?.4:.12; s.wach=R0?wz:s.wach+(wz-s.wach)*(1-Math.exp(-dt*7)); if(Math.abs(wz-s.wach)>.01) ruhig=false;
-    const t=t0-KV; if(brennt){ s.auf=R0?1:weich(klemm(t/KD))**1.4; kIst=R0?1:klemm(t/.07)*(1+.9*Math.exp(-Math.max(t,0)*4)); if(t<KD+.8&&!R0) ruhig=false; } else kIst*=R0?0:Math.exp(-dt*16); if(Math.abs(kIst-s.keil)>.002) ruhig=false; s.keil=kIst;
-    if(!bereit&&(t>KD+.25||R0)){ bereit=true; WURZEL.dataset.bereit=''; } return ruhig; }
-  function bild(jetzt){ laeuft=0; if(!halle||document.hidden||halle.gl.isContextLost()) return; const roh=(jetzt-vor)/1000, dt=klemm(roh,.001,.1); vor=jetzt;
-    const e=lage(), n=e.dataset.raum; akt=e;
-    if(n!==raum){ wachBis=Math.max(wachBis,jetzt+500); const N=RAEUME[n]; if(!(N.tex&&N.zeilen)) lade(e).then(()=>wach(400),()=>{});
-      else if(raum===null||reduziert()||Math.max(...s.bank)<.03){ raum=n; brennt=false; ist.fill(0); glimm=0; hv=[0,0,0]; kx=null; letzte=''; s.hand=[...handZiel(N,.5),0]; gewicht=n==='ringe'?tagGewicht():[1,1,1,1]; gw=[...gewicht]; s.kam=[0,0,0,0]; N.gesehen=false; WURZEL.classList.add('gl'); } }
-    if(raum===null){ anwerfen(); return; } const Z=RAEUME[raum]; if(n===raum) Z.p=fortschritt(e); const p=Z.p??.5;
-    if(raum==='reihe') coachlicht(p,dt);
-    let ruhig=schalte(jetzt,n===raum&&da(e),dt);
-    // Kamera: Fahrt aus dem Scrollstand, dazu ein träger halber Schritt zur Seite
-    const F=reduziert()?[0,0,0]:Z.fahrt(p), [b,h]=halle.mass, sw=reduziert()||!maus.da?[0,0]:[(maus.x/b-.5),(maus.y/h-.5)], m=Z.schwenk??Z.z0*.035;
-    for(let i=0;i<2;i++) sway[i]+=(sw[i]-sway[i])*(1-Math.exp(-dt*2.2));
-    const ziel=[F[0]+sway[0]*m*2,F[1]+sway[1]*m,F[2],F[3]||0]; let weg=0; for(let i=0;i<4;i++){ const v=ziel[i]-s.kam[i]; s.kam[i]=reduziert()||!Z.gesehen?ziel[i]:s.kam[i]+v*(1-Math.exp(-dt*6)); weg+=Math.abs(v); } Z.gesehen=true;
-    // Handlampe an einer Feder: sie hat Gewicht
-    const H=handZiel(Z,p); for(let i=0;i<3;i++){ const w=5.2; if(reduziert()){ s.hand[i]=H[i]; continue; } hv[i]+=((H[i]-s.hand[i])*w*w-2*w*hv[i])*dt; s.hand[i]+=hv[i]*dt; weg+=Math.abs(H[i]-s.hand[i])*.5+Math.abs(hv[i])*.05; }
-    s.hand[3]=(Z.handW??Z.z0*.55)*s.bank.reduce((a,v,i)=>a+v/Math.max(gw[i],.01)*.25,0)*(raum==='reihe'?0:1);
-    const voll=!ruhig||weg>.0016*Z.z0||letzte!==raum+halle.cv.width+'x'+halle.cv.height+Z.satz+halle.q+Z.stand; letzte=raum+halle.cv.width+'x'+halle.cv.height+Z.satz+halle.q+Z.stand;
+  function handZiel(x){ const R=x.R, B=halle.bild(R), da=maus.da&&maus.y>=x.o&&maus.y<x.u; let px,py; if(da){ px=B[0]+maus.x*B[2]; py=B[1]+(maus.y-x.ab)*B[2]; } else { px=R.hand[0]*R.W+(x.p-.5)*R.W*.10; py=R.hand[1]*R.H; }
+    const zs=da?Math.min(tiefeAn(R,px,py),R.handMax||9):R.hand[2]; const z=Math.max(zs-klemm(zs*.32,.12,1.7),.35), m=z/R.f; return [(px-R.W/2)*m,(py-R.vh)*m-.05*zs,z]; }
+  function lade(e){ return halle.laden(e.dataset.raum).then(R=>{ const g=e.querySelector('.buehne,.schild'); R.fuer=e; if(g) halle.zeilen(R,g); else R.zeilen=[]; return R; }); }
+  const GLIMM=[.42,.20,.14,.10];
+  /* Licht eines Raums. Gezündet wird einmal, wenn er zu einem Drittel da ist;
+     danach folgt die Helligkeit nur noch dem, was von ihm zu sehen ist. */
+  function licht(x,jetzt,dt){ const {R,sicht}=x, s=R.s, R0=reduziert(); let ruhig=true; s.bilder++;
+    if(!s.an&&s.bilder>1&&(sicht>.30||R0)){ s.an=jetzt; s.lang=x.n==='hero'&&!bereit; }
+    const t0=s.an?(jetzt-s.an)/1000:-1, V=s.lang?[.12,.60,1.0,1.34]:[0,.12,.24,.36], KV=s.lang?1.72:.40, KD=s.lang?.95:.6, L=.34+.66*stufe(.12,.6,sicht), G=x.n==='ringe'?tagGewicht():x.n==='reihe'?coachlicht(x.p,dt):EINS;
+    if(!s.gw) s.gw=[...G]; let hell=0;
+    for(let i=0;i<4;i++){ const t=t0-V[i], ist=R0?1:t>0?zuenden(t):0; hell=Math.max(hell,ist); s.warm[i]=(R0||t<=0?0:Math.exp(-t*2.6))+(x.n==='reihe'?.30*klemm((s.gw?s.gw[i]:1)-1,0,.25)*4:0); s.gw[i]=R0?G[i]:s.gw[i]+(G[i]-s.gw[i])*(1-Math.exp(-dt*13)); if(Math.abs(G[i]-s.gw[i])>.004) ruhig=false;
+      s.bank[i]=Math.max(ist*L,s.lang?0:GLIMM[i]*(R.glimm??1))*s.gw[i]; }
+    s.wach=R0?1:.42+.58*hell*L; const t=t0-KV; s.auf=R0?1:weich(klemm(t/KD))**1.4; s.keil=(R0?1:klemm(t/.07)*(1+.9*Math.exp(-Math.max(t,0)*4)))*L;
+    if(!R0&&s.an&&t0<KV+KD+.9) ruhig=false; if(!R0&&!s.an&&sicht>.30) ruhig=false;
+    if(!bereit&&(R0||t>KD+.25)){ bereit=true; WURZEL.dataset.bereit=''; } return ruhig; }
+  const EINS=[1,1,1,1], tagGewicht=()=>[0,1,2,3].map(i=>.30+.95*Math.exp(-((i-tag/6*3)**2)*1.1));
+  function bild(jetzt){ laeuft=0; if(!halle||document.hidden||halle.gl.isContextLost()) return; const roh=(jetzt-vor)/1000, dt=klemm(roh,.001,.3), R0=reduziert(); vor=jetzt;
+    const l=lage(), da=l.filter(x=>{ if(x.R.tex&&x.R.zeilen) return true; lade(x.e).then(()=>wach(400),()=>{}); return false; }), [b,h]=halle.mass; let ruhig=true, weg=0, key=halle.cv.width+'x'+halle.cv.height+'|'+halle.q;
+    const sw=R0||!maus.da?[0,0]:[maus.x/b-.5,maus.y/h-.5]; for(let i=0;i<2;i++){ const v=sw[i]-sway[i]; sway[i]+=v*(1-Math.exp(-dt*2.2)); weg+=Math.abs(v)*.1; }
+    for(const x of da){ const R=x.R, s=R.s||(R.s=neu()); if(!licht(x,jetzt,dt)) ruhig=false;
+      // Kamera: Fahrt aus dem Scrollstand, dazu ein träger halber Schritt zur Seite
+      const F=R0?EINS.map(()=>0):R.fahrt(x.p), m=R.schwenk??R.z0*.035, ziel=[F[0]+sway[0]*m*2,F[1]+sway[1]*m,F[2],F[3]||0]; if(!s.kam) s.kam=[...ziel];
+      for(let i=0;i<4;i++){ const v=ziel[i]-s.kam[i]; s.kam[i]+=v*(R0?1:1-Math.exp(-dt*6)); weg+=Math.abs(v)/R.z0; }
+      // Handlampe an einer Feder: sie hat Gewicht
+      const H=handZiel(x); if(!s.hand||R0) s.hand=[...H,0]; const n=Math.ceil(dt/.035), k=dt/n; for(let j=0;j<n;j++) for(let i=0;i<3;i++){ s.hv[i]+=((H[i]-s.hand[i])*27-10.4*s.hv[i])*k; s.hand[i]+=s.hv[i]*k; } for(let i=0;i<3;i++) weg+=(Math.abs(H[i]-s.hand[i])*.5+Math.abs(s.hv[i])*.05)/R.z0;
+      s.hand[3]=x.n==='reihe'?0:(R.handW??R.z0*.55)*s.bank.reduce((a,v,i)=>a+v/Math.max(s.gw[i],.01)*.25,0);
+      key+='|'+x.n+[x.o,x.u,x.ab,x.zug,x.sicht*99].map(v=>Math.round(v*4))+R.satz+(R.stand||''); }
+    const voll=!ruhig||weg>.0016||key!==letzte; letzte=key;
     // der Dunst zieht nur, solange jemand da ist; dann kommt er zur Ruhe und die Schleife mit ihm
-    const munter=!reduziert()&&(jetzt<wachBis||voll); tempo+=((munter?1:0)-tempo)*(1-Math.exp(-dt*1.2)); s.zeit+=dt*tempo;
-    if(voll||tempo>.03){ halle.zeichne(Z,s,!voll); if(voll&&roh<.25) regler(roh); }
-    if(munter||tempo>.03||n!==raum) anwerfen(); }
+    const munter=!R0&&(jetzt<wachBis||voll); tempo+=((munter?1:0)-tempo)*(1-Math.exp(-dt*1.2)); zeit+=Math.min(dt,.1)*tempo;
+    if(da.length&&(voll||tempo>.03&&l.length===1)){ // an einer Naht gibt es kein Bild, auf das sich nur der Dunst legen liesse
+      if(l.length>1||da.length<l.length||l[l.length-1].u<h) halle.leeren(); for(const x of da){ x.R.s.zeit=zeit; halle.zeichne(x.R,x.R.s,x,!voll); x.e.classList.add('da'); } WURZEL.classList.add('gl'); if(voll&&roh<.25) regler(roh); }
+    if(munter||tempo>.03) anwerfen(); }
   function regler(dt){ if(halle.fest) return; dauern.push(dt); if(dauern.length<24) return; dauern.sort((a,b)=>a-b); const m=dauern[14]; dauern=[]; if(m>.021&&halle.q>.42) halle.q=Math.max(.42,halle.q*klemm(.0165/m,.6,.92)); else if(m<.0105&&halle.q<1) halle.q=Math.min(1,halle.q*1.08); }
   // Wirft ein Treiber mitten im Bild, bleibt die Seite als Standbild lesbar
   const aufgeben=e=>{ console.info('Halle bleibt Foto:',e.message); halle=null; WURZEL.classList.remove('gl'); WURZEL.classList.add('ohnegl'); WURZEL.dataset.bereit=''; };
   const anwerfen=()=>{ if(!laeuft) laeuft=requestAnimationFrame(t=>{ try{ bild(t); }catch(e){ aufgeben(e); } }); };
   const wach=ms=>{ if(!halle) return; if(!laeuft) vor=performance.now(); wachBis=Math.max(wachBis,performance.now()+ms); anwerfen(); };
   /* Coaches: jeder hat seine eigene Lampe. Am Telefon wandert der Blick mit. */
-  function coachlicht(p,dt){ const hoch=halle.mass[0]<halle.mass[1]*.95, i=fokus>=0?fokus:hoch?klemm(Math.floor(p*4*.999),0,3):-1, R=RAEUME.reihe; gewicht=[0,1,2,3].map(k=>i<0?.8:k===i?1.18:hoch?.16:.30);
-    const X=[.149,.373,.624,.865]; if(hoch){ const z=X[Math.max(i,0)]; kx=kx===null||reduziert()?z:kx+(z-kx)*(1-Math.exp(-dt*4.5)); if(Math.abs(kx-R.hoch[1])>.0004){ R.hoch[1]=kx; R.stand=kx; } }
-    document.querySelectorAll('.name').forEach((e,k)=>{ const w=String(k===i); if(e.ariaPressed!==w) e.setAttribute('aria-pressed',w); }); }
-  document.querySelectorAll('.name').forEach((e,k)=>{ const li=e.parentNode; li.addEventListener('pointerenter',v=>{ if(v.pointerType==='mouse'){ fokus=k; wach(900); } }); li.addEventListener('pointerleave',v=>{ if(v.pointerType==='mouse'){ fokus=-1; wach(900); } });
+  const X=[.149,.373,.624,.865], namen=[...document.querySelectorAll('.name')];
+  function coachlicht(p,dt){ const hoch=halle.mass[0]<halle.mass[1]*.95, i=fokus>=0?fokus:hoch?klemm(Math.floor(p*4*.999),0,3):-1, R=RAEUME.reihe;
+    if(hoch){ const z=X[Math.max(i,0)]; kx=kx===null||reduziert()?z:kx+(z-kx)*(1-Math.exp(-dt*4.5)); if(Math.abs(kx-R.hoch[1])>.0004){ R.hoch[1]=kx; R.stand=kx.toFixed(4); } }
+    namen.forEach((e,k)=>{ const w=String(k===i); if(e.getAttribute('aria-pressed')!==w) e.setAttribute('aria-pressed',w); }); return [0,1,2,3].map(k=>i<0?1:k===i?1.25:hoch?.3:.42); }
+  namen.forEach((e,k)=>{ const li=e.parentNode; li.addEventListener('pointerenter',v=>{ if(v.pointerType==='mouse'){ fokus=k; wach(900); } }); li.addEventListener('pointerleave',v=>{ if(v.pointerType==='mouse'){ fokus=-1; wach(900); } });
     e.addEventListener('focus',()=>{ if(e.matches(':focus-visible')){ fokus=k; wach(900); } }); e.addEventListener('blur',()=>{ fokus=-1; wach(900); }); e.addEventListener('click',()=>{ fokus=k; wach(1200); if(!halle) document.querySelectorAll('.name').forEach((q,j)=>q.setAttribute('aria-pressed',j===k)); }); });
   /* Wochenplan: der gewählte Tag schiebt das Licht quer durch die Halle. */
-  let tag=0; const tagGewicht=()=>[0,1,2,3].map(i=>.16+1.1*Math.exp(-((i-tag/6*3)**2)*1.1));
-  const waehle=i=>{ tag=i; if(raum==='ringe'){ gewicht=tagGewicht(); wach(900); } };
+  const waehle=i=>{ tag=i; wach(900); };
+  const setzen=()=>{ for(const e of abschnitte){ const R=RAEUME[e.dataset.raum], g=e.querySelector('.buehne,.schild'); if(R.tex&&g) halle.zeilen(R,g); } };
   async function start(){ if(!halle) return; halle.groesse(); const weg=()=>{ WURZEL.classList.remove('gl'); WURZEL.classList.add('ohnegl'); WURZEL.dataset.bereit=''; };
-    halle.cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); WURZEL.classList.remove('gl'); }); halle.cv.addEventListener('webglcontextrestored',()=>{ try{ halle.neu(); for(const e of abschnitte) if(RAEUME[e.dataset.raum].fuer===e) halle.zeilen(RAEUME[e.dataset.raum],e.querySelector('.buehne')); letzte=''; WURZEL.classList.add('gl'); wach(500); }catch(_){ weg(); } });
-    try{ await document.fonts.load('80px "Arena Halle"','DIE150€'); await lade(lage()); }catch(e){ console.info('Halle bleibt Foto:',e.message); halle=null; weg(); return; }
+    halle.cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); WURZEL.classList.remove('gl'); }); halle.cv.addEventListener('webglcontextrestored',()=>{ try{ halle.neu(); setzen(); letzte=''; WURZEL.classList.add('gl'); wach(500); }catch(_){ weg(); } });
+    try{ await document.fonts.load('80px "Arena Halle"','DIE150€'); await Promise.all(lage().map(x=>lade(x.e))); }catch(e){ console.info('Halle bleibt Foto:',e.message); halle=null; weg(); return; }
     addEventListener('scroll',()=>{ wach(1600); fokus=fokus>=0&&halle.mass[0]<halle.mass[1]?-1:fokus; },{passive:true});
     addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; maus.x=e.clientX; maus.y=e.clientY; maus.da=true; wach(2600); },{passive:true});
     document.addEventListener('pointerleave',()=>{ maus.da=false; wach(1500); });
     const finger=e=>{ const t=e.touches[0]; if(t){ maus.x=t.clientX; maus.y=t.clientY; maus.da=true; wach(1800); } }; addEventListener('touchstart',finger,{passive:true}); addEventListener('touchmove',finger,{passive:true}); addEventListener('touchend',()=>{ maus.da=false; wach(1800); },{passive:true});
-    let br=innerWidth, r; addEventListener('resize',()=>{ clearTimeout(r); r=setTimeout(()=>{ const vorher=halle.mass.join(); halle.groesse(); if(halle.mass.join()!==vorher||br!==innerWidth){ br=innerWidth; for(const e of abschnitte){ const R=RAEUME[e.dataset.raum]; if(R.tex&&R.fuer===e) halle.zeilen(R,e.querySelector('.buehne')); } } wach(500); },120); });
+    let br=innerWidth, r; addEventListener('resize',()=>{ clearTimeout(r); r=setTimeout(()=>{ const vorher=halle.mass.join(); halle.groesse(); if(halle.mass.join()!==vorher||br!==innerWidth){ br=innerWidth; setzen(); } wach(500); },120); });
     document.addEventListener('visibilitychange',()=>wach(800));
     const io=new IntersectionObserver(l=>l.forEach(x=>{ if(x.isIntersecting){ io.unobserve(x.target); lade(x.target).then(()=>wach(300)).catch(()=>{}); } }),{rootMargin:'140% 0px'}); abschnitte.forEach(e=>io.observe(e));
     wach(5000); }
   return {start,wach,waehle};
 })();
-addEventListener('scroll',()=>WURZEL.classList.toggle('unten-los',scrollY>innerHeight*.35),{passive:true});
+/* Die Leiste geht beim Lesen aus dem Weg und kommt beim Zurückscrollen wieder. */
+{ let y=scrollY; addEventListener('scroll',()=>{ const d=scrollY-y; if(Math.abs(d)<4) return; y=scrollY; WURZEL.classList.toggle('unten-los',y>40); $('.oben').classList.toggle('weg',d>0&&y>90); },{passive:true}); }
 document.querySelectorAll('[data-leer]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 Regie.start();
 
