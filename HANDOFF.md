@@ -3,12 +3,12 @@
 Stand: 10. August 2026. Übergabe an eine neue Sitzung.
 
 > **Nachtrag, 25. Dezember 2026.** Dazugekommen ist die neunte Runde: neun Entwürfe, fünf
-> davon Fortsetzungen der engeren Auswahl, vier neu. Sie liegen auf dem Branch
-> `claude/bold-dijkstra-yhee84`, noch nicht auf `main`, und stehen im `README.md` unter
-> „Neunte Runde". An den Originalen wurde nichts geändert. Vorgesehen ist
-> `trojan.flashtea.dev` (Repo `flashtea-infra`, `apps/trojan.conf`); solange dort nicht
-> ausgerollt ist, zeigt GitHub Pages nur den Stand von `main`. Der Text unten ist der
-> Stand vom August.
+> davon Fortsetzungen der engeren Auswahl, vier neu. Sie stehen im
+> `README.md` unter „Neunte Runde", sind auf `main` und damit auf GitHub Pages zu sehen.
+> An den Originalen wurde nichts geändert. Vorgesehen ist zusätzlich
+> `trojan.flashtea.dev` (Repo `flashtea-infra`, `apps/trojan.conf`), dort noch nicht
+> ausgerollt; diese Seite zieht den Branch `claude/bold-dijkstra-yhee84`, nicht `main`.
+> Der Text unten ist der Stand vom August.
 
 ## Worum es geht
 
