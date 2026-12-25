@@ -8,6 +8,8 @@ Stand: 10. August 2026. Übergabe an eine neue Sitzung.
 > An den Originalen wurde nichts geändert. Vorgesehen ist zusätzlich
 > `trojan.flashtea.dev` (Repo `flashtea-infra`, `apps/trojan.conf`), dort noch nicht
 > ausgerollt; diese Seite zieht den Branch `claude/bold-dijkstra-yhee84`, nicht `main`.
+> Die neunte Runde wurde danach abgelehnt, nur `scheibe` bleibt vorerst. An ihre Stelle tritt
+> die zehnte Runde (`kurse`, `kante`, `wandbild`), siehe `README.md`.
 > Der Text unten ist der Stand vom August.
 
 ## Worum es geht

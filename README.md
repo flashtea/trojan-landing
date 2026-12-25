@@ -222,7 +222,34 @@ eigene Scrollhöhe — an ihrer Stelle zeigt sie den Himmel, den sie verdeckt. �
 Kante bleibt jetzt höchstens eine Stufe Unterschied, am Desktop wie am Telefon. Das Korn
 liegt dafür über der Leiste statt darunter.
 
+## Zehnte Runde — zurück zur Marke
+
+Die neunte Runde ist beim Auftraggeber durchgefallen: überladen, man erkannte nicht, worum
+es geht, und ein Teil lag neben der Marke. Drei neue Entwürfe sind die Antwort, `scheibe`
+bleibt vorerst.
+
+| Entwurf | Grund | Idee |
+|---|---|---|
+| [`kurse/`](kurse/) | Schwarz | Die Kurse als Hauptsache: großes Foto, ein Satz, nächster Termin |
+| [`kante/`](kante/) | Blau | Trojan-Blau und die Schräge des Logos (155 breit auf 265 hoch) |
+| [`wandbild/`](wandbild/) | Weiß | Das echte Wandbild der Halle als Titelbild, sonst nur Schwarzweiß |
+
+Regeln dieser Runde:
+
+1. Im ersten Bild steht in einfachen Worten, was es ist, wo es ist und was der Einstieg kostet.
+2. Nur Schwarz, Weiß und `#3971b7`. Fotos werden nicht eingefärbt oder abgedunkelt.
+3. Hinter und durch Text bewegt sich nichts. Eine kurze Bewegung beim Laden, kein gekapertes Scrollen.
+4. Fließtext ab 18 px, Nebentext ab 16 px (nur die Daten in der Tagesleiste am Handy: 14,5 px), Kontrast mindestens 4,9 : 1.
+
+Geprüft wurde auch blind: Unbeteiligte sahen nur den ersten Bildschirm und sollten sagen,
+worum es geht. Ein erster Stand von `wandbild` mit freigestellter Athletin und gemaltem
+Strich fiel dabei durch („aufgeklebt") und wurde durch das echte Wandbild ersetzt.
+
+Die größeren Fotos in `assets/zehn/` stammen von trojanperformance.at.
+
 ## Neunte Runde — neun, die weiter gehen
+
+**Zurückgelegt bis auf `scheibe`.** Die Seiten bleiben zum Vergleich erreichbar.
 
 Die fünf aus der engeren Auswahl, weitergebaut mit Tiefe, Material und Licht in Echtzeit,
 und vier neue. Die Originale stehen unverändert daneben. Alle neun sind nach dem Schnitt
@@ -276,7 +303,7 @@ python3 -m http.server 8099 --bind 127.0.0.1
 src/          Quellen mit Platzhaltern — hier wird editiert
 assets/       Fotos und Logo von trojanperformance.at, Vorschaubilder
 build.sh      Platzhalter -> Pfade, WebP-Zwillinge
-index.html    Übersicht: neunte Runde oben, fünf Entwürfe gross, siebzehn Studien
+index.html    Übersicht: zehnte Runde mit Scheibe oben, fünf Entwürfe gross, siebzehn Studien, neunte Runde unten
 ```
 
 `index.html` wird **nicht** von `build.sh` erzeugt und ist von Hand zu pflegen. Kommt ein

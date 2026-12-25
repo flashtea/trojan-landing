@@ -16,7 +16,7 @@
 :root{--blau:#3971b7;--tief:#1f4b84;--schwarz:#0d0f13;--weiss:#fff;--rand:clamp(20px,4.45vw,84px);--e:min(1vw,1.6svh)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{font:400 18px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}ul{list-style:none}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+img{display:block;max-width:100%;height:auto}ul{list-style:none}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
 h1,h2,.gross{font-weight:800;font-stretch:108%;line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
 h2{font-size:clamp(34px,4.6vw,76px)}h3{font-weight:750;font-size:20px;line-height:1.25}
 :focus-visible{outline:3px solid var(--ring,var(--blau));outline-offset:3px;border-radius:2px}
@@ -25,6 +25,7 @@ h2{font-size:clamp(34px,4.6vw,76px)}h3{font-weight:750;font-size:20px;line-heigh
 .knopf:hover{background:var(--tief)}
 .neben{display:inline-flex;align-items:center;min-height:56px;font-weight:650;text-underline-offset:6px;text-decoration-thickness:2px}
 .tun1{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.mobil{display:none}.links{display:flex;gap:28px}
 .leiste{position:fixed;z-index:20;inset:0 0 auto;height:72px;display:flex;align-items:center;gap:32px;padding:0 var(--rand)}
 .leiste .marke{margin-right:auto;display:flex;align-items:center;min-height:48px}.leiste .marke img{width:158px;height:auto}
 .leiste nav{display:flex;gap:28px}.leiste nav a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;font-size:17px}.leiste nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
@@ -50,6 +51,7 @@ dialog{margin:auto;width:min(560px,calc(100vw - 32px));border:0;padding:34px cla
 dialog h2{font-size:34px;margin-right:52px}dialog p{margin-top:14px}dialog .knopf{margin-top:26px}dialog .zu{position:absolute;right:14px;top:14px;width:48px;height:48px;font-size:30px;line-height:1;text-align:center}
 .unten a{text-underline-offset:4px;text-decoration-thickness:1px}.unten li a,.unten p a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:820px){
+  .mobil{display:inline-flex}
   .leiste{height:64px;gap:12px}.leiste nav{display:none}.leiste .marke img{width:132px}.leiste .knopf{min-height:44px;padding:0 16px;font-size:16px}
   .tage{display:block;margin-top:0}.tag{display:none}.tag.an{display:block}.tag h3{display:none}
   .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:26px 0 6px}.tabs button{min-height:62px;text-align:center;font-weight:700;font-size:17px;line-height:1.2;border-bottom:4px solid var(--linie)}.tabs small{display:block;font-weight:450;font-size:14.5px}.tabs [aria-pressed=true]{border-color:var(--hell,var(--blau))}
@@ -86,7 +88,7 @@ h1{font-size:min(5.72vw,13svh);white-space:nowrap}
 .unten{display:grid;grid-template-columns:1.4fr 1.2fr 1.2fr .8fr;gap:36px;padding:56px var(--rand) 70px;font-size:17px}.unten img{width:170px;height:auto;margin-bottom:16px}.unten h3{font-size:17px;margin-bottom:6px}
 @media(max-width:820px){
   .held{height:auto;min-height:0;padding-top:64px}.held .bild{flex:none;height:min(66vw,44svh)}.held .bild img{object-position:62% 60%}h1{font-size:clamp(32px,9.9vw,72px);white-space:normal}.kurse{padding-top:34px}.worte .zeile{display:block}.worte .tun1{flex-direction:column-reverse;align-items:flex-start;gap:4px;margin-top:20px}
-  .kurse ul{border:0}.kurse li,.kurse li.an{width:auto;padding:0 0 34px;border:0;background:none}.kurse li img{position:static;opacity:1;height:auto;aspect-ratio:1/.82;width:100%}.kurse li h3,.kurse li p{padding:0 var(--rand)}.kurse li h3{padding-top:18px}.kurse h3 button{cursor:default;font-size:clamp(32px,9.4vw,60px)}.kurse .mehr{padding-top:0}
+  .kurse ul{border:0}.kurse li,.kurse li.an{width:auto;padding:0 0 34px;border:0;background:none}.kurse li img{position:static;opacity:1;height:auto;aspect-ratio:1/.82;width:100%}.kurse li h3,.kurse li p{padding:0 var(--rand)}.kurse li h3{padding-top:18px}.kurse h3 button{cursor:default;min-height:44px;font-size:clamp(32px,9.4vw,60px)}.kurse .mehr{padding-top:0}
   .preis .oben,.probe,.unten{grid-template-columns:1fr}.preis .gross{font-size:33vw}.probe img{min-height:0;aspect-ratio:1/.72}
   .vier{grid-template-columns:1fr 1fr;gap:0 0}.vier li{padding-bottom:34px}.vier li:nth-child(odd) h3,.vier li:nth-child(odd) p{padding-left:var(--rand)}
 }
@@ -104,8 +106,8 @@ h1{font-size:min(5.72vw,13svh);white-space:nowrap}
   <div class="bild"><img src="../assets/zehn/gruppe.webp" width="1170" height="780" alt="Eine Gruppe im Kurs, alle in der Liegestützposition auf dem schwarzen Hallenboden" fetchpriority="high"></div>
   <div class="worte">
     <h1>Gruppentraining in Klagenfurt.</h1>
-    <div class="zeile"><p class="satz">Bei Trojan Performance trainierst du Kraft und Ausdauer. In jedem Kurs steht ein Coach, der deine Technik korrigiert.</p>
-    <div class="tun1"><a class="neben" href="#woche">Wochenplan ansehen</a><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen, 15&nbsp;€</a></div></div>
+    <div class="zeile"><p class="satz">Kraft und Ausdauer bei Trojan Performance. In jedem Kurs steht ein Coach, Vorkenntnisse brauchst du keine.</p>
+    <div class="tun1"><span class="links"><a class="neben" href="#woche">Wochenplan ansehen</a><a class="neben mobil" href="#preis">Preise</a></span><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen, 15&nbsp;€</a></div></div>
   </div>
 </section>
 <section class="kurse" id="kurse">
@@ -123,6 +125,7 @@ h1{font-size:min(5.72vw,13svh);white-space:nowrap}
   <div class="tabs" role="group" aria-label="Tag wählen"></div>
     <div class="tage" aria-live="polite"></div>
     <p class="fuss">Tipp einen Kurs an, dann steht dort, was dich erwartet.</p>
+    <noscript><style>.plan .fuss{display:none}</style><p>Der Wochenplan braucht JavaScript. Die Zeiten sagen wir dir gern am Telefon: <a href="tel:+4367682277302">+43 676 8227 7302</a></p></noscript>
 </section>
 <section class="leute" id="coaches">
   <h2>Vier Coaches. Zwei davon Brüder.</h2><p>Tipp sie an, sie können auch anders.</p>
