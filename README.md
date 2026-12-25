@@ -222,7 +222,33 @@ eigene Scrollhöhe — an ihrer Stelle zeigt sie den Himmel, den sie verdeckt. �
 Kante bleibt jetzt höchstens eine Stufe Unterschied, am Desktop wie am Telefon. Das Korn
 liegt dafür über der Leiste statt darunter.
 
+## Elfte Runde — Scheibe II
+
+Zur zehnten Runde hieß es: `kurse` und `kante` sind schwächer als die alten Entwürfe, `wandbild`
+ist brauchbar, `rotstift` bleibt der stärkere helle Entwurf. `scheibe` ist der einzige eigenständige,
+liegt aber weit weg von Trojan. [`scheibe-ii/`](scheibe-ii/) verbindet deshalb beides: die Idee von
+`scheibe`, die Marke und die Klarheit von `rotstift`.
+
+Die Regel dahinter: Die Scheibe hat in jedem Abschnitt eine Aufgabe, sonst fliegt sie raus.
+
+| Abschnitt | Aufgabe der Scheibe |
+|---|---|
+| Auftakt | Namensschild: Wortmarke und Monogramm als Relief |
+| Woche | rollt auf den gewählten Tag |
+| Preis | eine Scheibe ist eine Einheit pro Woche: 2×, 3× oder 6× ändert Stapel und Preis |
+| Coaches | steht hinter den vieren |
+| Probetraining | die Stange ist leer, dann geht die erste Scheibe drauf |
+
+- Nur Schwarz, Papierweiß und `#3971b7`. Die Regeln der zehnten Runde gelten weiter, bis auf eine:
+  Zwischen den Abschnitten fährt die Scheibe durchs Bild und verdeckt dabei kurz Text. Sobald ein
+  Abschnitt steht, liegt der Text frei.
+- Die 3D-Technik stammt aus `src/trojan-W-scheibe.src.html`, die Quelle ist eigenständig.
+- `assets/scheibe-ii/still-*.webp` sind Standbilder für reduzierte Bewegung, fehlendes WebGL und
+  fehlendes JavaScript. Wer Material, Licht oder `ring.webp` ändert, muss sie neu rendern.
+
 ## Zehnte Runde — zurück zur Marke
+
+**`kurse` und `kante` sind zurückgelegt.** Sie bleiben zum Vergleich erreichbar.
 
 Die neunte Runde ist beim Auftraggeber durchgefallen: überladen, man erkannte nicht, worum
 es geht, und ein Teil lag neben der Marke. Drei neue Entwürfe sind die Antwort, `scheibe`
@@ -303,7 +329,7 @@ python3 -m http.server 8099 --bind 127.0.0.1
 src/          Quellen mit Platzhaltern — hier wird editiert
 assets/       Fotos und Logo von trojanperformance.at, Vorschaubilder
 build.sh      Platzhalter -> Pfade, WebP-Zwillinge
-index.html    Übersicht: zehnte Runde mit Scheibe oben, fünf Entwürfe gross, siebzehn Studien, neunte Runde unten
+index.html    Übersicht: Scheibe II oben, dann Scheibe und Wandbild, fünf Entwürfe gross, siebzehn Studien, Zurückgelegtes unten
 ```
 
 `index.html` wird **nicht** von `build.sh` erzeugt und ist von Hand zu pflegen. Kommt ein

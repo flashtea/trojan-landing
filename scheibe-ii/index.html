@@ -29,7 +29,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;background:var(--papier)}
-body{font:500 18px/1.5 var(--text);color:var(--tinte);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{font:500 clamp(18px,1.12vw,23px)/1.5 var(--text);color:var(--tinte);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg,canvas{display:block}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -77,7 +77,7 @@ ul,ol{list-style:none;padding:0}
 
 /* ── Kopf ─ steht, solange ein Raum steht; beim Lesen weicht er, beim Zurückscrollen kommt er wieder ── */
 #kopf{position:fixed;left:0;right:0;top:0;z-index:15;display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1);align-items:center;gap:clamp(18px,2.4vw,40px);
-  padding:max(14px,env(safe-area-inset-top)) var(--rand) 0;color:#fff;font-weight:600;font-size:17px}
+  padding:max(14px,env(safe-area-inset-top)) var(--rand) 0;color:#fff;font-weight:600;font-size:.95em}
 #kopf .logo{display:flex;align-items:center;min-height:48px;margin-right:clamp(6px,1.4vw,26px)}
 #kopf .logo img{height:36px;width:auto;filter:brightness(0) invert(1)}
 #kopf nav{display:flex;gap:clamp(14px,2vw,34px)}          /* links beim Logo: rechts oben steht die Scheibe */
@@ -87,13 +87,14 @@ ul,ol{list-style:none;padding:0}
 :is(html:not([data-raum]),[data-raum="0"],[data-raum="3"]) #kopf{color:var(--tinte)}
 :is(html:not([data-raum]),[data-raum="0"],[data-raum="3"]) #kopf .logo img{filter:brightness(0)}
 html:not(.live) #kopf{position:absolute}
+:is(html:not([data-raum]),[data-raum="0"]) #kopf .knopf{visibility:hidden}          /* der grosse Knopf steht hier schon im Bild */
 [data-kopf=weg] #kopf:not(:focus-within){transform:translateY(-110%)}
 [data-kopf=fest] #kopf{background:var(--kopf-g);padding-bottom:12px}
 :is([data-raum="0"],[data-raum="3"]){--kopf-g:var(--papier)}:is([data-raum="1"],[data-raum="4"]){--kopf-g:var(--blau)}[data-raum="2"]{--kopf-g:var(--nacht)}
 
 /* Die rechte Kante des Knopfs hat die Schräge des Monogramms (155 auf 265). */
 .knopf{--kb:var(--blau);--kf:#fff;position:relative;z-index:0;display:inline-flex;align-items:center;min-height:62px;padding:0 54px 0 26px;white-space:nowrap;
-  color:var(--kf);text-decoration:none;font:400 18px/1 var(--schwer);letter-spacing:-.005em}
+  color:var(--kf);text-decoration:none;font:400 1em/1 var(--schwer);letter-spacing:-.005em}
 .knopf::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--kb);clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,0 100%);transition:background .2s}
 .knopf:hover{--kb:#000}
 .knopf:active::before{transform:scale(.98)}
@@ -115,7 +116,7 @@ html:not(.live) #kopf{position:absolute}
 .ansage .riese{font-size:min(8.3vw,14.6svh);width:auto}
 .ansage .riese span{display:block}
 .ansage .gross{margin-top:clamp(16px,3.2svh,34px);max-width:23em}
-.fakten{margin-top:clamp(16px,3.4svh,36px);max-width:560px;border-bottom:1px solid var(--tinte)}
+.fakten{margin-top:clamp(16px,3.4svh,36px);max-width:min(31em,42vw);border-bottom:1px solid var(--tinte)}
 .fakten div{display:grid;grid-template-columns:6.4em 1fr;border-top:1px solid var(--tinte);padding:clamp(5px,1.05svh,11px) 0}
 .fakten dt{font-weight:500}
 .fakten dd{margin:0;font-weight:700}
@@ -127,8 +128,8 @@ html:not(.live) #kopf{position:absolute}
 .woche .riese{font-size:min(5.8vw,11svh)}
 .woche .kopfzeile{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 50px}
 .woche .kopfzeile .riese{flex:none}
-.woche .kopfzeile p{flex:0 1 19em;padding-bottom:.4em}
-.spur{height:clamp(150px,31svh,380px)}
+.woche .kopfzeile div{flex:0 1 25em;padding-bottom:.5em}
+.spur{height:clamp(150px,29svh,360px)}
 .tabs{display:none}
 .plan{display:grid;grid-template-columns:repeat(7,1fr);min-height:330px}
 .tag{border-left:1px solid rgba(255,255,255,.5);display:flex;flex-direction:column}
@@ -136,14 +137,15 @@ html:not(.live) #kopf{position:absolute}
 .tag h3{background:#fff;color:#000;font:400 clamp(17px,1.45vw,24px)/1 var(--schwer);margin-left:-1px;padding:13px 12px 12px;white-space:nowrap;transition:background .25s,color .25s}
 .tag h3 small{font:600 16px/1 var(--text);margin-left:.45em}
 .tag.an h3{background:#000;color:#fff}
+.tag{transition:background .25s}.tag.an{background:rgba(6,20,42,.20)}
 .tag ul{flex:1}
 .tag .frei{padding:15px 12px;font-weight:500}
 .kurs{display:block;width:100%;text-align:left;padding:9px 10px 10px 12px;font:600 clamp(16px,1.22vw,20px)/1.2 var(--text);hyphens:auto;overflow-wrap:break-word}
 .kurs time{display:block;font:400 clamp(17px,1.35vw,22px)/1.2 var(--schwer);font-feature-settings:'tnum';margin-bottom:2px}
-.kurs:hover,.kurs:focus-visible{background:#000;color:#fff}
+.kurs:hover,.kurs:focus-visible{background:rgba(6,20,42,.42)}
+.kurs:hover span,.kurs:focus-visible span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .kurs:focus-visible{outline-offset:-3px}
 .tag li+li{border-top:1px solid rgba(255,255,255,.5)}
-.woche .hinweis{padding:18px 0 0;font-weight:500}
 
 /* ── So sieht das aus: eine echte Einheit ─────────────────────────────────── */
 .echt{position:relative;padding:clamp(56px,10svh,120px) var(--rand) clamp(70px,14svh,150px);display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4.4vw,80px);align-items:end}
@@ -156,7 +158,7 @@ html:not(.live) #kopf{position:absolute}
 .saal h2 .zahl{display:block;font-size:min(20vw,36svh);line-height:.84;letter-spacing:-.05em;white-space:nowrap}
 .saal h2 .satz{display:block;font:400 min(2.9vw,5.2svh)/1.12 var(--schwer);margin:.7em 0 0}
 .wahl{border:0;padding:0;margin-top:clamp(18px,4svh,42px);max-width:31em}
-.wahl legend{padding:0;font-weight:500;font-size:19px;max-width:23em}
+.wahl legend{padding:0;font-weight:500;font-size:1.05em;max-width:23em}
 .wahl .stufen{display:flex;margin-top:14px;gap:10px}
 .wahl label{position:relative;display:block}
 .wahl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -164,16 +166,16 @@ html:not(.live) #kopf{position:absolute}
 .wahl input:hover+span{background:#fff;color:#000}
 .wahl input:checked+span{background:var(--blau);border-color:var(--blau);color:#fff}
 .wahl input:focus-visible+span{outline:3px solid #fff;outline-offset:4px}
-.rechnung{margin-top:16px;max-width:30em}
+.rechnung{margin-top:16px;max-width:min(30em,38vw)}
 .mehr{margin-top:auto;padding-top:clamp(14px,3svh,34px)}
-.mehr summary{width:min(100%,31em);border-top:2px solid #fff;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;cursor:pointer;list-style:none;font-weight:700;font-size:19px}
+.mehr summary{width:min(100%,31em);border-top:2px solid #fff;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;cursor:pointer;list-style:none;font-weight:700;font-size:1.05em}
 .mehr summary::-webkit-details-marker{display:none}
 .mehr summary svg{flex:none;width:24px;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
 .mehr [open] summary svg{transform:rotate(135deg)}
 .mehr:has([open]){padding-bottom:12svh}
 .tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px clamp(28px,4vw,70px);padding:clamp(22px,5svh,48px) 0 30px}
 .tafel h3{font:400 21px/1.2 var(--schwer);padding-bottom:12px}
-.tafel table{width:100%;border-collapse:collapse;font-size:18px}
+.tafel table{width:100%;border-collapse:collapse;font-size:1em}
 .tafel td,.tafel th{padding:11px 10px 11px 0;border-top:1px solid rgba(255,255,255,.42);text-align:left;vertical-align:top;font-weight:500;font-feature-settings:'tnum'}
 .tafel th{font-weight:700}
 .tafel td:last-child{text-align:right;padding-right:0}
@@ -228,7 +230,7 @@ dialog .knopf{margin-top:26px}
 .stand-bild{position:absolute;pointer-events:none;user-select:none;height:auto;max-width:none;width:calc(var(--r)/var(--m,.44));left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
 .live .stand-bild{display:none}
 html:not(.live) .grund{overflow:clip}
-.r-auf .stand-bild{--r:45svh;--x:calc(100vw - 40svh);--y:51svh}
+.r-auf .stand-bild{--r:42.5svh;--x:calc(97.8vw - 42.5svh);--y:51svh}
 .r-woche .stand-bild{--r:14svh;--x:calc((var(--tag,0) + .5)*100%/7);--y:calc(100% - 14svh)}
 .r-preis .stand-bild{--m:.27;--r:25.5svh;--x:79vw;--y:67svh}
 .r-coach .stand-bild{--r:42svh;--x:50vw;--y:75svh}
@@ -244,18 +246,19 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:20em}
   body{font-size:17.5px}
   #kopf nav{display:none}
   #kopf .logo img{height:32px}
-  :is(html:not([data-raum]),[data-raum="0"]) #kopf .knopf{display:none}   /* der grosse Knopf steht hier schon im Bild */
   .knopf{min-height:58px;font-size:16.5px;padding:0 46px 0 20px}
   .ansage{padding-top:max(78px,10svh);padding-bottom:0}
   .ansage>*{width:auto}
   .ansage .riese{font-size:min(16.4vw,9.4svh)}
-  .ansage .gross{margin-top:16px;font-size:clamp(19px,5.3vw,23px)}
+  .ansage .gross{margin-top:16px;font-size:clamp(19px,5.3vw,32px)}
   .fakten{display:none}
   .ansage .taten{margin-top:20px;padding-top:0;gap:0 22px}
   .woche{padding-top:max(80px,11svh)}
-  .woche .riese{font-size:min(12.6vw,9svh)}
+  .woche .riese{font-size:min(12vw,9svh)}
   .woche .kopfzeile{display:block}
-  .woche .kopfzeile p{margin-top:12px;padding:0}
+  .woche .kopfzeile div{margin-top:12px;padding:0}
+  .woche .hinweis{display:none}          /* hier sagt es das Pluszeichen */
+  .tag.an{background:none}
   .spur{height:min(43vw,27svh)}
   .tabs{display:grid;grid-template-columns:repeat(7,1fr);margin:0 calc(var(--rand)*-1);background:#fff;color:#000}
   .tabs button{min-height:62px;font:400 18px/1.1 var(--schwer)}
@@ -266,7 +269,8 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:20em}
   .tag.an{display:block}
   .tag h3{background:none!important;color:inherit;padding:20px 0 8px;font-size:21px;margin:0}
   .tag .frei{padding:12px 0}
-  .kurs{display:grid;grid-template-columns:4em 1fr;align-items:baseline;padding:15px 0;font-size:20px;font-weight:600}
+  .kurs::after{content:'+';font:400 24px/1 var(--schwer)}
+  .kurs{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;padding:15px 0;font-size:20px;font-weight:600}
   .kurs time{font-size:20px;margin:0}
   .echt{display:block;padding-top:40px}
   .echt img{width:100vw;height:74vw}
@@ -279,7 +283,8 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:20em}
   .wahl .stufen{margin-top:10px}
   .wahl label{flex:1}
   .wahl label span{min-width:0;min-height:56px}
-  .rechnung{margin-top:12px;min-height:4.5em}
+  .rechnung{margin-top:12px;min-height:4.5em;max-width:30em}
+  .mehr{padding-top:max(150px,24svh)}          /* hier liegt die Stange */
   .mehr summary{width:auto;min-height:60px;font-size:18px}
   .grund-text{padding-top:max(80px,10svh)}
   .grund-text .riese{font-size:min(11.2vw,6.6svh);text-wrap:balance}
@@ -289,31 +294,27 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:20em}
   .r-woche .stand-bild{--r:min(19.5vw,12.2svh);--x:calc(22vw + var(--tag,0)*100%/9);--y:calc(100% - var(--r))}
   .r-coach .stand-bild{--r:61vw;--x:50vw;--y:55.5svh}
   .r-probe .stand-bild{--m:.27;--r:min(15.5svh,35vw);--x:60vw;--y:43svh}
-  html:not(.live) .reihe{margin-top:calc(var(--b)*-1.48)}
-  /* Telefon: Mannschaftsfoto in zwei Reihen. Dominiks Bild ist rechts angeschnitten, also steht er am Rand. */
-  .reihe{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:end}
-  .reihe{--b:min(37svh,79vw)}
-  .live .reihe{--b:min(calc(100cqh/1.48),79vw)}
+  /* Telefon: zwei Reihen, jede mit eigenem Boden. Die erste steht vor der Scheibe, die zweite auf Blau;
+     jeder Name steht unter seinem Kopf. */
+  .reihe{--b:min(30svh,58vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:end}
+  html:not(.live) .reihe{margin-top:calc(var(--b)*-1)}
+  .live .reihe{--b:min(50cqh,61vw)}
   .sockel{display:block;padding:20px var(--rand) 22px}
   .sockel p{font-size:21px}
   .sockel p+p{font-size:17px;line-height:1.4;margin-top:10px}
-  .reihe figure:nth-child(n){margin:0;display:flex;position:relative}
-  .reihe figure:first-child img{z-index:auto}
-  .reihe img{height:var(--b)}
-  .reihe figure:nth-child(1){justify-content:flex-start;margin-left:-3vw}
-  .reihe figure:nth-child(2){justify-content:flex-end;margin-right:-1px}
-  .reihe figure:nth-child(3){justify-content:flex-end;margin-top:calc(var(--b)*-.52);margin-right:-4vw}
-  .reihe figure:nth-child(4){justify-content:flex-start;margin-top:calc(var(--b)*-.52);margin-left:-4vw}
-  .reihe figcaption{font-size:20px;bottom:14px}
-  .reihe figure:nth-child(-n+2) img{-webkit-mask:linear-gradient(#000 82%,transparent 98%);mask:linear-gradient(#000 82%,transparent 98%)}
-  .reihe figure:nth-child(-n+2) figcaption{bottom:calc(var(--b)*.36)}
-  .reihe figure:nth-child(1) figcaption{text-align:left;left:calc(var(--rand) + 3vw)}
-  .reihe figure:nth-child(2) figcaption{text-align:right;right:var(--rand)}
+  .reihe figure:nth-child(n){margin:0;height:var(--b);display:flex;justify-content:center;align-items:flex-start;overflow-x:visible;overflow-y:clip}
+  .reihe figure:nth-child(n+3){background:var(--blau)}
+  .reihe figure:nth-child(2){justify-content:flex-end}          /* Dominiks Bild ist angeschnitten: der Schnitt liegt am Bildschirmrand */
+  .reihe img{height:calc(var(--b)*1.3);flex:none}
+  .reihe figcaption{text-align:left;bottom:0;font-size:clamp(15px,calc(var(--b)*.085),24px)}
+  .reihe figcaption span{display:inline-block;background:#000;padding:.42em .6em .38em}
   .probe{padding-top:max(82px,11svh)}
   .probe .riese{font-size:min(10vw,6.4svh)}
   .ff{grid-template-columns:1fr}
 }
-@media (max-width:380px){.knopf{padding:0 44px 0 18px;font-size:16px}.ansage .taten{gap:0 16px}}
+@media (max-width:380px){.knopf{padding:0 44px 0 18px;font-size:16px}.ansage .taten{gap:0 16px}
+  #kopf .logo img{height:28px}#kopf{gap:10px}.knopf.klein{padding:0 34px 0 14px;font-size:14.5px}.tabs small{font-size:13px;letter-spacing:-.02em}}
+@media (max-height:520px) and (min-aspect-ratio:4/5){.fakten{display:none}.ansage{min-height:0;padding-top:70px;padding-bottom:14px}.ansage .riese{font-size:14svh}.ansage .gross{max-width:19em;font-size:18px;margin-top:12px}.ansage .taten{padding-top:8px}.knopf{min-height:52px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -352,12 +353,11 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:20em}
   <div class="halt"><div class="blatt"><div class="grund"></div>
     <div class="woche">
       <div class="kopfzeile"><h2 class="riese" id="h-woche">Wann kannst du?</h2>
-        <p id="stand">Die nächsten sieben Tage, direkt aus dem Buchungssystem.</p></div>
+        <div><p id="stand">Die nächsten sieben Tage, direkt aus dem Buchungssystem.</p><p class="hinweis">Tipp einen Kurs an, dann steht dort, was dich erwartet.</p></div></div>
       <noscript><p class="gross">Den Plan für diese Woche sagen wir dir am Telefon: <a href="tel:+4367682277302">+43 676 8227 7302</a></p></noscript>
       <div class="spur" id="spur"><img class="stand-bild" src="../assets/scheibe-ii/still-auf.webp" alt="" width="1100" height="1100" loading="lazy"></div>
       <div class="tabs" id="tabs" role="group" aria-label="Tag wählen"></div>
       <ol class="plan" id="plan" aria-busy="true"></ol>
-      <p class="hinweis">Tipp einen Kurs an, dann steht dort, was dich erwartet.</p>
     </div>
     <div class="echt">
       <img src="../assets/zehn/gruppe.webp" alt="Eine Gruppe im Kurs, alle in der Liegestützposition auf dem schwarzen Hallenboden" width="1170" height="780" loading="lazy">
@@ -422,10 +422,10 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:20em}
   </div></div>
   <div class="vorn" id="vorn">
     <div class="reihe" id="reihe">
-      <figure><img src="../assets/frei/coachmike.webp" alt="Mike, Coach und Gründer" width="536" height="720" loading="lazy"><figcaption>Mike</figcaption></figure>
-      <figure><img src="../assets/frei/coachdominik.webp" alt="Dominik, Coach und Gründer" width="443" height="720" loading="lazy"><figcaption>Dominik</figcaption></figure>
-      <figure><img src="../assets/frei/coachdiego.webp" alt="Diego, Coach" width="537" height="720" loading="lazy"><figcaption>Diego</figcaption></figure>
-      <figure><img src="../assets/frei/coachbenni.webp" alt="Benni, Coach" width="480" height="720" loading="lazy"><figcaption>Benni</figcaption></figure>
+      <figure><img src="../assets/frei/coachmike.webp" alt="Mike, Coach und Gründer" width="536" height="720" loading="lazy"><figcaption><span>Mike</span></figcaption></figure>
+      <figure><img src="../assets/frei/coachdominik.webp" alt="Dominik, Coach und Gründer" width="443" height="720" loading="lazy"><figcaption><span>Dominik</span></figcaption></figure>
+      <figure><img src="../assets/frei/coachdiego.webp" alt="Diego, Coach" width="537" height="720" loading="lazy"><figcaption><span>Diego</span></figcaption></figure>
+      <figure><img src="../assets/frei/coachbenni.webp" alt="Benni, Coach" width="480" height="720" loading="lazy"><figcaption><span>Benni</span></figcaption></figure>
     </div>
     <div class="sockel" id="sockel">
       <p>Er steht mit dir auf der Fläche und korrigiert deine Technik.</p>
@@ -957,7 +957,7 @@ const TON=['#1d1a15','#06182f','#000000','#1d1a15','#06182f'].map(h=>[1,3,5].map
 const DICKE={schwarz:.27,blau:.17}, SEIDE=[1,1.5,2.6,1.2,2.1];
 const raeume=$$('.raum'), blaetter=$$('.blatt'), reihe=$('#reihe'), sockel=$('#sockel'), mess=el('div'); mess.style.cssText='position:absolute;visibility:hidden;width:1px;left:0;top:0';
 document.body.append(mess);
-let vw,sv,lv,hoch,zonen=[],anker=null,gelbLage,weissLage,gruenLage,spur={boden:.5,r:.13,x:[]},spurX=null,spurV=0,auf=[0,0,0,0,0,0],preisDa=false,zug=0,R=[],guete=1,dpr=1,rotBahn;
+let vw,sv,lv,hoch,zonen=[],anker=null,gelbLage,weissLage,gruenLage,spur={boden:.5,r:.13,x:[]},spurX=null,spurV=0,auf=[0,0,0,0,0,0],preisDa=false,probeDa=false,probeU=0,zug=0,R=[],guete=1,dpr=1,rotBahn;
 const festeGuete=+new URLSearchParams(location.search).get('guete')||0;
 function messen(){
   mess.style.height='100svh';sv=mess.offsetHeight;mess.style.height='100lvh';lv=mess.offsetHeight;vw=H.clientWidth;hoch=vw<700||vw/sv<.8;
@@ -972,7 +972,7 @@ function messen(){
   { const b1=blaetter[1].getBoundingClientRect(), sp=$('#spur').getBoundingClientRect(), h=sp.height/sv;
     const ziele=hoch?$$('#tabs button'):$$('.tag'); spur={boden:(sp.bottom-b1.top)/sv,r:h*.455,x:ziele.map((z,i)=>{const q=z.getBoundingClientRect(),r=sp.height*.455+6;return hoch?misch(r,vw-r,i/6):q.left+q.width/2})}; }
   { const pb=blaetter[2].getBoundingClientRect(), oben=(($(hoch?'.rechnung':'.satz').getBoundingClientRect().bottom)-pb.top)/sv, unten=($('.mehr').getBoundingClientRect().bottom-$('.mehr details').getBoundingClientRect().height-pb.top)/sv;
-    gelbLage=hoch?{y:(oben+unten)/2+.01,r:klemm((unten-oben)*.40,.09,Math.min(.2,vw/sv*.36))}:{y:.655,r:.265}; }
+    gelbLage=hoch?{y:(oben+unten)/2+.01,r:klemm((unten-oben)*.42,.06,Math.min(.2,vw/sv*.36))}:{y:.655,r:.265}; }
   const wh=$('#h-probe').getBoundingClientRect(), wf=$('.probe .fuss').getBoundingClientRect(), wb=blaetter[4].getBoundingClientRect(), frei=(wf.top-wh.bottom)/sv;
   weissLage=hoch?{y:(wh.bottom+wf.top)/2/sv-wb.top/sv-frei*.02,r:klemm(frei*.42,.09,Math.min(.17,vw/sv*.36))}:{y:.625,r:.275};
   dpr=Math.min(devicePixelRatio||1,hoch?1.5:1.75);
@@ -998,12 +998,13 @@ function bahn(k,t){
 function bahnRot(){
   const n=120,p=[]; let o;
   if(!hoch){
-    const r=.45,psi=.30,a=ort(vw-Math.max(.37*sv,vw*.235),.505,r);
+    /* nie über den Text. Passt die Scheibe daneben, steht sie ganz im Bild, sonst ist sie deutlich angeschnitten */
+    const text=$('.fakten').getBoundingClientRect().right||vw*.45, passt=(vw*.982-text-22)/sv/2.07, r=passt>.35?Math.min(.428,passt):Math.min(.45,(vw-text)/sv*.64), psi=.30, a=ort(Math.max(vw*.978-r*sv,text+22+r*sv*1.05),.51,r);
     const weg=s=>({x:a.x-Math.cos(psi)*s,y:a.y,z:Math.sin(psi)*s*.9,R:r,gier:psi});
     let s=1;while(s<9){o=schirm(weg(s));if(o.x+o.r*1.06<-.12*sv)break;s+=.05}
     for(let i=0;i<=n;i++)p.push(weg(s*i/n));
   }else{
-    const w=vw/sv, k=[[0,w*.5,1.02,Math.min(.44,w*.92)],[.30,w*.5+.34,.74,.66],[1,-1.02,.58,.90]];
+    const w=vw/sv, unterm=($('.ansage .taten').getBoundingClientRect().bottom-blaetter[0].getBoundingClientRect().top)/sv, r0=Math.min(.44,w*.80), k=[[0,w*.5,unterm+.028+r0,r0],[.30,w*.5+.34,.74,.66],[1,-1.02,.58,.90]];
     for(let i=0;i<=n;i++){const[x,y,r]=bahn(k,i/n);o=ort(x*sv,y,r,0);
       /* fester Körper, wandernde Kamera: näher statt grösser */
       const R0=.44,z=D-D*R0/r;p.push({...ort(x*sv,y,1,z),R:R0,gier:.2})}
@@ -1108,14 +1109,14 @@ function gruenRuhe(h){
 }
 function weissSzene(t,l){
   l=Math.max(l,0); const b=buehneLeer(4), gier=hoch?-.98:-1.02, o=ort(vw*(hoch?.64:.80),weissLage.y-l,weissLage.r,-.1);
-  const g=weich(.34,.80,t), zu=gleiten(.80,.93,t), klick=klemm((t-.93)/.045), stoss=Math.sin(klemm((t-.93)/.07)*Math.PI)*.006;
+  const v=Math.min(probeU,klemm((t-.6)/.36)), g=weich(.34,.97,t), aus=(hoch?1.05:1.3)*(1-gleiten(.24,.62,v)), zu=gleiten(.60,.88,v), klick=klemm((v-.88)/.08), stoss=Math.sin(klemm((v-.88)/.12)*Math.PI)*.006;
   o.x+=stoss*.6;
   const r=stange(b,o,gier,[['blau',null]]);
-  const platz=r.s-DICKE.blau/2-.012, e=r.an(platz);
-  if(g<1){ const w=Math.hypot(vw/sv,1)*.5*1.22, v=ort(vw/2,.5,Math.max(1.16,w),.5), d=1-(1-weich(0,.78,g))**1.5, vor=r.an(platz+1.15*(1-weich(.45,1,g))+(1-d)*2);
+  const platz=r.s-DICKE.blau/2-.012, e=r.an(platz+aus);
+  if(g<1){ const w=Math.hypot(vw/sv,1)*.5*1.22, v=ort(vw/2,.5,Math.max(1.16,w),.5), d=1-(1-weich(0,.78,g))**1.5, vor=r.an(platz+aus+(1-d)*2);
     const s=scheibe('blau',{x:misch(v.x,vor.x,d),y:misch(v.y,vor.y,d),z:misch(v.z,vor.z,d)},{gier:gier*weich(0,.7,g),roll:ANFANG-1.4+g*1.4}); s.R=Math.exp(misch(Math.log(v.R),Math.log(o.R),d)); b.o.push(s); }
   else b.o.push(scheibe('blau',e,{gier,roll:ANFANG+dreh.w}));
-  if(t>.79){
+  if(v>.60){
     const weg=(1-zu)*3.4, c=r.an(r.s+weg+.006); b.o.push({m:M.verschluss,art:2,farbe:[0,0,0],T:0,nabe:0,gier,nick:0,roll:0,...c});
     const h=r.an(r.s+weg+.13), w=klick<1?misch(1.35,0,klick*klick):0;   // Hebel: steht ab, schnappt an
     const a=achse(gier); b.o.push({m:M.hebel,art:2,farbe:[0,0,0],T:0,nabe:0,roll:0,x:h.x,y:h.y+.178*o.R,z:h.z,R:o.R,gier:gier,nick:-Math.PI/2+(Math.PI/2)*(1-w/1.35)*.98});
@@ -1230,8 +1231,8 @@ function takt(jetzt){
   for(let i=0,h=dt/4;i<4;i++){neig.vx+=((neig.zx-neig.x)*38-neig.vx*8)*h;neig.x+=neig.vx*h;neig.vy+=((neig.zy-neig.y)*38-neig.vy*8)*h;neig.y+=neig.vy*h}
   /* Schwung: läuft mit Lagerreibung aus */
   if(!griff){dreh.v*=Math.exp(-dt*.75);dreh.v-=Math.sign(dreh.v)*Math.min(Math.abs(dreh.v),dt*.22);dreh.w+=dreh.v*dt}
-  const unruhig=rollen(dt)+auflegen(dt);
-  const z=regie(S); zeichne(z); seite(z,S); preisDa=z.raum===2&&(z.p[2]>.93||z.p[2]>=1);
+  const unruhig=rollen(dt)+auflegen(dt)+ersteScheibe(dt);
+  const z=regie(S); zeichne(z); seite(z,S); preisDa=z.raum===2&&z.p[2]>.93; probeDa=z.p[4]>.96; if(!probeDa) probeU=Math.min(probeU,klemm((z.p[4]-.6)/.36));
   const still=!unruhig&&S===ziel&&Y===y&&(rast||finger)&&!start&&!griff&&Math.abs(dreh.v)<.002&&Math.abs(neig.zx-neig.x)+Math.abs(neig.zy-neig.y)+Math.abs(neig.vx)+Math.abs(neig.vy)<.002;
   ruhe=still?ruhe+1:0;
   if(!festeGuete&&!still&&dt<.2){ zeitSumme+=dt;zeitZahl++; if(zeitZahl>=24){const m=zeitSumme/zeitZahl;zeitSumme=zeitZahl=0;
@@ -1251,6 +1252,8 @@ function auflegen(dt){
     if(soll){ if(!i||auf[i-1]>.34) auf[i]=Math.min(1,auf[i]+dt/.72) } else if(i===5||auf[i+1]<.62) auf[i]=Math.max(0,auf[i]-dt/.5) }
   return n;
 }
+/* Probetraining: sobald der Raum steht, geht die Scheibe auf die leere Stange, dann der Verschluss */
+function ersteScheibe(dt){ if(!probeDa||probeU>=1) return 0; probeU=Math.min(1,probeU+dt/2.2); return 1; }
 function weck(){ if(!laeuft&&bereit&&!document.hidden){laeuft=true;ruhe=0;vorher=performance.now()-16;requestAnimationFrame(takt)} }
 addEventListener('scroll',()=>{zuletzt=performance.now();weck()},{passive:true});
 addEventListener('touchstart',()=>{finger=true},{passive:true});
@@ -1284,7 +1287,7 @@ document.documentElement.addEventListener('pointerleave',()=>{neig.zx=neig.zy=0;
 addEventListener('focusin',e=>{
   const r=e.target.closest?.('.raum'); if(!r||!e.target.matches(':focus-visible')) return;
   const i=raeume.indexOf(r),o=R[i],b=blaetter[i],y=e.target.getBoundingClientRect().top-b.getBoundingClientRect().top;
-  const z=o.T+o.vor+klemm(o.stand+y-sv*.45,i&&y<sv*.8?o.stand:0,1e6);
+  const z=o.T+o.vor+klemm(o.stand+y-sv*.45,i&&y<sv*.8?o.stand:0,o.stand+Math.max(o.h-lv,0));
   const jetzt=scrollY, von=o.T+o.vor-1, bis=o.T+o.vor+o.stand+o.h-lv+1, l=e.target.getBoundingClientRect();
   if(jetzt<von||jetzt>bis||l.top<70||l.bottom>sv) scrollTo({top:z,behavior:'instant'});
 });

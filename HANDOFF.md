@@ -10,6 +10,7 @@ Stand: 10. August 2026. Übergabe an eine neue Sitzung.
 > ausgerollt; diese Seite zieht den Branch `claude/bold-dijkstra-yhee84`, nicht `main`.
 > Die neunte Runde wurde danach abgelehnt, nur `scheibe` bleibt vorerst. An ihre Stelle tritt
 > die zehnte Runde (`kurse`, `kante`, `wandbild`), siehe `README.md`.
+> Auch davon blieb nur `wandbild`. Aktueller Vorschlag ist die elfte Runde: `scheibe-ii`.
 > Der Text unten ist der Stand vom August.
 
 ## Worum es geht

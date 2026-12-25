@@ -70,6 +70,9 @@ h1 span{color:var(--blue-hi)}
    voller Breite, also genau die Liste, die der Kontaktbogen vermeiden soll.
    Zwei Spalten sind dort schmal, aber sie bleiben ein Bogen. */
 @media(max-width:560px){.grid-studien{grid-template-columns:repeat(2,1fr)}}
+/* Die Empfehlung nimmt die ganze Breite: Bild links, Text rechts */
+@media(min-width:900px){.card.gross{grid-column:1/-1;flex-direction:row}.gross .shot{flex:0 0 62%;border-bottom:0;border-right:1px solid var(--line)}
+  .gross .body{justify-content:center}.gross .go{margin-top:0}.gross h3{font-size:clamp(28px,3.4vw,40px)}}
 .karg .body{padding:clamp(12px,1.4vw,16px);gap:5px}
 .karg h3{font-size:clamp(16px,1.7vw,19px)}
 .karg p{font-size:12.5px;line-height:1.45}
@@ -109,10 +112,10 @@ footer p+p{margin-top:10px}
 
 <header class="wrap">
   <img src="assets/logo.png" alt="Trojan Performance">
-  <h1>Neun Entwürfe<br>zur <span>Abstimmung.</span></h1>
+  <h1>Acht Entwürfe<br>zur <span>Abstimmung.</span></h1>
   <p class="lede">Jeder Entwurf ist eine vollständige, klickbare Startseite — am besten am
     Desktop und am Handy ansehen.</p>
-  <p class="lede">Zuoberst stehen vier neue, darunter die fünf aus der engeren Auswahl.
+  <p class="lede">Zuoberst steht der neue, danach zwei aus den letzten Runden und die fünf aus der engeren Auswahl.
     Ganz unten liegen die Studien und was wieder zurückgelegt wurde.</p>
   <p class="lede">Die Entwürfe hatten lange dieselbe Schwäche: reduziert war die Gestaltung,
     nie der Inhalt. Sie sahen karg aus und lasen sich dicht. Inzwischen ist bei allen
@@ -126,39 +129,21 @@ footer p+p{margin-top:10px}
 
 <section class="runde">
   <div class="rkopf">
-    <span class="mono">Zehnte Runde</span>
-    <h2>Vier, die nach Trojan aussehen</h2>
-    <p>Im ersten Bild steht, was es ist, wo es ist und was der Einstieg kostet. Jede der drei neuen
-      Seiten nimmt eine Farbe der Marke als Grund: Schwarz, Blau, Weiß. Scheibe ist aus der Runde davor geblieben.</p>
+    <span class="mono">Elfte Runde</span>
+    <h2>Eine neue und zwei, die geblieben sind</h2>
+    <p>Scheibe II ist neu. Darunter stehen Scheibe, aus der sie entstanden ist, und Wandbild. Rotstift, der stärkste
+      helle Entwurf, folgt in der engeren Auswahl.</p>
   </div>
   <div class="grid grid-auswahl">
 
-  <a class="card" href="kurse/">
-    <div class="shot"><picture><source type="image/webp" srcset="assets/prev-kurse.webp"><img src="assets/prev-kurse.jpg" alt="Vorschau Kurse" loading="lazy"></picture></div>
+  <a class="card gross" href="scheibe-ii/">
+    <div class="shot"><picture><source type="image/webp" srcset="assets/prev-scheibe-ii.webp"><img src="assets/prev-scheibe-ii.jpg" alt="Vorschau Scheibe II"></picture></div>
     <div class="body">
-      <span class="mono kicker">Neu · Schwarz</span>
-      <h3>Kurse</h3>
-      <p>Die Kurse als Hauptsache: großes Foto, ein Satz und der nächste Termin.</p>
-      <span class="go">Ansehen <i></i></span>
-    </div>
-  </a>
-
-  <a class="card" href="kante/">
-    <div class="shot"><picture><source type="image/webp" srcset="assets/prev-kante.webp"><img src="assets/prev-kante.jpg" alt="Vorschau Kante" loading="lazy"></picture></div>
-    <div class="body">
-      <span class="mono kicker">Neu · Blau</span>
-      <h3>Kante</h3>
-      <p>Trojan-Blau und die Schräge aus dem Logo. Links steht das Angebot, rechts macht der Coach vor.</p>
-      <span class="go">Ansehen <i></i></span>
-    </div>
-  </a>
-
-  <a class="card" href="wandbild/">
-    <div class="shot"><picture><source type="image/webp" srcset="assets/prev-wandbild.webp"><img src="assets/prev-wandbild.jpg" alt="Vorschau Wandbild" loading="lazy"></picture></div>
-    <div class="body">
-      <span class="mono kicker">Neu · Weiß</span>
-      <h3>Wandbild</h3>
-      <p>Das echte Wandbild der Halle als Titelbild. Beim Laden fließt das Blau hinein, alles andere bleibt Schwarzweiß.</p>
+      <span class="mono kicker">Neu · Empfehlung</span>
+      <h3>Scheibe II</h3>
+      <p>Die Idee von Scheibe in den Farben von Trojan, mit der Klarheit von Rotstift. Die Scheibe trägt das Logo
+        und hat in jedem Abschnitt eine Aufgabe: Sie rollt auf den gewählten Tag, und jede Scheibe auf der Stange
+        ist eine Einheit pro Woche.</p>
       <span class="go">Ansehen <i></i></span>
     </div>
   </a>
@@ -166,9 +151,19 @@ footer p+p{margin-top:10px}
   <a class="card" href="scheibe/">
     <div class="shot"><picture><source type="image/webp" srcset="assets/prev-scheibe.webp"><img src="assets/prev-scheibe.jpg" alt="Vorschau Scheibe" loading="lazy"></picture></div>
     <div class="body">
-      <span class="mono kicker">Aus der neunten Runde</span>
+      <span class="mono kicker">Neunte Runde · Ausgangspunkt</span>
       <h3>Scheibe</h3>
       <p>Hantelscheiben in Wettkampffarben, so groß wie der Raum. Rot, Blau, Gelb, Grün: jede Farbe ein Kapitel.</p>
+      <span class="go">Ansehen <i></i></span>
+    </div>
+  </a>
+
+  <a class="card" href="wandbild/">
+    <div class="shot"><picture><source type="image/webp" srcset="assets/prev-wandbild.webp"><img src="assets/prev-wandbild.jpg" alt="Vorschau Wandbild" loading="lazy"></picture></div>
+    <div class="body">
+      <span class="mono kicker">Zehnte Runde · Weiß</span>
+      <h3>Wandbild</h3>
+      <p>Das echte Wandbild der Halle als Titelbild. Beim Laden fließt das Blau hinein, alles andere bleibt Schwarzweiß.</p>
       <span class="go">Ansehen <i></i></span>
     </div>
   </a>
@@ -411,6 +406,35 @@ footer p+p{margin-top:10px}
       <span class="mono kicker">V</span>
       <h3>Abstand</h3>
       <p>Wie Leise, aber Blau an allen 23 Stellen von Rotstift</p>
+    </div>
+  </a>
+
+  </div>
+</section>
+
+<section class="runde">
+  <div class="rkopf">
+    <span class="mono">Zehnte Runde · zurückgelegt</span>
+    <h2>Zwei, die schwächer sind als die alten</h2>
+    <p>Klar und nah an der Marke, aber ohne eigene Idee. Sie liegen nur noch zum Vergleich hier.</p>
+  </div>
+  <div class="grid grid-studien">
+
+  <a class="card karg" href="kurse/">
+    <div class="shot"><picture><source type="image/webp" srcset="assets/prev-kurse.webp"><img src="assets/prev-kurse.jpg" alt="Vorschau Kurse" loading="lazy"></picture></div>
+    <div class="body">
+      <span class="mono kicker">Schwarz</span>
+      <h3>Kurse</h3>
+      <p>Die Kurse als Hauptsache: großes Foto, ein Satz und der nächste Termin.</p>
+    </div>
+  </a>
+
+  <a class="card karg" href="kante/">
+    <div class="shot"><picture><source type="image/webp" srcset="assets/prev-kante.webp"><img src="assets/prev-kante.jpg" alt="Vorschau Kante" loading="lazy"></picture></div>
+    <div class="body">
+      <span class="mono kicker">Blau</span>
+      <h3>Kante</h3>
+      <p>Trojan-Blau und die Schräge aus dem Logo. Links steht das Angebot, rechts macht der Coach vor.</p>
     </div>
   </a>
 
