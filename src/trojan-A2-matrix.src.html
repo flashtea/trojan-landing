@@ -58,7 +58,7 @@ h1 span,h2.druck span{display:block;width:max-content}
 .etikett{font-weight:650;font-stretch:80%;font-size:17px}
 
 /* ── Kopf ── */
-header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:clamp(24px,3vw,44px);padding:22px var(--rand) 0}
+header{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:clamp(24px,3vw,44px);padding:22px var(--rand) 0}
 .marke{display:flex;align-items:center;min-height:52px;margin-right:clamp(0px,2vw,30px)}
 .marke img{width:132px;height:auto;filter:brightness(0) invert(1)}
 header nav{display:flex;gap:clamp(18px,2.4vw,36px)}
@@ -83,10 +83,10 @@ h1{font-size:min(12.6vw,21.5svh,270px);margin:.10em 0 .14em -.035em}
 .woche ol{list-style:none}
 .tag h3{font-weight:700;font-size:20px;font-stretch:80%;line-height:1.1}
 .tag h3 span{font-weight:500;color:var(--leise);font-variant-numeric:tabular-nums}
-.kurs{flex-direction:column;align-items:stretch;justify-content:center;text-align:left;padding:0 0 0 12px;min-height:44px;font-size:17px;font-variant-numeric:tabular-nums}
+.kurs{flex-direction:column;align-items:stretch;justify-content:center;text-align:left;padding:0 0 0 12px;min-height:44px;font-size:18px;font-variant-numeric:tabular-nums}
 .kurs .auf{line-height:1.1}
 .kurs .zeit{display:block;font-weight:600;font-stretch:74%}
-.kurs b{display:block;font-size:19px;font-weight:780;font-stretch:66%;overflow-wrap:break-word;hyphens:auto}
+.kurs b{display:block;font-size:21px;font-weight:780;font-stretch:66%;overflow-wrap:break-word;hyphens:auto}
 .tag .leer{color:var(--leise);font-stretch:80%}
 .stunden{display:none}
 @media(min-width:1000px){
@@ -95,8 +95,8 @@ h1{font-size:min(12.6vw,21.5svh,270px);margin:.10em 0 .14em -.035em}
   .gesetzt .tag h3{height:58px;padding-left:12px}
   .gesetzt .tag h3 span{display:block;margin-top:3px;white-space:nowrap}
   .gesetzt .kurs{position:absolute;top:var(--y);left:var(--kx);width:var(--kw);height:var(--kh);padding-right:4px;overflow:hidden}
-  .gesetzt .kurs.eng{font-size:16px;padding-right:2px}
-  .gesetzt .kurs.eng b{font-size:17px;font-stretch:62%}
+  .gesetzt .kurs.eng{font-size:17px;padding-right:2px}
+  .gesetzt .kurs.eng b{font-size:18.5px;font-stretch:62%}
   .gesetzt .kurs.flach .auf{display:flex;gap:.5em}
   .gesetzt .tag .leer{position:absolute;top:70px;left:12px}
   .gesetzt .stunden{display:block;position:absolute;inset:0;list-style:none}
@@ -105,9 +105,9 @@ h1{font-size:min(12.6vw,21.5svh,270px);margin:.10em 0 .14em -.035em}
 @media(max-width:999px){
   .tag{padding-top:26px}
   .tag h3{margin-bottom:12px}
-  .slot{display:flex;gap:calc(var(--p)*2);margin-bottom:calc(var(--r)*2)}
-  .slot .kurs{flex:1 1 0;min-width:0;min-height:60px}
-  .slot:not(:has(.kurs+.kurs)) .auf{display:flex;gap:18px;align-items:baseline}
+  .slot{display:flex;flex-direction:column;gap:calc(var(--r)*2);margin-bottom:calc(var(--r)*2)}
+  .slot .kurs{min-height:60px}
+  .slot .auf{display:flex;gap:18px;align-items:baseline}
 }
 
 /* ── Auskunft: der Block wächst weiter aus der Wand ── */
@@ -161,15 +161,15 @@ dd{font-weight:700;text-align:right;white-space:nowrap} .breit{grid-column:1/-1}
 .namen b{font-size:23px;font-weight:720;display:block}
 
 /* ── Probetraining ── */
-.probe{min-height:min(100svh,900px);padding:clamp(90px,14vh,170px) var(--rand) clamp(70px,10vh,120px);display:flex;flex-direction:column;justify-content:flex-end}
-.probe h2{font-size:min(12.6vw,200px);margin:0 0 .2em -.035em}
+.probe{min-height:min(100svh,900px);padding:clamp(90px,14vh,170px) var(--rand) clamp(48px,7vh,84px);display:flex;flex-direction:column;justify-content:flex-end}
+.probe h2{font-size:min(11.2vw,180px);margin:0 0 .2em -.035em}
 .probe .lese{max-width:44ch;margin-bottom:34px;font-size:18px}
-.mono{position:absolute;right:var(--rand);top:12%;width:min(38vw,600px);aspect-ratio:148/123;background:url(__MONOA__) center/contain no-repeat;opacity:.13}
+.mono{position:absolute;right:var(--rand);bottom:clamp(110px,16vh,170px);width:min(31vw,500px);aspect-ratio:148/123;background:url(__MONOA__) center/contain no-repeat;opacity:.13}
 .gl .mono{opacity:1}
 .gl .mono{background:none}
 
 /* ── Fuss ── */
-footer{padding:46px var(--rand) 40px;display:flex;flex-wrap:wrap;gap:30px clamp(36px,5vw,90px);font-size:16px;font-stretch:80%}
+footer{padding:36px var(--rand) 28px;display:flex;flex-wrap:wrap;gap:30px clamp(36px,5vw,90px);font-size:16px;font-stretch:80%}
 footer address{font-style:normal}
 footer ul{list-style:none}
 footer ul a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
@@ -220,7 +220,7 @@ footer .recht{width:100%;display:flex;flex-wrap:wrap;gap:0 28px;align-items:cent
   .namen .taste{min-width:0;padding:0 16px;min-height:66px}
   .probe{min-height:0;padding-top:58vw;padding-bottom:36px}
   .probe h2{font-size:18.6vw;margin-bottom:.34em}
-  .mono{left:14vw;right:auto;top:14px;width:64vw}
+  .mono{left:14vw;right:auto;top:14px;bottom:auto;width:64vw}
   .taste.gross{min-height:66px;padding:0 20px;font-size:19px;flex:1 1 100%}
   footer{display:grid;gap:18px;padding-top:26px}
 }
@@ -486,7 +486,7 @@ void main(){
   // Ort im Bild: das Streiflicht fällt zum Fuss hin ab
   float feld=mix(1.,.10+1.25*pow(smoothstep(-.10,1.12,dot(vP.xy/uCv,vec2(.60,-.62))+.52),1.7),uFeld);
   feld=mix(feld,max(feld,.42),smoothstep(6.,20.,fZ.x));   // was vorsteht, reicht ins Licht
-  if(fM.z>.5&&ton<.5)feld=min(feld,.62);   // Tasten nie heller als ihre weisse Schrift verträgt
+  if(fM.z>.5&&ton<.5)feld=min(feld,.57);   // Tasten nie heller als ihre weisse Schrift verträgt
   if(vQ.w<.5){                             // ── Stiftkopf
     vec2 q=vQ.xy;float r=min(length(q),1.16);vec2 rq=q/max(length(q),.001);
     // uFein: 0 = Stift kleiner als acht Bildpunkte, 1 = gross genug für Fase und Riefen
@@ -716,7 +716,7 @@ function deckung(k,x,y,f=k.f){let s=0;const u=x*f|0,v=(y+k.p)*f|0;
 function schreiben(k,x,y,b,h,tiefe,ton,u,ab=.5){
   jeStift(x,y,b,h,(i,px,py,z)=>{const d=deckung(k,px-x,py-y)>ab;
     const H=d?tiefe:0,T=d?ton:GRUNDTON,w=Wand;
-    w.plan[i]=1;if(u&&w.zh[i]===H&&!w.rel[i])return;
+    w.plan[i]=d?1:0;if(u&&w.zh[i]===H&&!w.rel[i])return;
     ziel(i,z,H,T,0,welle(px,py,u));});
 }
 /* ── Darstellung ── */
@@ -1065,7 +1065,7 @@ function coachPraegen(n,u){const r=lage($('#koepfe'));
   mitKarte('coach-'+n,k=>{if(n===kopfAn)praegen(k,r.x,r.y,r.b,r.b*k.H/k.B,breit?145*wucht():105,u,{h:r.h,fuss:.5,ton:[.02,1.]});},u);}
 /* Probetraining: das Monogramm */
 szene($('.probe'),u=>{const r=lage($('#mono'));mitKarte('mono',k=>
-  jeStift(r.x,r.y,r.b,r.h,(i,x,y,z)=>{const d=deckung(k,x-r.x,y-r.y,k.B/r.b)>.5;ziel(i,z,d?(breit?110*wucht():70):0,d?.6:GRUNDTON,0,welle(x,y,u));}),u);},
+  jeStift(r.x,r.y,r.b,r.h,(i,x,y,z)=>{const d=deckung(k,x-r.x,y-r.y,k.B/r.b)>.5;ziel(i,z,d?(breit?84*wucht():70):0,d?.6:GRUNDTON,0,welle(x,y,u));}),u);},
   ()=>({...mitte($('.probe .griffe'),.1,.5),tempo:900}));
 function mitKarte(n,f,u){const k=Karten[n];if(k&&k.B)return f(k);
   (n==='mono'?monoLaden():karte(n)).then(k=>{f(k);anstossen();}).catch(()=>{});}
@@ -1122,7 +1122,7 @@ async function wocheLaden(){
   for(const T of tage){
     const li=el('li','tag'),h=el('h3','',TAGE[T.tag]+' ');h.append(el('span','',`${T.d.getDate()}. ${MON[T.d.getMonth()]}`));li.append(h);T.li=li;
     if(!T.liste.length)li.append(el('p','leer','Kein Kurs'));
-    // Zeitgleiches teilt sich eine Zeile (Telefon) bzw. die Spalte (breit)
+    // Zeitgleiches gehört zusammen und liegt untereinander
     let slot=null,s0='';
     for(const t of T.liste){
       if(t.zeit!==s0){slot=el('div','slot');li.append(slot);s0=t.zeit;}
@@ -1138,7 +1138,7 @@ async function wocheLaden(){
   $('#quelle').textContent=plan.live?`${kurz(plan.von)} bis ${kurz(plan.bis)}, live aus dem Buchungssystem. Tipp einen Kurs an.`
     :`Buchungssystem gerade nicht erreichbar. Das ist der gespeicherte Stand, ${kurz(plan.von)} bis ${kurz(plan.bis)}. Tipp einen Kurs an.`;
 }
-const JE=1.2;   // Pixel je Minute
+const JE=1.3;   // Pixel je Minute
 /* Breite Fassung: Tage quer, Stunden abwärts. Lücken ohne
    Kurs an irgendeinem Tag werden auf ein schmales Band gekürzt. */
 function wocheSetzen(){
@@ -1150,7 +1150,7 @@ function wocheSetzen(){
   const gruppen=Woche.tage.map(T=>{const gr=[];for(const t of T.liste){const g=gr[gr.length-1];if(g&&t.a<g.z){g.z=Math.max(g.z,t.z);g.l.push(t);}else gr.push({a:t.a,z:t.z,l:[t]});}return gr;});
   const block=m=>iv.find(v=>m<=v[1])||iv[iv.length-1],b=(sp-2)*p;
   for(const v of iv)v[3]=JE;
-  for(const g of gruppen.flat())if(g.l.length>1){const v=block(g.a);v[3]=Math.max(v[3],(g.l.length*72+4)/(g.z-g.a));}
+  for(const g of gruppen.flat())if(g.l.length>1){const v=block(g.a);v[3]=Math.max(v[3],(g.l.length*78+4)/(g.z-g.a));}
   let y=74;for(const v of iv){v[0]=Math.floor(v[0]/60)*60;v[2]=y;y+=(v[1]-v[0])*v[3]+52;}
   const Y=m=>{const v=block(m);return v[2]+(m-v[0])*v[3];};
   W.style.setProperty('--hoehe',y-52+'px');
@@ -1195,7 +1195,7 @@ function auskunftZu(fokus=true){
   const A=Auskunft;if(!A.t)return;tafel.close();$$('.verdeckt').forEach(e=>e.classList.remove('verdeckt'));
   if(Bild.ok){const u=ruhig?null:{x:A.r.x+A.r.b,y:A.r.y,tempo:1700,streu:.03},w=Wand;
     obenauf=true;const dm=w.dm;w.dm=new Float32Array(dm.length).fill(1);
-    for(const o of [A.r,...A.rest])jeStift(o.x,o.y,o.b,o.h,(i,x,y,z)=>ziel(i,z,w.gh[i],w.gt[i],w.ga[i],welle(x,y,u)));w.dm=dm;obenauf=false;anstossen();}
+    for(const o of [A.r,...A.rest])jeStift(o.x,o.y,o.b,o.h,(i,x,y,z)=>{w.plan[i]=w.fest[i];ziel(i,z,w.gh[i],w.gt[i],w.ga[i],welle(x,y,u));});w.dm=dm;obenauf=false;anstossen();}
   const b=A.b;A.t=null;if(fokus)b.focus({preventScroll:true});
 }
 $('.zu').addEventListener('click',()=>auskunftZu());
