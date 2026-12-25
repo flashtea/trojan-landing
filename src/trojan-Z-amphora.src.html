@@ -15,15 +15,16 @@
 @font-face{font-family:'Amphora Ritz';src:url('../assets/fonts/amphora-ritz.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'Neohellenic';src:url('../assets/fonts/gfs-neohellenic-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Neohellenic';src:url('../assets/fonts/gfs-neohellenic-700.woff2') format('woff2');font-weight:700;font-display:swap}
-:root{--ton:#c8713b;--ton-hell:#e2a06a;--glanz:#17120e;--schlicker:#f2dfbe;--rot:#6d221a;--rand:clamp(20px,3.6vw,64px);--feld:calc(max(100vw,160svh)*.4035);--links:var(--rand);
+:root{--ton:#c8713b;--ton-hell:#e2a06a;--glanz:#17120e;--schlicker:#f2dfbe;--rot:#6d221a;--rand:clamp(20px,3.6vw,64px);--feld:calc(max(100vw,160svh)*.4745);--links:var(--rand);
   --ton-bild:none;--glanz-bild:none;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--glanz);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--glanz);color:var(--glanz);font:400 clamp(19px,1.02vw + 13px,23px)/1.36 'Neohellenic','Gill Sans','Trebuchet MS',sans-serif;overflow-x:clip;word-spacing:-.09em}
+body{margin:0;background:var(--glanz);color:var(--glanz);font:400 clamp(20px,.9vw + 9.5px,25px)/1.36 'Neohellenic','Gill Sans','Trebuchet MS',sans-serif;overflow-x:clip;word-spacing:-.07em;-webkit-text-stroke:.018em currentColor}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
-h1,h2,h3,.gross,.knopf,summary,figcaption{word-spacing:.02em}
+h1,h2,h3,.gross,.knopf,summary,figcaption,.kurs b{word-spacing:.02em;-webkit-text-stroke:0}
+b{-webkit-text-stroke:0}
 h1,h2,.gross{font-family:'Amphora','Neohellenic',sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
-h2{font-size:clamp(38px,5.6vw,92px)}
+h2{font-size:clamp(38px,5.6vw,92px);margin-left:-.07em}
 a{color:inherit}img,canvas{display:block}
 .ton{background:var(--ton) var(--ton-bild) 50% 0/640px;color:var(--glanz)}
 .glanz{background:var(--glanz) var(--glanz-bild) 50% 0/640px;color:var(--schlicker)}
@@ -33,7 +34,7 @@ a{color:inherit}img,canvas{display:block}
 .weg{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Knopf: Schwarzfigurig wird rotfigurig, sobald man ihn beruehrt */
-.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 26px 2px;font:400 clamp(20px,1.5vw,24px)/1.1 'Amphora','Neohellenic',sans-serif;text-decoration:none;cursor:pointer;border:0;border-radius:2px;
+.knopf{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 26px 2px;font:400 clamp(20px,1.5vw,24px)/1.1 'Amphora','Neohellenic',sans-serif;text-decoration:none;cursor:pointer;border:0;border-radius:2px;
   background:var(--ton);color:var(--glanz);box-shadow:inset 0 0 0 3px var(--ton),inset 0 0 0 5px var(--glanz);transition:background-color .18s,color .18s,box-shadow .18s}
 .knopf:hover,.knopf:active{background:var(--glanz);color:var(--ton-hell);box-shadow:inset 0 0 0 3px var(--glanz),inset 0 0 0 5px var(--ton)}
 .ton .knopf{background:var(--glanz);color:var(--ton-hell);box-shadow:inset 0 0 0 3px var(--glanz),inset 0 0 0 5px var(--ton)}
@@ -43,38 +44,38 @@ a{color:inherit}img,canvas{display:block}
 
 /* ── Buehne ── */
 .buehne{position:relative;background:var(--glanz)}
-.rahmen{position:relative;height:100svh;overflow:hidden;background:var(--glanz)}
+.rahmen{position:relative;height:100vh;height:100lvh;overflow:hidden;background:var(--glanz)}
 .rahmen canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 [data-bereit] .rahmen canvas{opacity:1}
 .still,.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 45%}
 [data-bereit]:not(.ohnegl) .still{visibility:hidden}
-.auftakt{position:absolute;inset:0 0 auto;height:100svh;color:var(--schlicker);pointer-events:none}
+.auftakt{position:absolute;z-index:2;inset:0 0 auto;height:100svh;color:var(--schlicker);pointer-events:none}
 .auftakt a{pointer-events:auto}.auftakt.fort a{pointer-events:none}
-.kopf{position:absolute;left:var(--links);top:clamp(18px,5vh,56px);width:calc(var(--feld) - var(--links) - 34px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kopf{position:absolute;left:var(--links);top:clamp(18px,5vh,56px);width:calc(var(--feld) - var(--links) - 26px);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .kopf img{height:clamp(24px,2.2vw,34px);width:auto;filter:brightness(0) invert(.93) sepia(.35)}
 .kopf nav{display:flex;gap:clamp(8px,1.4vw,24px)}
 .kopf nav a,.kopf>a{display:flex;align-items:center;justify-content:center;min-width:46px;min-height:48px;padding:0 4px;text-decoration:none}
 .kopf nav a:hover{text-decoration:underline;text-underline-offset:.25em}
-.titel{position:absolute;left:var(--links);width:calc(var(--feld) - var(--links) - 34px);bottom:21.5svh}
-.titel h1{color:var(--ton);line-height:.86;letter-spacing:0}
-.titel h1 span{display:block;width:max-content}
-.titel h1 .a{font-size:calc((var(--feld) - var(--links) - 34px)*.2595)}
-.titel h1 .b{font-size:calc((var(--feld) - var(--links) - 34px)*.1405);margin-top:.1em}
-.gemalt .titel h1{color:transparent}.gemalt .titel h1 ::selection{background:rgba(242,223,190,.35)}
+.titel{position:absolute;left:var(--links);width:calc(var(--feld) - var(--links) - 26px);bottom:21.5svh}
+.titel h1{color:var(--schlicker);-webkit-text-stroke:.018em currentColor;line-height:.86;letter-spacing:0}
+.titel h1 span{display:block;width:max-content;margin-left:-.058em}
+.titel h1 .a{font-size:calc((var(--feld) - var(--links) - 26px)*.266)}
+.titel h1 .b{font-size:calc((var(--feld) - var(--links) - 26px)*.1435);margin-top:.1em}
+.gemalt .titel h1{color:transparent;-webkit-text-stroke-color:transparent}.gemalt .titel h1 ::selection{background:rgba(242,223,190,.35)}
 .titel .amt{margin:1.25em 0 0;font-weight:700}
-.titel .satz{margin:.3em 0 1.15em;max-width:26em}
+.titel .satz{text-wrap:balance;margin:.3em 0 1.15em;max-width:26em}
 .titel .tun{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .grund{padding:clamp(56px,9vw,120px) var(--rand)}
 .grund h2{max-width:9.2em}.grund p{max-width:25em;margin-top:1.1em}
 html:not(.dreht) .grund{background:var(--ton) var(--ton-bild) 50% 0/640px}
-.dreht .buehne{height:360svh}.dreht .rahmen{position:sticky;top:0}
-.dreht .grund{position:absolute;left:0;top:132svh;height:100svh;width:min(43vw,760px);padding-block:0;padding-right:0;display:flex;flex-direction:column;justify-content:center;color:#120d09}
-.dreht .grund h2{font-size:clamp(38px,5vw,84px)}
+.dreht .buehne{height:318svh}.dreht .rahmen{position:sticky;top:0}
+.dreht .grund{position:absolute;left:0;top:126svh;height:100svh;width:min(43vw,760px);padding-block:0;padding-right:0;display:flex;flex-direction:column;justify-content:center;color:#120d09}
+.dreht .grund h2{font-size:clamp(38px,5vw,84px)}.dreht .grund p{max-width:21em}
 
 /* ── Woche ── */
 #woche{position:relative;padding-bottom:clamp(48px,7vw,110px)}
-.dreht #woche{margin-top:-31svh;background:none}
-.dreht #woche::before{content:'';position:absolute;inset:27svh 0 0;background:var(--glanz) var(--glanz-bild) 50% 0/640px;-webkit-mask:linear-gradient(transparent,#000 5svh);mask:linear-gradient(transparent,#000 5svh)}
+.dreht #woche{margin-top:calc(-1*var(--hub,31svh));background:none;opacity:.999}   /* nicht deckend: sonst schneidet Chromiums Software-Compositor den verdeckten Streifen am falschen Ende der Leinwand ab */
+.dreht #woche::before{content:'';position:absolute;inset:calc(var(--hub,31svh) - 4svh) 0 0;background:var(--glanz) var(--glanz-bild) 50% 0/640px;-webkit-mask:linear-gradient(transparent,#000 5svh);mask:linear-gradient(transparent,#000 5svh)}
 #woche>*{position:relative}
 .woche-kopf{padding:clamp(28px,5svh,60px) var(--rand) clamp(22px,3.4svh,40px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 48px}
 .woche-kopf h2{color:var(--ton-hell)}
@@ -85,12 +86,12 @@ html:not(.dreht) .grund{background:var(--ton) var(--ton-bild) 50% 0/640px}
 .tag::before{content:'';position:absolute;left:3px;top:0;bottom:0;width:1px;background:var(--glanz)}
 .tag:first-child{border-left:0}.tag:first-child::before{display:none}
 .tag h3{padding:0 8px 14px 18px;font:400 clamp(20px,1.72vw,30px)/1 'Amphora',sans-serif;letter-spacing:-.02em}
-.tag h3 span{display:block;margin-top:8px;font:400 .72em/1 'Neohellenic',sans-serif;letter-spacing:0}
+.tag h3 span{display:block;margin-top:8px;font:400 max(18px,.74em)/1 'Neohellenic',sans-serif;letter-spacing:0}
 .tag p{padding:8px 8px 0 18px}
 .haken{width:100%;height:auto;aspect-ratio:.62;margin-top:6px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .kurs{display:block;width:100%;min-height:64px;padding:11px 8px 10px 18px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color .16s,color .16s}
 .kurs b{display:block;font:400 clamp(22px,1.8vw,30px)/1 'Amphora',sans-serif}
-.kurs i{display:block;margin-top:4px;font-style:normal;font-size:clamp(17px,1.26vw,21px);line-height:1.12;hyphens:auto;overflow-wrap:anywhere}
+.kurs i{display:block;margin-top:4px;font-style:normal;font-size:clamp(19px,1.36vw,23px);line-height:1.1;hyphens:auto;overflow-wrap:anywhere}
 .kurs:hover,.kurs:active,.kurs[aria-expanded=true]{background:var(--glanz);color:var(--ton-hell)}
 .kurs:focus-visible{outline-offset:-4px;box-shadow:none}
 
@@ -107,6 +108,7 @@ html:not(.dreht) .grund{background:var(--ton) var(--ton-bild) 50% 0/640px}
 .zahl small{font-size:.62em;letter-spacing:0;margin-left:-.12em}
 .figur{justify-self:end;width:min(38vw,680px);aspect-ratio:1.12;margin-bottom:-2px;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 2%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 2%);mask-composite:intersect}
 .preis-text{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px clamp(32px,6vw,110px);margin-top:clamp(22px,2.6vw,40px)}
+.preis-text p{text-wrap:pretty}
 .preis-text h2{font-size:clamp(28px,3.1vw,52px);line-height:1.08}
 .mehr{margin-top:clamp(28px,4vw,56px);border-top:2px solid var(--glanz);border-bottom:2px solid var(--glanz)}
 .mehr summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;cursor:pointer;list-style:none;font:400 clamp(20px,1.8vw,28px)/1.12 'Amphora',sans-serif;transition:background-color .16s,color .16s,padding .16s}
@@ -119,15 +121,17 @@ html:not(.dreht) .grund{background:var(--ton) var(--ton-bild) 50% 0/640px}
 .mehr dt{font-weight:700}.mehr dd{text-align:right}
 
 /* ── Coaches ── */
-.coaches{position:relative;overflow:hidden;padding-top:clamp(56px,7.4vw,120px)}
-.coaches h2{color:var(--ton-hell);padding:0 var(--rand)}
-.reihe{display:flex;justify-content:center;align-items:end;margin:clamp(10px,2vw,34px) auto 0;width:min(100%,1760px);padding:0 1vw}
-.reihe figure{position:relative;flex:1 1 0;min-width:0;margin:0 -3.2%;z-index:1}
-.reihe figure:nth-child(2){z-index:0;flex-grow:.9}.reihe figure:nth-child(4){flex-grow:.98}
-.reihe img{width:100%;height:auto}
-.reihe figcaption{position:absolute;color:var(--ton-hell);font:400 clamp(20px,2.3vw,40px)/1 'Amphora',sans-serif}
-.reihe figcaption small{display:block;margin-top:.25em;font:400 max(17px,.52em)/1 'Neohellenic',sans-serif;color:var(--schlicker)}
-.reihe .hier{left:69%;top:9%}.reihe figure:nth-child(3) .hier{left:75%;top:3%}.reihe figure:nth-child(4) .hier{left:72%;top:7%}
+.coaches{position:relative;overflow:hidden;padding-top:clamp(44px,8svh,96px)}
+.coaches h2{color:var(--ton-hell);padding:0 var(--rand);font-size:clamp(38px,min(4.9vw,8.4svh),86px)}.coaches h2 span{white-space:nowrap}
+.reihe{--b:min(100vw,1760px,150svh);display:flex;justify-content:center;width:100%;margin:clamp(16px,3svh,40px) auto 0;--fuss:clamp(96px,8.4vw,128px)}
+.reihe figure{position:relative;flex:0 0 calc(var(--b)*.25);display:flex;flex-direction:column;justify-content:flex-end;z-index:1}
+.reihe figure:nth-child(2){z-index:0}
+.reihe img{width:114%;max-width:none;height:auto;margin:0 -7%}
+.reihe figure:nth-child(2) img{width:104%;margin:0 -2%}.reihe figure:nth-child(4) img{width:108%;margin:0 -6% 0 -2%}
+.reihe figcaption{position:relative;z-index:3;height:var(--fuss);padding-top:clamp(20px,1.9vw,30px);text-align:center;color:var(--ton-hell);font:400 clamp(28px,2.9vw,50px)/1 'Amphora',sans-serif}
+.reihe figcaption::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(var(--ton) 0 4px,var(--glanz) 4px 7px,var(--ton) 7px)}
+.reihe figure:first-child figcaption::before{left:-50vw}.reihe figure:last-child figcaption::before{right:-50vw}
+.reihe figcaption small{display:block;margin-top:.3em;font:400 max(19px,.44em)/1 'Neohellenic',sans-serif;color:var(--schlicker)}
 
 /* ── Probetraining ── */
 .start{position:relative;overflow:hidden;padding-top:clamp(56px,8vw,130px)}
@@ -141,13 +145,18 @@ html:not(.dreht) .grund{background:var(--ton) var(--ton-bild) 50% 0/640px}
 .strahlen{margin-top:clamp(40px,6vw,90px)}
 
 /* ── Unter dem Fuss ── */
-.fuss{--r:max(62vw,900px);position:relative;overflow:hidden;background:radial-gradient(circle at 50% calc(var(--r) + 3.5vw),transparent 0 var(--r),var(--glanz) calc(var(--r) + 1px)),repeating-radial-gradient(circle at 50% calc(var(--r) + 3.5vw),rgba(70,28,10,.10) 0 2px,transparent 3px 11px) var(--ton);color:#2a1309}
+.fuss{--r:max(62vw,900px);position:relative;overflow:hidden;background:radial-gradient(circle at 50% calc(var(--r) + 3.5vw),transparent 0 var(--r),var(--glanz) calc(var(--r) + 1px)),repeating-radial-gradient(circle at 50% calc(var(--r) + 3.5vw),rgba(70,28,10,.10) 0 2px,transparent 3px 11px) var(--ton);color:var(--glanz)}
 .fuss canvas{position:absolute;inset:0;width:100%;height:100%}
-.fuss-innen{position:relative;max-width:1120px;margin:auto;padding:clamp(120px,19vw,300px) var(--rand) clamp(40px,5vw,72px);text-align:center;font:400 clamp(25px,2.9vw,46px)/1.24 'Amphora Ritz','Neohellenic',cursive;text-shadow:0 1px 0 rgba(255,205,150,.42)}
-.fuss-innen p{margin-bottom:.5em}
-.fuss a{text-decoration:none;display:inline-flex;align-items:center;min-height:46px;padding:0 .3em}.fuss a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.15em}
-.fuss .klein{font-size:.76em;-webkit-text-stroke:.35px currentColor}
-.fuss :focus-visible{outline-color:#2a1309}
+.fuss-innen{position:relative;max-width:1180px;margin:auto;padding:clamp(96px,11vw,190px) var(--rand) clamp(36px,4vw,60px);text-align:center;color:var(--glanz)}
+.fuss a:not(.knopf){text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 .45em}
+.fuss a:not(.knopf):hover{background:var(--glanz);color:var(--ton-hell)}
+.ritz{font:400 clamp(30px,3.6vw,60px)/1 'Amphora Ritz',sans-serif;-webkit-text-stroke:0;color:#2a1007;text-shadow:0 1.5px 0 rgba(255,214,165,.6)}
+.ruf{margin:.18em 0 .26em;font:400 clamp(38px,8vw,132px)/1 'Amphora',sans-serif;letter-spacing:-.02em;word-spacing:.02em;-webkit-text-stroke:.012em currentColor;white-space:nowrap}
+.fuss .knopf{min-height:64px;padding:4px 34px 2px;font-size:clamp(23px,2vw,32px);background:var(--glanz);color:var(--ton-hell);box-shadow:inset 0 0 0 3px var(--glanz),inset 0 0 0 5px var(--ton)}
+.fuss .knopf:hover,.fuss .knopf:active{background:var(--ton-hell);color:var(--glanz);box-shadow:inset 0 0 0 3px var(--ton-hell),inset 0 0 0 5px var(--glanz)}
+.fuss address{margin:clamp(22px,2.6vw,44px) 0 .5em;font:400 clamp(25px,2.7vw,44px)/1.14 'Amphora',sans-serif;-webkit-text-stroke:0;word-spacing:.02em}
+.fuss .wege{text-wrap:balance;font-weight:700;-webkit-text-stroke:0;font-size:clamp(20px,1.5vw,25px)}
+.fuss :focus-visible{outline-color:var(--glanz)}
 
 /* ── Scherbe zum Kurs ── */
 dialog{border:0;padding:0;color:var(--schlicker);background:none;max-width:none;max-height:none;overflow:visible}
@@ -177,30 +186,27 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
   .kopf{position:relative;left:0;top:0;width:100%;height:56px;padding:0 calc(var(--rand) - 4px) 0 var(--rand);background:var(--glanz) var(--glanz-bild) 50% 0/640px;box-shadow:0 2px 0 var(--ton),0 5px 0 var(--glanz)}
   .still img{object-position:50% 0}
   .kopf img{height:24px}.kopf nav{gap:10px}
-  .titel{position:relative;left:0;bottom:0;width:100%;padding:0 var(--rand) max(18px,2.4svh)}
-  .titel h1 .a{font-size:calc((100vw - 2*var(--rand))*.248)}.titel h1 .b{font-size:calc((100vw - 2*var(--rand))*.1343)}
+  .titel{--tb:min(100vw - 2*var(--rand),50svh);position:relative;left:0;bottom:0;width:calc(var(--tb) + 2*var(--rand));padding:0 var(--rand) max(18px,2.4svh)}
+  .titel h1 .a{font-size:calc(var(--tb)*.254)}.titel h1 .b{font-size:calc(var(--tb)*.137)}
   .titel .amt{margin:.75em 0 .15em}.titel .satz{margin:0 0 .75em;line-height:1.24}
   .titel{display:flex;flex-direction:column}
   .titel .tun{gap:4px 20px}.titel .knopf{flex:1 1 auto}
-  .dreht .grund{width:100%;padding:0 var(--rand);top:150svh;justify-content:flex-end;padding-bottom:4svh}
+  .dreht .grund{width:100%;padding:0 var(--rand);top:136svh;justify-content:flex-end;padding-bottom:4svh}
   .dreht .grund>div{background:var(--glanz) var(--glanz-bild) 50% 0/640px;color:var(--schlicker);padding:26px 24px 24px;box-shadow:inset 0 0 0 5px var(--glanz),inset 0 0 0 7px var(--ton)}
   .grund h2{font-size:clamp(34px,9.6vw,60px)!important}.dreht .grund h2{color:var(--ton-hell)}
-  .dreht #woche{margin-top:-52svh}.dreht #woche::before{inset:14svh 0 0}
+  .dreht .buehne{height:322svh}.dreht .grund p{max-width:none}
   .woche-kopf{padding-top:30px}
   .preis-stand{grid-template-columns:1fr}.zahl{font-size:35.5vw;padding-top:.02em}
   .figur{width:76vw;max-width:460px;justify-self:center;grid-row:1}
   .preis-stand{border:0}.zahl{border-top:6px solid var(--glanz);margin:0 calc(-1*var(--rand));padding:.13em calc(var(--rand) - .04em) 0}
   .preis-text{grid-template-columns:1fr}
-  .reihe{flex-wrap:wrap;padding:0}
-  .reihe figure,.reihe figure:nth-child(n){flex:0 0 58%;margin:0 -4%;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
-  .reihe figure:nth-child(2){z-index:0}.reihe figure:nth-child(n+3){z-index:2;margin-top:-1px}
-  .reihe figcaption,.reihe figure:nth-child(n) .hier{position:relative;left:0;right:0;top:0;z-index:3;text-align:center;font-size:27px;padding:16px 0 26px;border-top:3px solid var(--ton);background:var(--glanz) var(--glanz-bild) 50% 0/640px}
-  .reihe figcaption::before{content:'';position:absolute;left:0;right:0;top:3px;height:1px;background:var(--ton)}
-  .start-innen{grid-template-columns:1fr}.dinge{order:-1;justify-self:center;max-width:460px}
+  .reihe{--b:min(200vw,150svh);--fuss:96px;flex-wrap:wrap}
+  .coaches h2 span{display:inline-block;white-space:normal}
+  .reihe figure{flex:0 0 50%}.reihe figcaption{font-size:30px;padding-top:21px}
+  .start-innen{grid-template-columns:1fr;gap:0}.start-text{display:contents}.dinge{order:1;justify-self:center;max-width:460px}.start-text .tun{order:2;margin-top:34px}.start-text .knopf{flex:1 1 auto}.start-text .verweis{flex:1 1 100%;justify-content:center;font-size:1.2em}
   .dinge ul{font-size:.94em}
   .kurs-karte{grid-template-columns:1fr}.scherbe{width:min(62%,280px);margin:28px auto 0}.kurs-text{padding:22px 26px 32px}
-  .fuss-innen a[href^=mail]{font-size:.84em}
-  .fuss-innen{-webkit-text-stroke:.45px currentColor;padding-top:34vw;font-size:clamp(21px,6.1vw,34px)}
+  .fuss-innen{padding-top:31vw}.fuss .knopf{padding:4px clamp(16px,5.6vw,34px) 2px}.fuss address{font-size:clamp(17px,5.1vw,40px)}.fuss address a,.fuss .ruf a{padding:0!important}.fuss .ruf{font-size:clamp(32px,9.5vw,92px)}
 }
 @media (max-width:599px){
   .tag{display:block;padding:0;border:0;min-height:0}.tag::before,.tag:first-child::before{display:none}
@@ -214,6 +220,11 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
 }
 @media (min-width:900px) and (max-height:640px){.titel .amt{margin-bottom:.8em}.titel{bottom:20svh}.titel .satz{margin:.8em 0 .8em}.knopf{min-height:48px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Kurze Telefonfenster (offene Adressleiste) und sehr schmale: der Text steht auf einem Glanztonstreifen wie der Kopf, nicht auf dem Tierfries */
+@media (orientation:portrait) and (max-width:600px) and (max-height:760px),(orientation:portrait) and (max-width:380px){
+  .titel{isolation:isolate}.titel .amt{position:relative}
+  .titel .amt::before{content:'';position:absolute;z-index:-1;left:calc(-1*var(--rand));width:100vw;top:-.7em;height:70svh;background:var(--glanz) var(--glanz-bild) 50% 0/640px;box-shadow:inset 0 2px 0 var(--ton),inset 0 5px 0 var(--glanz),inset 0 6px 0 var(--ton)}
+}
 </style>
 <noscript><style>.figur,.dinge canvas,.fuss canvas,.ruhefries{display:none!important}.dinge{align-self:end!important}</style></noscript>
 </head>
@@ -222,9 +233,8 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
 <main>
 <section class="buehne" id="oben">
   <div class="rahmen">
-    <picture class="still"><source media="(max-width:899px),(max-aspect-ratio:9/10)" srcset="../assets/amphora/still-hoch.webp"><img src="../assets/amphora/still.webp" alt="" fetchpriority="high"></picture>
+    <picture class="still"><source media="(orientation:portrait) and (max-width:600px) and (max-height:760px)" srcset="../assets/amphora/still-kurz.webp"><source media="(max-width:899px),(max-aspect-ratio:9/10)" srcset="../assets/amphora/still-hoch.webp"><img src="../assets/amphora/still.webp" alt="" fetchpriority="high"></picture>
     <canvas id="vase" aria-hidden="true"></canvas>
-  </div>
   <div class="auftakt">
     <header class="kopf">
       <a href="#oben"><img src="__LOGO__" alt="Trojan Performance" width="180" height="40"></a>
@@ -236,6 +246,7 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
       <p class="satz">Sieben Tage die Woche, in jeder Einheit ein Coach mit dir auf der Fläche.</p>
       <p class="tun"><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a></p>
     </div>
+  </div>
   </div>
   <div class="grund" id="coach">
     <div>
@@ -289,12 +300,12 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
 <canvas class="band" data-band="tiere" style="--h:190" aria-hidden="true"></canvas>
 
 <section id="coaches" class="coaches glanz" aria-labelledby="coaches-titel">
-  <h2 id="coaches-titel">Vier Coaches.<br>Zwei davon Brüder.</h2>
+  <h2 id="coaches-titel">Vier Coaches. <span>Zwei davon Brüder.</span></h2>
   <div class="reihe">
-    <figure><img src="../assets/amphora/mike.webp" width="536" height="664" loading="lazy" alt="Mike, Glatze und Vollbart"><figcaption class="hier">Mike<small>Gründer</small></figcaption></figure>
-    <figure><img src="../assets/amphora/dominik.webp" width="456" height="664" loading="lazy" alt="Dominik, kurze Haare, lacht"><figcaption class="hier">Dominik<small>Gründer</small></figcaption></figure>
-    <figure><img src="../assets/amphora/diego.webp" width="537" height="664" loading="lazy" alt="Diego, dunkler Vollbart"><figcaption class="hier">Diego</figcaption></figure>
-    <figure><img src="../assets/amphora/benni.webp" width="504" height="664" loading="lazy" alt="Benni, dunkle Haare, verschränkte Arme"><figcaption class="hier">Benni</figcaption></figure>
+    <figure><img src="../assets/amphora/mike.webp" width="536" height="704" loading="lazy" alt="Mike, Glatze und Vollbart"><figcaption>Mike<small>Gründer</small></figcaption></figure>
+    <figure><img src="../assets/amphora/dominik.webp" width="456" height="704" loading="lazy" alt="Dominik, kurze Haare, lacht"><figcaption>Dominik<small>Gründer</small></figcaption></figure>
+    <figure><img src="../assets/amphora/diego.webp" width="537" height="704" loading="lazy" alt="Diego, dunkler Vollbart"><figcaption>Diego</figcaption></figure>
+    <figure><img src="../assets/amphora/benni.webp" width="504" height="704" loading="lazy" alt="Benni, dunkle Haare, verschränkte Arme"><figcaption>Benni</figcaption></figure>
   </div>
 </section>
 <canvas class="band" data-band="lotos" style="--h:118" aria-hidden="true"></canvas>
@@ -316,12 +327,14 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
 <footer class="fuss">
   <canvas data-figur="boden" aria-hidden="true"></canvas>
   <div class="fuss-innen">
-    <p>Trojan Performance</p>
-    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Trojan+Performance+Sebastiangasse+1+Klagenfurt" target="_blank" rel="noopener">Sebastiangasse 1, 9020 Klagenfurt am Wörthersee</a></p>
-    <p><a href="tel:+4367682277302">+43 676 8227 7302</a><br><a href="mailto:office@trojanperformance.at">office@trojanperformance.at</a></p>
-    <p class="klein"><a href="https://www.instagram.com/trojan.performance/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/trojanperformanceofficial" target="_blank" rel="noopener">Facebook</a> <a href="https://www.youtube.com/channel/UChUZebvjDwrWEdOCa86xNiA" target="_blank" rel="noopener">YouTube</a></p>
-    <p class="klein">Erster offizieller HYROX Training Club in Kärnten</p>
-    <p class="klein"><a href="#" data-leer>Impressum</a> <a href="#" data-leer>Datenschutz</a></p>
+    <p class="ritz">Trojan Performance</p>
+    <p class="ruf"><a href="tel:+4367682277302">+43 676 8227 7302</a></p>
+    <p><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a></p>
+    <address><a href="https://www.google.com/maps/search/?api=1&amp;query=Trojan+Performance+Sebastiangasse+1+Klagenfurt" target="_blank" rel="noopener">Sebastiangasse 1<br>9020 Klagenfurt am Wörthersee</a></address>
+    <p class="wege"><a href="mailto:office@trojanperformance.at">office@trojanperformance.at</a></p>
+    <p class="wege"><a href="https://www.instagram.com/trojan.performance/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/trojanperformanceofficial" target="_blank" rel="noopener">Facebook</a> <a href="https://www.youtube.com/channel/UChUZebvjDwrWEdOCa86xNiA" target="_blank" rel="noopener">YouTube</a></p>
+    <p class="wege">Erster offizieller HYROX Training Club in Kärnten</p>
+    <p class="wege"><a href="#" data-leer>Impressum</a> <a href="#" data-leer>Datenschutz</a></p>
   </div>
 </footer>
 
@@ -470,7 +483,7 @@ void main(){ vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1); vTh=mix(uTS.x,uTS.y,q.x)
 const FS_VASE=GEMEINSAM+`
 in float vTh,vS,vR,vAO; in vec3 vN,vT,vP; in vec4 vL; out vec4 aus;
 uniform sampler2D tFries,tSchulter,tTiere,tDinge,tName,tRau,tRiss; uniform mediump sampler2DArray tZier; uniform highp sampler2DShadow tSch;
-uniform vec3 uKam,uLicht; uniform vec4 uName; uniform float uFeld,uAb,uGross,uSchatten,uRaum,uKante,uTief; uniform vec2 uAuf;
+uniform vec3 uKam,uLicht; uniform vec4 uName; uniform float uFeld,uAb,uGross,uSchatten,uRaum,uKante,uNameDa; uniform vec2 uAuf;
 vec2 gT,gS;   // Ableitungen von th und s, einmal gerechnet, gelten in allen Zweigen
 vec3 scharf(vec3 c,float tpp){ float w=clamp(tpp*.7,.17,.5); c.rg=clamp((c.rg-.5)/(2.*w)+.5,0.,1.); return c; }
 vec3 bild(sampler2D t,vec2 uv,vec2 k){ // k = d(uv)/d(th,s)
@@ -488,14 +501,12 @@ vec3 malerei(float th,float s){
   if(s>29.) return m;
   if(s>19.) return vec3(0,0,.5);
   if(s>9.){ vec2 k=vec2(1./2.6,1./.8); vec2 uv=vec2(th,s-10.)*k; if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) return vec3(0,0,.5); return bild(tDinge,uv,k); }
-  if(s<.03&&uTief<.6) return m;
   if(s<.03||s>3.33) { float d=abs(s+.017); m.r=1.-kante(s,-.016,-.004,f); return m; }
-  if(s<1.38&&s>uTief&&uTief<.6) return m;
   if(s<.36){ float k=12./(2.*PI),v=1./.33; return zier(2.,th*k,(s-.03)*v,vec2(k,v)); }
   if(s<.39){ m.r=kante(s,.369,.379,f); return m; }
   if(s<.65){ float k=3./(2.*PI),v=1./.26; vec3 c=bild(tTiere,vec2(th*k+.5,(s-.39)*v),vec2(k,v)); c.r=max(c.r,1.-kante(s,.3935,.641,f)); return c; }
   if(s<1.38){ m.r=1.-kante(s,.660,.667,f)-kante(s,1.352,1.359,f)-kante(s,1.335,1.338,f);
-    if(uName.x<uName.y&&uFeld<.5){ float t=mod(th+PI/2.,PI)-PI/2.; vec2 k=1./(uName.yw-uName.xz),uv=(vec2(t,s)-uName.xz)*k; if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){ vec2 dx=vec2(gT.x,gS.x)*k,dy=vec2(gT.y,gS.y)*k; m.r*=1.-textureGrad(tName,uv,dx,dy).r; } }
+    if(uName.x<uName.y&&uFeld<.5){ float t=mod(th+PI/2.,PI)-PI/2.; vec2 k=1./(uName.yw-uName.xz),uv=(vec2(t,s)-uName.xz)*k; if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){ vec2 dx=vec2(gT.x,gS.x)*k,dy=vec2(gT.y,gS.y)*k; m.b=mix(m.b,1.,textureGrad(tName,uv,dx,dy).r*uNameDa); } }
     return m; }
   if(s<1.50){ float k=34./(2.*PI),v=1./.12; return zier(0.,th*k,(s-1.38)*v,vec2(k,v)); }
   if(s<2.22){ float k=1./PI,v=1./.72; vec3 c=bild(tFries,vec2(th*k+.5,(s-1.50)*v),vec2(k,v));
@@ -503,7 +514,7 @@ vec3 malerei(float th,float s){
     if(uFeld>.5){ float t=mod(th+PI,2.*PI)-PI, ft=max(abs(gT.x)+abs(gT.y),1e-5);   // schwarzes Feld mit dem Namen, nur auf der Vorderseite
       float in_=kante(t,-1.56,-.374,ft); c=mix(c,vec3(0,0,.5),kante(t,-.374,-.338,ft)*step(1.505,s)*step(s,2.20));
       if(in_>0.){ vec3 q=vec3(1,0,.5); q.r-=kante(t,-.3865,-.3805,ft); q.r-=kante(t,-.396,-.3935,ft);
-        if(uName.x<uName.y){ vec2 k2=1./(uName.yw-uName.xz),uv=(vec2(t,s)-uName.xz)*k2; if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){ vec2 dx=vec2(gT.x,gS.x)*k2,dy=vec2(gT.y,gS.y)*k2; q.r*=1.-textureGrad(tName,uv,dx,dy).r; } }
+        if(uName.x<uName.y){ vec2 k2=1./(uName.yw-uName.xz),uv=(vec2(t,s)-uName.xz)*k2; if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){ vec2 dx=vec2(gT.x,gS.x)*k2,dy=vec2(gT.y,gS.y)*k2; q.b=mix(q.b,1.,textureGrad(tName,uv,dx,dy).r); } }
         c=mix(c,q,in_); } }
     return c; }
   if(s<2.245){ m.r=kante(s,2.226,2.239,f); return m; }
@@ -596,7 +607,7 @@ const VS_VOLL=`#version 300 es
 out vec2 q; void main(){ q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.; gl_Position=vec4(q*2.-1.,.9999,1); }`;
 /* Raum: durchgehende Hohlkehle, Licht faellt in einem Kegel auf die Wand */
 const FS_RAUM=GEMEINSAM+`
-in vec2 q; out vec4 aus; uniform mat4 uIVP,uLP; uniform vec3 uKam,uLicht; uniform highp sampler2DShadow tSch; uniform sampler2D tRau; uniform float uWeg,uRaum;
+in vec2 q; out vec4 aus; uniform mat4 uIVP,uLP; uniform vec3 uKam,uLicht; uniform highp sampler2DShadow tSch; uniform sampler2D tRau; uniform float uWeg,uRaum; uniform vec4 uLampe; // Mitte und halbe Groesse des beschrifteten Wandstuecks (Anteil am Bild, y nach oben)
 void main(){ vec4 p=uIVP*vec4(q*2.-1.,1,1); vec3 d=normalize(p.xyz/p.w-uKam); const float W=-2.6,K=1.1; // Wand z=W, Radius der Kehle
   float tb=d.y<0.?-uKam.y/d.y:1e9, tw=(W-uKam.z)/d.z; vec3 P; vec3 N;
   if(tb<tw) P=uKam+d*tb; else P=uKam+d*tw;
@@ -609,7 +620,9 @@ void main(){ vec4 p=uIVP*vec4(q*2.-1.,1,1); vec3 d=normalize(p.xyz/p.w-uKam); co
   float kegel=.16+.95*exp(-pow(length((P-vec3(-.35,1.9,W))*vec3(.34,.40,.22)),2.));
   vec3 putz=vec3(.385,.128,.045)*(1.+.13*(texture(tRau,P.xy*.23+P.z*.17).r-.5)+.05*(texture(tRau,P.xy*1.7+P.z).r-.5));
   vec3 c=putz*(vec3(1.,.93,.83)*4.0*nl*mix(.10,1.,sch)*kegel/1.6+vec3(.34,.20,.13)*(.35+.65*kegel)*uRaum)*mix(1.,kontakt,1.);
-  c*=1.-.55*pow(length((q-.5)*vec2(1.05,.9)),2.4); aus=vec4(ausgabe(c,gl_FragCoord.xy),1.); }`;
+  c*=1.-.55*pow(length((q-.5)*vec2(1.05,.9)),2.4);
+  if(uLampe.z>0.){ vec2 e=abs(q-uLampe.xy)/uLampe.zw; float n=pow(pow(e.x,3.)+pow(e.y,3.),1./3.); c=mix(c,max(c,putz*1.95),1.-smoothstep(.92,2.3,n)); } // zweite Lampe: die Wandschrift braucht 4,5:1
+  aus=vec4(ausgabe(c,gl_FragCoord.xy),1.); }`;
 const FS_NICHTS=`#version 300 es
 precision mediump float; void main(){}`;
 /* Graubild mit drei gestapelten Kanaelen → RGBA; dabei minimal weichzeichnen, damit die Schwelle im Shader glatt laeuft */
@@ -702,9 +715,9 @@ async function baueVase(leinwand,klein){
       setze(P.tiefe,{uHenkel:1});gl.bindVertexArray(henkel.v);gl.drawElements(gl.TRIANGLES,henkel.n,gl.UNSIGNED_INT,0);gl.disable(gl.POLYGON_OFFSET_FILL)}
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,z.W,z.H);gl.clear(gl.DEPTH_BUFFER_BIT);binde();
     const VP=M4.mal(M4.persp(z.fov,z.W/z.H,.05,30,z.sx||0,z.sy||0),M4.blick(z.kam,z.ziel));
-    if(z.ab<.98){gl.useProgram(P.raum);setze(P.raum,{uIVP:M4.inv(VP),uLP:LP,uKam:z.kam,uLicht:L,uRaum:1});gl.depthMask(false);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.bindVertexArray(leer);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.depthMask(true)}
+    if(z.ab<.98){gl.useProgram(P.raum);setze(P.raum,{uIVP:M4.inv(VP),uLP:LP,uKam:z.kam,uLicht:L,uRaum:1,uLampe:z.lampe||[0,0,0,0]});gl.depthMask(false);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.bindVertexArray(leer);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.depthMask(true)}
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.useProgram(P.vase);
-    setze(P.vase,{uVP:VP,uLP:LP,uDreh:z.dreh,uAb:z.ab,uYM:Y_MITTE,uSM:S_MITTE,uHenkel:0,uKam:z.kam,uLicht:L,uName:stand.nameRechteck,uFeld:stand.feld,uGross:1,uSchatten:flach?0:1,uRaum:1,uKante:1,uTief:.65-z.ab*3,uAuf:[1/z.W,1/z.H]});
+    setze(P.vase,{uVP:VP,uLP:LP,uDreh:z.dreh,uAb:z.ab,uYM:Y_MITTE,uSM:S_MITTE,uHenkel:0,uKam:z.kam,uLicht:L,uName:stand.nameRechteck,uFeld:stand.feld,uGross:1,uSchatten:flach?0:1,uRaum:1,uKante:1,uNameDa:Math.max(0,Math.min(1,1.9-z.ab*2.6)),uAuf:[1/z.W,1/z.H]});
     gl.bindVertexArray(koerper.v);gl.drawElements(gl.TRIANGLES,koerper.n,gl.UNSIGNED_INT,0);
     if(z.ab<.9){setze(P.vase,{uHenkel:1});gl.bindVertexArray(henkel.v);gl.drawElements(gl.TRIANGLES,henkel.n,gl.UNSIGNED_INT,0)}
   }
@@ -713,7 +726,7 @@ async function baueVase(leinwand,klein){
     const x=ziel.getContext('2d'); if(ziel.width!==W||ziel.height!==H){ziel.width=W;ziel.height=H}
     const gw=leinwand.width,gh=leinwand.height; stand.verstellt=true; if(gw<W||gh<H){leinwand.width=Math.max(gw,W);leinwand.height=Math.max(gh,H)}
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W,H);binde();gl.useProgram(P.band);gl.disable(gl.DEPTH_TEST);
-    setze(P.band,{uTS:ts,uRb:r,uOrt:ort,uKam:o.kam||[0,.2,3.4],uLicht:licht(o.laz??-.62,o.lh??.62),uName:[1,0,0,0],uFeld:0,uGross:o.gross??0,uSchatten:0,uRaum:1,uKante:1,uAb:1,uTief:.65});
+    setze(P.band,{uTS:ts,uRb:r,uOrt:ort,uKam:o.kam||[0,.2,3.4],uLicht:licht(o.laz??-.62,o.lh??.62),uName:[1,0,0,0],uFeld:0,uGross:o.gross??0,uSchatten:0,uRaum:1,uKante:1,uAb:1,uNameDa:1});
     gl.bindVertexArray(leer);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.SCISSOR_TEST);
     x.drawImage(leinwand,0,leinwand.height-H,W,H,0,0,W,H);
   }
@@ -747,10 +760,10 @@ let knopfOffen=null;
 function zeigeKurs(t,knopf){
   const i=kursInfo(t.name),d=$('#karte'); knopfOffen=knopf; knopf.setAttribute('aria-expanded','true');
   $('#k-name').textContent=t.name; const p=t.plaetze||(i&&i.plaetze);
-  $('#k-zeit').textContent=`${TAGE[t.tag]}, ${t.datum.getDate()}. ${MONATE[t.datum.getMonth()]}, ${t.zeit}–${t.ende}`+(p?` · ${p}\u00a0Plätze`:'');
+  $('#k-zeit').textContent=`${TAGE[t.tag]}, ${t.datum.getDate()}. ${MONATE[t.datum.getMonth()]}, ${t.zeit}–${t.ende}`+(p?`, ${p}\u00a0Plätze`:'');
   $('#k-text').textContent=i?i.text+(i.vorlaeufig?' (Beschreibung noch nicht abgestimmt)':''):''; $('#k-text').hidden=!i;
   d.showModal(); const s=$('.scherbe'); s.hidden=!vase; $('.kurs-karte').style.gridTemplateColumns=vase?'':'1fr';
-  if(vase) maleFigur($('canvas',s),FIGUR[t.name]||(/^hyrox/i.test(t.name)?FIGUR.Hyrox:['fries',1562,250,620]));
+  if(vase){ maleFigur($('canvas',s),FIGUR[t.name]||(/^hyrox/i.test(t.name)?FIGUR.Hyrox:['fries',1562,250,620])); weiter() }
 }
 { const d=$('#karte'); $('.zu',d).addEventListener('click',()=>d.close()); d.addEventListener('click',e=>{if(e.target===d)d.close()});
   d.addEventListener('close',()=>{if(knopfOffen){knopfOffen.setAttribute('aria-expanded','false');knopfOffen.focus({preventScroll:true});knopfOffen=null}}); }
@@ -772,30 +785,32 @@ function haengeAuf(){ if(!sicht||!freieTage.length) return; freieTage.forEach((e
 
 /* ── Szene ── */
 let vase=null, W=0,H=0, qual=1, hdpr=1; const GUETE=new URLSearchParams(location.search).get('guete');
-const auftakt=$('.auftakt'), leinwand=$('#vase'), buehne=$('.buehne');
+const auftakt=$('.auftakt'), grund=$('.grund'), titel=$('.titel'), leinwand=$('#vase'), buehne=$('.buehne');
 const EINHEIT=620;                               // Bildpunkte je Bauchradius bei den flachen Baendern: legt den Lichtgang fest
 let zeiger=[0,0], ziel=[0,0], p=0, pz=0, gemessen=0;
 /* Einstellungen der Kamera entlang des Scrollwegs (in Fensterhoehen). hoehe = sichtbare Hoehe in Bauchradien. */
 function fahrt(){
-  const a=W/H, k=HOCHKANT.matches;
-  if(k){ const e=Math.max(200,Math.min(W/.74,(H-56-300)/.84)), h0=H/e, ganz=Math.max(2.2/a,4.1), mittel=Math.max(1.75/a,2.5), ef=Math.min(W/.92,H*.52), hf=H/ef;
-    const oben=2.232, cy=beiS(oben)[1]+56/e-h0/2;
-    return [{p:0,h:h0,cx:.13,cy,fov:.62,dreh:.135,ab:0,laz:1.12,lh:.50,n:0},{p:.95,h:ganz,cx:0,cy:1.62-ganz*.02,fov:.44,dreh:1.5,ab:0,laz:-.70,lh:.62,n:.05},
-      {p:1.5,h:mittel,cx:0,cy:2.55-mittel*.12,fov:.44,dreh:Math.PI,ab:0,laz:-.7,lh:.6,n:.10},{p:1.72,h:mittel,cx:0,cy:2.5-mittel*.12,fov:.44,dreh:Math.PI,ab:0,laz:-.7,lh:.6,n:.10},
-      {p:2.34,h:hf,cx:0,cy:Y_MITTE+(2.29-S_MITTE)-hf/2,fov:.44,dreh:Math.PI,ab:1,laz:-.62,lh:.62,n:0}]; }
-  const cx=Math.max(-.05,.77-.4*a), g=3.9, m=1.95, hf=Math.max(1.29,a<1.5?1.29*1.5/a*.9:1.29);
-  return [{p:0,h:.79,cx,cy:1.80,fov:.66,dreh:.40,ab:0,laz:1.34,lh:.46,n:0},{p:.95,h:g,cx:-.175*a*g,cy:1.58,fov:.42,dreh:1.25,ab:0,laz:-.70,lh:.62,n:.05},
-    {p:1.45,h:m,cx:-.19*a*m,cy:2.42,fov:.42,dreh:Math.PI,ab:0,laz:-.74,lh:.6,n:.13},{p:1.70,h:m*.97,cx:-.185*a*m,cy:2.40,fov:.42,dreh:Math.PI,ab:0,laz:-.72,lh:.6,n:.13},
-    {p:2.32,h:hf,cx:0,cy:Y_MITTE+(2.262-S_MITTE)-hf/2,fov:.42,dreh:Math.PI,ab:1,laz:-.62,lh:.62,n:0}];
+  const a=W/H, P=Math.PI, ende=Math.max(2.16,(buehne.offsetHeight-H)/H), unten=(s,h)=>Y_MITTE+(s-S_MITTE)-h/2;      // Bildmitte, wenn die flache Wand oben bei s beginnt
+  if(HOCHKANT.matches){ const e=Math.max(200,Math.min(W/.74,(titel.offsetTop-68)/.86)), h0=H/e, ganz=Math.max(2.2/a,4.1), mittel=Math.max(1.75/a,2.5), ef=Math.min(W/.92,H*.52), hf=H/ef;
+    const cy=beiS(2.232)[1]+56/e-h0/2; rand=[2.70,hf];
+    return [{p:0,h:h0,cx:.13,cy,fov:.62,dreh:.135,ab:0,laz:1.12,lh:.50,n:0},{p:.88,h:ganz,cx:0,cy:1.62-ganz*.02,fov:.44,dreh:1.5,ab:0,laz:-.70,lh:.62,n:.05},
+      {p:1.36,h:mittel,cx:0,cy:2.55-mittel*.12,fov:.44,dreh:P-.17,ab:0,laz:-.74,lh:.6,n:.10},{p:1.54,h:mittel*.92,cx:0,cy:2.5-mittel*.10,fov:.44,dreh:P-.03,ab:0,laz:-.6,lh:.6,n:.10},
+      {p:2.14,h:hf,cx:0,cy:unten(2.70,hf),fov:.44,dreh:P,ab:1,laz:-.56,lh:.62,n:0},{p:ende,h:hf,cx:0,cy:unten(2.70,hf),fov:.44,dreh:P,ab:1,laz:-.40,lh:.62,n:0}]; }
+  const g=3.9, m=1.95, hf=Math.max(1.29,a<1.5?1.29*1.5/a*.9:1.29); rand=[2.262,hf];
+  return [{p:0,h:.79,cx:Math.max(-.05,.77-.4*a),cy:1.80,fov:.66,dreh:.50,ab:0,laz:1.40,lh:.46,n:0},{p:.82,h:g,cx:-.175*a*g,cy:1.58,fov:.42,dreh:1.25,ab:0,laz:-.70,lh:.62,n:.05},
+    {p:1.28,h:m,cx:-.19*a*m,cy:2.42,fov:.42,dreh:P-.18,ab:0,laz:-.76,lh:.6,n:.13},{p:1.50,h:m*.93,cx:-.18*a*m,cy:2.38,fov:.42,dreh:P-.03,ab:0,laz:-.60,lh:.6,n:.13},
+    {p:2.08,h:hf,cx:0,cy:unten(2.262,hf),fov:.42,dreh:P,ab:1,laz:-.56,lh:.62,n:0},{p:ende,h:hf,cx:0,cy:unten(2.262,hf),fov:.42,dreh:P,ab:1,laz:-.42,lh:.62,n:0}];
 }
-let F=[];
-function lage(q){ let i=0; while(i<F.length-2&&q>F[i+1].p) i++; const a=F[i],b=F[i+1],t=weich(klemm((q-a.p)/(b.p-a.p),0,1)),o={};
+let F=[], rand=[2.262,1.29], HS=0, schriftfeld=null;
+function lage(q){ let i=0; while(i<F.length-2&&q>F[i+1].p) i++; const a=F[i],b=F[i+1],t0=klemm((q-a.p)/(b.p-a.p),0,1),t=.68*t0+.32*weich(t0),o={};   // jeder Radschritt bewegt etwas, auch am Anfang eines Abschnitts
   for(const k in a) o[k]=k==='h'?Math.exp(misch(Math.log(a.h),Math.log(b.h),t)):misch(a[k],b[k],t);
   const d=o.h/2/Math.tan(o.fov/2), n=o.n*d; return {o,kam:[o.cx,o.cy+n,1+Math.sqrt(Math.max(d*d-n*n,.01))],ziel:[o.cx,o.cy,1]}; }
 function zeichneVase(){
   const w=Math.round(W*hdpr*qual),h=Math.round(H*hdpr*qual); if(leinwand.width!==w||leinwand.height!==h){leinwand.width=w;leinwand.height=h}
-  const {o,kam,ziel:z}=lage(p), f=1-o.ab*.4, weg=1-weich(klemm((p-.05)/.17,0,1)); auftakt.style.opacity=weg; auftakt.classList.toggle('fort',weg<.05);
-  vase.vasenbild({W:w,H:h,kam,ziel:z,fov:o.fov,dreh:o.dreh+zeiger[0]*.035*(1-o.ab),ab:o.ab,laz:o.laz+zeiger[0]*.22*f,lh:o.lh-zeiger[1]*.12*f}); vase.stand.verstellt=false;
+  const {o,kam,ziel:z}=lage(p), f=1-o.ab*.4, weg=1-weich(klemm((p-.03)/.15,0,1)); auftakt.style.opacity=weg; auftakt.classList.toggle('fort',weg<.05);
+  grund.style.opacity=HOCHKANT.matches?1:1-weich(klemm((p-1.48)/.26,0,1));
+  const t=schriftfeld;                                                         // Lampe auf der Wandschrift, wandert mit ihr
+  vase.vasenbild({lampe:t&&[t.x/W,1-(t.y-scrollY)/H,t.b/W,t.h/H],W:w,H:h,kam,ziel:z,fov:o.fov,dreh:o.dreh+zeiger[0]*.035*(1-o.ab),ab:o.ab,laz:o.laz+zeiger[0]*.22*f,lh:o.lh-zeiger[1]*.12*f}); vase.stand.verstellt=false;
 }
 /* Fensterpunkt → (th,s) auf der ruhenden Vase im ersten Bild */
 function treffe(x,y){ const {kam,o}=lage(0), k=o.h/H, dx=o.cx+(x-W/2)*k-kam[0], dy=o.cy-(y-H/2)*k-kam[1], dz=1-kam[2]; let r=.97,P=[0,0,0];
@@ -805,8 +820,8 @@ const beiY=y=>{let i=8;while(i<NETZ.length-1&&(NETZ[i][1]<y||NETZ[i][2]<0)&&NETZ
 /* Der Name wird auf die Vase gemalt, genau dort, wo die Ueberschrift steht */
 function maleName(){
   const S=$$('.titel h1 span'),rs=S.map(e=>e.getBoundingClientRect()),off=scrollY; const x0=Math.min(...rs.map(r=>r.left))-6,x1=Math.max(...rs.map(r=>r.right))+6,y0=rs[0].top+off-6,y1=rs[1].bottom+off+6;
-  const q=Math.min(2.4,2048/(x1-x0)), c=document.createElement('canvas');c.width=Math.round((x1-x0)*q);c.height=Math.round((y1-y0)*q);const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.fillStyle='#fff';
-  S.forEach((e,i)=>{const fs=parseFloat(getComputedStyle(e).fontSize);g.font=`${fs*q}px Amphora`;g.textBaseline='alphabetic';const m=g.measureText(e.textContent), hoch=m.fontBoundingBoxAscent/q,tief=m.fontBoundingBoxDescent/q, zh=rs[i].height; const basis=rs[i].top+off+(zh-(hoch+tief))/2+hoch; g.fillText(e.textContent,(rs[i].left-x0)*q,(basis-y0)*q)});
+  const q=Math.min(2.4,2048/(x1-x0)), c=document.createElement('canvas');c.width=Math.round((x1-x0)*q);c.height=Math.round((y1-y0)*q);const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.fillStyle=g.strokeStyle='#fff';
+  S.forEach((e,i)=>{const fs=parseFloat(getComputedStyle(e).fontSize);g.font=`${fs*q}px Amphora`;g.textBaseline='alphabetic';const m=g.measureText(e.textContent), hoch=m.fontBoundingBoxAscent/q,tief=m.fontBoundingBoxDescent/q, zh=rs[i].height; const basis=rs[i].top+off+(zh-(hoch+tief))/2+hoch; const at=[e.textContent,(rs[i].left-x0)*q,(basis-y0)*q]; g.lineWidth=fs*q*.024; g.fillText(...at); g.strokeText(...at)});
   const ym=(y0+y1)/2,xm=(x0+x1)/2,l=treffe(x0,ym),r=treffe(x1,ym),o=treffe(xm,y0),u=treffe(xm,y1);
   vase.name(c,[l[0],r[0],u[1],o[1]],HOCHKANT.matches?0:1);   // th links/rechts, s unten/oben
   html.classList.add('gemalt');
@@ -847,8 +862,8 @@ function kacheln(){ for(const [n,s] of [['ton',20],['glanz',30]]){const c=docume
 let laeuft=false, zuletzt=0, mittel=0, zahl=0, buehneDa=true, wechsel=true, letztY=-1;
 function weiter(){ if(!laeuft&&vase&&!document.hidden){laeuft=true;zuletzt=performance.now();requestAnimationFrame(bild)} }
 function bild(t){
-  if(!laeuft) return; const dt=Math.min(.1,(t-zuletzt)/1000)||.016; zuletzt=t;
-  const y=scrollY, k=1-Math.exp(-dt*7), kz=1-Math.exp(-dt*3.2); pz=RUHIG?0:klemm(y/H,0,2.6); const alt=p, za=zeiger[0]+zeiger[1]*3;
+  if(!laeuft) return; const dt=klemm((t-zuletzt)/1000,.001,.1); zuletzt=t;
+  const y=scrollY, k=1-Math.exp(-dt*7), kz=1-Math.exp(-dt*3.2); pz=RUHIG?0:klemm(y/H,0,2.4); const alt=p, za=zeiger[0]+zeiger[1]*3;
   p+= (pz-p)*k; if(Math.abs(pz-p)<.0004) p=pz; if(GUETE&&Math.abs(pz-p)>.5) p=pz;
   zeiger=zeiger.map((v,i)=>v+(ziel[i]-v)*kz); const zb=Math.abs(ziel[0]-zeiger[0])+Math.abs(ziel[1]-zeiger[1]); const bewegt=Math.abs(p-alt)>1e-5||Math.abs(zeiger[0]+zeiger[1]*3-za)>2e-4, roll=y!==letztY; letztY=y;
   const unten=y>buehne.offsetHeight-2;
@@ -859,23 +874,27 @@ function bild(t){
   if(p!==pz||zb>.002||roll||wechsel||baender.some(b=>b.da&&b.alt)) requestAnimationFrame(bild); else laeuft=false;
 }
 function vermesse(){
-  const w=html.clientWidth,h=innerHeight; if(w===W&&(h===H||(HOCHKANT.matches&&Math.abs(h-H)<130&&W))) return; W=w;H=HOCHKANT.matches?$('.rahmen').offsetHeight||h:h; hdpr=GUETE?+GUETE:Math.min(devicePixelRatio||1,HOCHKANT.matches?1.5:1.75);
+  const w=html.clientWidth,h=$('.rahmen').offsetHeight; if(w===W&&h===H) return;      // Rahmen in lvh: die Adressleiste des Telefons aendert nichts
+  W=w;H=h;HS=auftakt.offsetHeight||h; hdpr=GUETE?+GUETE:Math.min(devicePixelRatio||1,HOCHKANT.matches?1.5:1.75);
   F=fahrt(); if(!HOCHKANT.matches){   // Feldkante und lesbarer linker Rand der Vase, damit Schrift und Malerei aufeinander sitzen
     const f=F[0],d=f.h/2/Math.tan(f.fov/2),px=(w_,r_)=>W/2+(Math.sin(w_)*r_-f.cx)*d/(d+1-Math.cos(w_)*r_)/f.h*H;
     html.style.setProperty('--feld',Math.round(px(f.dreh-.40,.97))+'px'); html.style.setProperty('--links',Math.round(Math.max(W*.036,px(-1.12,.95)))+'px'); }
+  const t=grund.firstElementChild, r=t.getBoundingClientRect(); schriftfeld=HOCHKANT.matches?null:{x:r.left+r.width*.47,y:r.top+scrollY+r.height/2,b:r.width*.5,h:r.height/2};
+  html.style.setProperty('--hub',Math.round(H-(rand[0]-1.365)/rand[1]*H)+'px');        // die Woche schliesst an den Maeander an
   baender.forEach(b=>{b.alt=true}); if(vase) maleName(); wechsel=true; weiter();
 }
 async function start(){
   try{
-    vermesse(); const [v]=await Promise.all([baueVase(leinwand,HOCHKANT.matches),document.fonts.load('80px Amphora','Trojan Performance')]); vase=v;
+    vermesse(); const [v]=await Promise.all([baueVase(leinwand,HOCHKANT.matches),document.fonts.load('80px Amphora','Trojan Performance')]); vase=v; W=0; vermesse();                     // noch einmal mit der richtigen Schrift
     leinwand.addEventListener('webglcontextlost',e=>{e.preventDefault();ohne()});
-    kacheln(); maleName(); richteBaender(); p=pz=RUHIG?0:klemm(scrollY/H,0,2.6); zeichneVase(); wechsel=false; html.dataset.bereit='';
-    addEventListener('scroll',weiter,{passive:true}); addEventListener('resize',vermesse); document.addEventListener('visibilitychange',()=>{laeuft=false;weiter()});
+    kacheln(); maleName(); richteBaender(); p=pz=RUHIG?0:klemm(scrollY/H,0,2.4); zeichneVase(); wechsel=false; html.dataset.bereit='';
+    addEventListener('scroll',weiter,{passive:true}); auftakt.addEventListener('focusin',()=>{if(scrollY>H*.03)scrollTo({top:0,behavior:'instant'})});   // Tastatur: der Kopf ist weiter unten ausgeblendet
+     addEventListener('resize',vermesse); document.addEventListener('visibilitychange',()=>{laeuft=false;weiter()});
     if(!RUHIG) addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;ziel=[e.clientX/W*2-1,e.clientY/H*2-1];weiter()},{passive:true});
     weiter();
   }catch(f){ console.info('Vase nicht verfuegbar:',f.message); ohne(); }
 }
-function ohne(){ const woche=$('#woche'), vor=woche.getBoundingClientRect().top; vase=null; laeuft=false; auftakt.style.opacity='';auftakt.classList.remove('fort'); html.classList.remove('dreht','gemalt'); html.classList.add('ohnegl'); html.style.removeProperty('--feld'); html.style.removeProperty('--links'); html.dataset.bereit='';
+function ohne(){ const woche=$('#woche'), vor=woche.getBoundingClientRect().top; vase=null; laeuft=false; auftakt.style.opacity=grund.style.opacity='';auftakt.classList.remove('fort'); html.classList.remove('dreht','gemalt'); html.classList.add('ohnegl'); html.style.removeProperty('--feld'); html.style.removeProperty('--links'); html.dataset.bereit='';
   if(vor<innerHeight) scrollBy({top:woche.getBoundingClientRect().top-vor,behavior:'instant'}); }   // Kontext mitten auf der Seite verloren: Leseort halten
 start();
 </script>
