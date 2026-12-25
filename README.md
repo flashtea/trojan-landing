@@ -1,4 +1,4 @@
-# Trojan Performance — zweiundzwanzig Entwürfe
+# Trojan Performance — einunddreißig Entwürfe
 
 Startseiten-Entwürfe für [trojanperformance.at](https://www.trojanperformance.at/),
 statisch gehostet auf GitHub Pages.
@@ -222,6 +222,35 @@ eigene Scrollhöhe — an ihrer Stelle zeigt sie den Himmel, den sie verdeckt. �
 Kante bleibt jetzt höchstens eine Stufe Unterschied, am Desktop wie am Telefon. Das Korn
 liegt dafür über der Leiste statt darunter.
 
+## Neunte Runde — neun, die weiter gehen
+
+Die fünf aus der engeren Auswahl, weitergebaut mit Tiefe, Material und Licht in Echtzeit,
+und vier neue. Die Originale stehen unverändert daneben. Alle neun sind nach dem Schnitt
+gebaut (`werkzeug/schnitt.md`).
+
+| Entwurf | aus | Idee |
+|---|---|---|
+| [`arena-ii/`](arena-ii/) | Arena | Das Foto wird ein Raum, das Hallenlicht geht Bank für Bank an (noch in Arbeit) |
+| [`matrix-ii/`](matrix-ii/) | Matrix | Eine Wand aus Stahlstiften, aus der sich Athleten drücken |
+| [`phalanx-ii/`](phalanx-ii/) | Phalanx | Eine Plakatwand aus drehenden Lamellen |
+| [`rotstift-ii/`](rotstift-ii/) | Rotstift | Eine einzige Linie zeichnet die ganze Seite |
+| [`puls-ii/`](puls-ii/) | Puls | Eine fallende Hantel, deren Stoßwelle durch Bild und Schrift läuft |
+| [`scheibe/`](scheibe/) | neu | Hantelscheiben als Räume in den Wettkampffarben |
+| [`horizont/`](horizont/) | neu | Ein Tag über dem See, mit der Kontur der Karawanken aus Höhendaten |
+| [`kreide/`](kreide/) | neu | Athleten verdichten sich aus Magnesiastaub |
+| [`amphora/`](amphora/) | neu | Das Gym auf einer griechischen Vase, die sich zur Seite abrollt |
+
+Der Wochenplan zeigt hier sieben Tage ab dem nächsten Kurs, damit er in Ferienwochen
+nicht leer steht. Jeder Entwurf hat eine lesbare Fassung ohne WebGL, ohne Skript und
+unter `prefers-reduced-motion`. `?guete=<0.4–1>` hält die Bildqualität fest.
+
+Gemessen wurde nur mit Software-Grafik. **Nicht geprüft:** Bildrate und Wärme auf echten
+Geräten, Safari und Firefox, Vorleseprogramme, der Ton in `puls-ii`.
+
+Bildtiefen und Freisteller liegen in `assets/tiefe/` und `assets/frei/`, Schriftlizenzen in
+`assets/fonts/LIZENZEN.md`. Gemeinsame Regeln und Prüfwerkzeuge: `werkzeug/buehne.md`,
+`werkzeug/blick.cjs`, `werkzeug/pruef.py`.
+
 ## Bauen
 
 ```bash
@@ -247,7 +276,7 @@ python3 -m http.server 8099 --bind 127.0.0.1
 src/          Quellen mit Platzhaltern — hier wird editiert
 assets/       Fotos und Logo von trojanperformance.at, Vorschaubilder
 build.sh      Platzhalter -> Pfade, WebP-Zwillinge
-index.html    Übersicht: fünf Entwürfe gross, siebzehn Studien als Kontaktbogen
+index.html    Übersicht: neunte Runde oben, fünf Entwürfe gross, siebzehn Studien
 ```
 
 `index.html` wird **nicht** von `build.sh` erzeugt und ist von Hand zu pflegen. Kommt ein
@@ -290,7 +319,9 @@ liegen unter `assets/fonts/` und werden vom eigenen Host geladen.
 - Der Zusatz „Und wenn drei nicht gehen: zwei gehen auch." ist auf Kundenwunsch aus
   allen Entwürfen entfernt.
 - Auf der Live-Seite stehen die Open-Gym-Zeiten an zwei Stellen unterschiedlich
-  (22:00 bzw. 21:00, Samstag 06:00–21:00 bzw. 08:00–11:00). Ungeklärt.
+  (22:00 bzw. 21:00, Samstag 06:00–21:00 bzw. 08:00–11:00). Ungeklärt. Alle neun Entwürfe
+  der neunten Runde nennen 06:00–22:00; bei `horizont` hängen auch Anfang und Ende der
+  Seite daran („Um sechs ist es noch dunkel", „Um zehn geht das Licht aus").
 - Offen bleiben Kundenstimmen und was als triftiger Grund für eine Vertragsübertragung
   gilt.
 - Vor einem echten Livegang jede Zahl gegen die Angaben des Kunden prüfen.
