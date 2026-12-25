@@ -230,7 +230,7 @@ gebaut (`werkzeug/schnitt.md`).
 
 | Entwurf | aus | Idee |
 |---|---|---|
-| [`arena-ii/`](arena-ii/) | Arena | Das Foto wird ein Raum, das Hallenlicht geht Bank für Bank an (noch in Arbeit) |
+| [`arena-ii/`](arena-ii/) | Arena | Das Foto wird ein Raum, das Hallenlicht geht Bank für Bank an |
 | [`matrix-ii/`](matrix-ii/) | Matrix | Eine Wand aus Stahlstiften, aus der sich Athleten drücken |
 | [`phalanx-ii/`](phalanx-ii/) | Phalanx | Eine Plakatwand aus drehenden Lamellen |
 | [`rotstift-ii/`](rotstift-ii/) | Rotstift | Eine einzige Linie zeichnet die ganze Seite |

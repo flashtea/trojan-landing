@@ -58,11 +58,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .gl .da .z{color:transparent}
 .still-bild{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--nacht)}
 .still-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(1.35)}
-.still-bild::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,13,.5),transparent 30%,rgba(4,7,13,.2) 60%,rgba(4,7,13,.92)),linear-gradient(#2f66ad,#183e76);mix-blend-mode:multiply}
-.still-bild::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(111,170,240,0) 52%,rgba(111,170,240,.26) 52.15%,rgba(57,113,183,.10));mix-blend-mode:screen}
+.still-bild::after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,13,.5),transparent 30%,rgba(4,7,13,.2) 60%,rgba(4,7,13,.92)),linear-gradient(#2f66ad,#183e76);mix-blend-mode:multiply}
+.still-bild::before{content:'';pointer-events:none;position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(111,170,240,0) 52%,rgba(111,170,240,.26) 52.15%,rgba(57,113,183,.10));mix-blend-mode:screen}
 .gl .still-bild{display:none}
 /* ohne Halle trägt ein Verlauf den Text; mit Halle macht sie es unten selbst dunkel */
-html:not(.gl) .buehne::after,html:not(.gl) .schild::after{content:'';position:absolute;inset:auto 0 0;height:min(300px,40svh);background:linear-gradient(transparent,rgba(4,7,13,.88) 62%);z-index:-1}
+html:not(.gl) .buehne::after,html:not(.gl) .schild::after{content:'';pointer-events:none;position:absolute;inset:auto 0 0;height:min(300px,40svh);background:linear-gradient(transparent,rgba(4,7,13,.88) 62%);z-index:-1}
 .vorspann{color:var(--text);max-width:27em}
 /* ── Halle ── */
 .hero{--weg:44svh}
@@ -73,7 +73,7 @@ html:not(.gl) .buehne::after,html:not(.gl) .schild::after{content:'';position:ab
 .taten{display:flex;gap:10px;flex-wrap:wrap}
 /* ── Lichttafel ── */
 .dicht{position:relative;padding:clamp(72px,12svh,132px) var(--rand) clamp(84px,14svh,150px)}
-.dicht::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgba(4,7,13,.60) 13%,rgba(4,7,13,.60) 94%,transparent)}
+.dicht::before{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgba(4,7,13,.60) 13%,rgba(4,7,13,.60) 94%,transparent)}
 .ohnegl .dicht::before{background:linear-gradient(#04070d,#071022 40%,#04070d)}
 .titel{font-size:clamp(34px,5.6vw,92px);max-width:16em;text-wrap:balance}
 .tafel-kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,5svh,54px)}
@@ -95,7 +95,7 @@ html:not(.gl) .buehne::after,html:not(.gl) .schild::after{content:'';position:ab
 .los .an .schalter::before{animation:zuenden .5s linear}
 @keyframes zuenden{0%,9%,26%,46%{background:#22324b;box-shadow:none}4%,34%{background:#ffcf96;box-shadow:0 0 10px 1px rgba(255,183,101,.5)}58%{background:#ffe9cd;box-shadow:0 0 20px 3px rgba(255,183,101,.6)}}
 .liste{grid-row:2;list-style:none;padding:10px 0 26px;position:relative;isolation:isolate}
-.liste::before{content:'';position:absolute;inset:-74px -9px 0;z-index:-1;background:radial-gradient(120% 100% at 50% 0,rgba(111,150,205,.30),rgba(57,113,183,.13) 45%,transparent 78%);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);opacity:0;transition:opacity .3s}
+.liste::before{content:'';position:absolute;pointer-events:none;inset:-74px -9px 0;z-index:-1;background:radial-gradient(120% 100% at 50% 0,rgba(111,150,205,.30),rgba(57,113,183,.13) 45%,transparent 78%);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);opacity:0;transition:opacity .3s}
 .an .liste::before{opacity:1}
 .kurs{display:block;width:100%;min-height:52px;padding:7px 4px 8px;color:var(--text);line-height:1.25;border-radius:2px;transition:color .25s,background .2s}
 .kurs time{display:block;font-weight:750;font-size:clamp(18px,1.55vw,25px);font-stretch:112%;font-variant-numeric:tabular-nums;color:#dbe5f3;line-height:1.15}
@@ -106,19 +106,19 @@ html:not(.gl) .buehne::after,html:not(.gl) .schild::after{content:'';position:ab
 .hinweis{margin-top:22px;color:var(--text);font-size:15.5px}
 /* ── Coach ── */
 .grund{--weg:50svh}
-.grund h2 .klein::before{content:'';position:absolute;inset:-1.5em -2.2em -1.3em;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,13,.84),rgba(4,7,13,.72) 55%,transparent)}
+.grund h2 .klein::before{content:'';pointer-events:none;position:absolute;inset:-3.4em -6em -2.2em;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,13,.74),rgba(4,7,13,.66) 30%,rgba(4,7,13,.42) 55%,rgba(4,7,13,.16) 78%,transparent)}
 .grund h2 .klein{position:absolute;isolation:isolate;left:var(--rand);bottom:calc(max(104px,13.5svh) + min((100vw - 2*var(--rand))/5.34,40svh)*.70 + 18px);font-size:clamp(20px,2.25vw,36px);line-height:1.02}
 .grund .z{left:calc(var(--rand) - .02em);bottom:calc(max(104px,13.5svh) - .13em);font-size:min(calc((100vw - 2*var(--rand))/5.34),40svh)}
 .grund .vorspann{position:absolute;left:var(--rand);right:var(--rand);bottom:clamp(20px,3.4svh,40px);max-width:52em}
 /* ── Preis ── */
 .schild{position:relative;height:100svh;min-height:540px}
 /* das Dunkel unter dem Text wandert mit ihm über die Kettlebells */
-.preis .schild::before{content:'';position:absolute;inset:auto 0 0;height:min(230px,30svh);z-index:-1;background:linear-gradient(90deg,rgba(4,7,13,.76),rgba(4,7,13,.56) 34%,rgba(4,7,13,0) 62%);-webkit-mask:linear-gradient(transparent,#000 85%);mask:linear-gradient(transparent,#000 85%)}
+.preis .schild::before{content:'';pointer-events:none;position:absolute;inset:auto 0 0;height:min(230px,30svh);z-index:-1;background:linear-gradient(90deg,rgba(4,7,13,.76),rgba(4,7,13,.56) 34%,rgba(4,7,13,0) 62%);-webkit-mask:linear-gradient(transparent,#000 85%);mask:linear-gradient(transparent,#000 85%)}
 .preis h2 .z{left:calc(var(--rand) - .04em);top:max(64px,10.5svh);font-size:min(calc((100vw - 2*var(--rand))/3.5),50svh)}
 .preis .neben{position:absolute;left:var(--rand);right:var(--rand);bottom:clamp(24px,4svh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
 .preis .neben p{font-size:clamp(19px,1.9vw,29px);line-height:1.25;color:#fff;font-weight:600;font-stretch:108%;max-width:21em}
 .tarife{position:relative;padding:clamp(40px,8svh,90px) var(--rand) clamp(80px,17svh,170px)}
-.tarife::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,7,13,.76),rgba(4,7,13,.56) 34%,rgba(4,7,13,0) 62%);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.tarife::before{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,7,13,.76),rgba(4,7,13,.56) 34%,rgba(4,7,13,0) 62%);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 .tarife:has(details[open])::before{background:linear-gradient(transparent,rgba(4,7,13,.72) 130px),linear-gradient(90deg,rgba(4,7,13,.76),rgba(4,7,13,.56) 34%,rgba(4,7,13,0) 62%);-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
 .tarife>*{max-width:1180px}
 .tarife>p{font-size:clamp(18px,1.5vw,21px);max-width:33em;margin-bottom:30px}
@@ -141,7 +141,7 @@ details[open] summary::after{background-image:linear-gradient(#fff0dc,#ffb765);b
 .coaches h2{position:absolute;left:var(--rand);top:max(92px,12.5svh);font-size:clamp(28px,4.1vw,70px);line-height:.96}
 .namen{position:absolute;inset:auto 0 0;height:70%;list-style:none;padding:0}
 .namen li{position:absolute;inset:0 auto 0 calc(var(--m)*100%);width:23%;transform:translateX(-50%)}
-.namen::before{content:'';position:absolute;inset:auto 0 0;height:min(190px,27svh);z-index:-1;background:linear-gradient(transparent,rgba(4,7,13,.80) 46%,rgba(4,7,13,.88))} /* Unterarme sind hell, Namen auch */
+.namen::before{content:'';pointer-events:none;position:absolute;inset:auto 0 0;height:min(190px,27svh);z-index:-1;background:linear-gradient(transparent,rgba(4,7,13,.80) 46%,rgba(4,7,13,.88))} /* Unterarme sind hell, Namen auch */
 .name{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 6px clamp(26px,4.6svh,48px);color:var(--text)}
 .name b{font-family:'Arena Halle';font-weight:900;text-transform:uppercase;font-size:clamp(17px,2.15vw,38px);line-height:1;color:#dfe8f4;transition:color .3s;text-shadow:0 1px 14px #04070d}
 .name span{font-size:16px;min-height:1.5em;margin-top:6px;text-shadow:0 1px 10px #04070d}
@@ -437,13 +437,24 @@ uniform vec3 uFlanke[4]; // vier Ebenen durch den Scheinwerfer: die Blendenschie
 uniform vec4 uHand;      // Handlampe, w: Helligkeit
 uniform float uZeit;
 uniform vec3 uGrund;      // Farbe des Grundlichts
+uniform float uEbene;     // > 0: zwei Schichten, eine Person vor Boden und flacher Wand (Kehrwert ihrer Tiefe)
 uniform float uWand;      // 1: über dem Foto geht die Wand weiter, nicht die Halle
 const vec3 KEILF=vec3(.66,.83,1.), WARM=vec3(1.,.60,.27);
 vec2 zuPx(vec3 q){ return vec2(q.x/q.z*uG.z+uG.x*.5, q.y/q.z*uG.z+uG.w); }
 float bodenW(float py){ return max((py-uG.w)/(uG.z*max(uHalle.x,.01)),.0); }
 float deckeW(float py){ return max((uG.w-py)/(uG.z*max(-uHalle.y,.01)),.0); }
+#ifdef EBENE
+// Räume mit zwei Schichten: links in der Karte die Tiefe der Person, rechts ihre Maske
+// Die Tiefe wird weich gelesen: acht Bit allein geben an streifendem Licht Stufen
+float naheW(vec2 p){ float e=textureLod(tKante,vec2(clamp(p.x/uG.x,.010,.990)*.5,clamp(p.y/uG.y,.01,.99)),3.).r; return e*e*uBild.w; }
+float maske(vec2 p,float l){ return p.y<0.||p.y>uG.y?0.:textureLod(tKante,vec2(.5+clamp(p.x/uG.x,.004,.998)*.5,p.y/uG.y),l).r; }
+float ferneW(vec2 p){ float b=bodenW(p.y),h=max(.03-abs(b-uEbene),0.)/.03; return max(b,uEbene)+h*h*.0075; }
+#endif
 // Kehrwert der Tiefe, vordere Schicht. Ausserhalb des Fotos geht die Halle weiter.
 float vorn(vec2 p){
+#ifdef EBENE
+  return maske(p,0.)>.5?naheW(p):ferneW(p);
+#endif
   vec2 c=clamp(p,vec2(1.),uG.xy-1.);
   float e=texture(tKante,vec2(c.x/uG.x*.5,c.y/uG.y)).r, w=e*e*uBild.w;
   if(uHalle.x>0.&&p.y>uG.y-24.) w=mix(w,bodenW(p.y),smoothstep(-24.,6.,p.y-uG.y));
@@ -482,16 +493,21 @@ const RAUMSCHATTER=GEMEIN+`
 in vec2 vS; out vec4 o;
 uniform int uSchritte; uniform vec4 uTon; // Belichtung, Buntheit, Grundlicht, Glanz
 uniform vec4 uFenster;                     // helles Fenster im Foto: Dämmerung statt Mittag
+uniform vec4 uKopf;                       // ein Gesicht: kein Relief aus dem Foto, nur weiches Licht
 uniform float uWeich,uVorzug,uSchrift,uOben,uHintenK,uWach; uniform vec4 uStueck; // uStueck: ein Fleck nackter Boden im Foto
 uniform vec2 uLeer;                     // so viel näher zählt die Schrift, wenn sie an Dinge stösst
 uniform vec4 uStart;                       // Startlinie am Boden: z, Breite, Deckung, –
-struct Flaeche{ vec3 P,N,farbe; vec4 E; float vis,ao,glanz; };
+struct Flaeche{ vec3 P,N,farbe; vec4 E; float vis,ao,glanz,boden,hand; };
 vec3 haupt(vec3 c){ return vec3(dot(c,vec3(.2126,.7152,.0722))); }
 Flaeche ding(vec2 p,float w,vec3 d,vec3 C){
   Flaeche s; s.P=C+d*(1./w-C.z);
   float aus=max(smoothstep(-10.,20.,p.y-uG.y)*step(.01,uHalle.x),0.), auf=smoothstep(6.,-26.,p.y);
   vec2 uv=clamp(p,vec2(.5),uG.xy-.5)/uG.xy; vec3 f;
+#ifdef EBENE
+  f=textureLod(tFoto,uv,0.).rgb;
+#else
   f=texture(tFoto,uv).rgb;
+#endif
   // Boden unterhalb des Fotos: ein ruhiges Stück desselben Bodens, gespiegelt gekachelt
   float weit=max(p.y-uG.y,0.);
   if(aus>0.){ vec2 m=vec2(s.P.x,s.P.z)*95.; m=abs(mod(m,2.*uStueck.zw)-uStueck.zw); f=mix(f,texture(tFoto,(uStueck.xy+m)/uG.xy).rgb*.9,aus); }
@@ -502,12 +518,30 @@ Flaeche ding(vec2 p,float w,vec3 d,vec3 C){
   vec2 n=vec2(kachel(0,p).r,kachel(1,p).r)*2.-1.; n.y=-n.y;
   // feines Relief aus dem Foto selbst: Prägung der Scheiben, Falten, Muskeln
   if(aus<=0.&&uWand<.5){ float l0=haupt(f).r; vec2 e=1.2/uG.xy; float lx=haupt(texture(tFoto,uv+vec2(e.x,0)).rgb).r, ly=haupt(texture(tFoto,uv+vec2(0,e.y)).rgb).r;
-    n-=clamp(vec2(lx-l0,ly-l0)/(l0+.03),-1.,1.)*.32; }
+    n-=clamp(vec2(lx-l0,ly-l0)/(l0+.03),-1.,1.)*.32*(uKopf.z>0.?smoothstep(.85,1.25,length((p-uKopf.xy)/uKopf.zw)):1.); }
   if(aus>0.) n=mix(n,vec2(0,-1),aus); if(auf>0.) n=mix(n,vec2(0,1),auf);
   float nn=min(dot(n,n),.98); n*=min(1.,.99/max(sqrt(dot(n,n)),.99)); s.N=vec3(n,-sqrt(1.-nn));
+  s.hand=1.;
+#ifdef EBENE
+  { vec2 t=zuPx(uHand.xyz)-p; t*=7./max(length(t),1.); s.hand=1.-smoothstep(.08,.55,maske(p+t,2.)-maske(p-t,2.)); } // der Rand, der sich von der Handlampe wegrundet
+#endif
+  s.boden=uHalle.x>0.&&uEbene<=0.?smoothstep(.60,.86,-s.N.y)*smoothstep(.24,.09,abs(s.P.y-uHalle.x)):0.;
   s.farbe=f; s.E=vec4(kachel(2,p).r,kachel(3,p).r,kachel(4,p).r,kachel(5,p).r);
   if(aus>0.){ vec4 m=vec4(0); for(int k=0;k<4;k++){ vec2 q=vec2(p.x+(float(k)-1.5)*uG.x*.07,uG.y-26.); m+=.25*vec4(kachel(2,q).r,kachel(3,q).r,kachel(4,q).r,kachel(5,q).r); } s.E=mix(s.E,m*exp(-weit/(uG.y*.42)),aus); } s.E*=s.E*uMx;
   s.vis=mix(kachel(6,p).r,1.,max(aus,auf)); s.ao=mix(kachel(7,p).r,1.,aus); s.glanz=uTon.w; return s; }
+#ifdef EBENE
+// Alles hinter der Person: das Foto auf Boden und Wand, mit eigenem, weichem Licht in
+// Kachel 8. Wo die Person im Foto steht, liegt der zugewachsene Hintergrund.
+float teil(int i,vec2 u){ vec2 h=vec2(.012,.012); return texture(tLicht,(vec2(2)+(clamp(u,h,1.-h)+vec2(i%3,i/3))/vec2(3,2))/3.).r; }
+Flaeche fern(vec2 p,float w,vec3 d,vec3 C){
+  Flaeche s; s.P=C+d*(1./w-C.z); s.N=vec3(0.,-.42,-.9075); vec2 u=p/uG.xy, uv=clamp(p,vec2(.5),uG.xy-.5)/uG.xy;
+  float aus=smoothstep(-10.,20.,p.y-uG.y), auf=smoothstep(6.,-26.,p.y), weit=max(p.y-uG.y,0.);
+  s.farbe=mix(textureLod(tFoto,uv,0.).rgb,textureLod(tHinten,uv,0.).rgb,smoothstep(.0,.07,maske(p,2.)+maske(p,0.)));
+  if(aus>0.){ vec2 m=vec2(s.P.x,s.P.z)*95.; m=abs(mod(m,2.*uStueck.zw)-uStueck.zw); s.farbe=mix(s.farbe,textureLod(tFoto,(uStueck.xy+m)/uG.xy,0.).rgb*.9,aus); }
+  s.farbe=mix(s.farbe,vec3(.0045),auf);
+  s.E=vec4(teil(0,u),teil(1,u),teil(2,u),teil(3,u))*exp(-weit/(uG.y*.42)*.5); s.E*=s.E*uMx; s.vis=teil(4,u); s.ao=teil(5,u);
+  s.hand=1.; s.boden=smoothstep(uEbene*1.03,uEbene*1.5,bodenW(p.y)); s.glanz=uTon.w*mix(.12,1.,s.boden); return s; }
+#endif
 float schein(vec3 N,vec3 L,vec3 V,float k){ return pow(max(dot(N,normalize(L+V)),0.),k); }
 vec3 bankSchrift(vec3 P,vec3 N){ vec3 s=vec3(0); for(int i=0;i<4;i++){ vec3 D=uBankP[i].xyz-P; float d2=dot(D,D); D*=inversesqrt(d2);
     s+=uBankF[i]*uBank[i]*uBankP[i].w/d2*max(dot(D,N)*.8+.2,0.); } return s; }
@@ -518,7 +552,7 @@ vec3 front(vec3 Q,vec3 N){ vec3 v=Q-uKeil.xyz; float d2=dot(v,v); vec3 L=-v*inve
   return c*.80; }
 vec3 beleuchte(Flaeche s,vec3 d,vec3 C,float j){
   vec3 V=-normalize(d), l=haupt(s.farbe); vec3 alb=mix(l,s.farbe,uTon.y);
-  float boden=uHalle.x>0.?smoothstep(.60,.86,-s.N.y)*smoothstep(.24,.09,abs(s.P.y-uHalle.x)):0.;
+  float boden=s.boden;
   vec4 E=s.E*uBank; vec3 li=uGrund*uTon.z*(.3+.7*uWach)*(.35+.65*s.ao);
   for(int i=0;i<4;i++) if(E[i]>.001) li+=uBankF[i]*E[i]*buchstabenschatten(s.P,uBankP[i].xyz,uBankP[i].w*.3);
   li*=mix(.55,1.,s.ao); vec3 c=alb*li, sp=vec3(0);
@@ -528,7 +562,7 @@ vec3 beleuchte(Flaeche s,vec3 d,vec3 C,float j){
   if(g>.002){ float d2=dot(v,v); vec3 L=-v*inversesqrt(d2); g*=s.vis*buchstabenschatten(s.P,uKeil.xyz,.10)/d2*uKeil.w;
     c+=mix(l,s.farbe,uTon.y*.5)*KEILF*g*max(dot(s.N,L)*.94+.06,0.); sp+=KEILF*g*schein(s.N,L,V,46.)*.30; }
   // die Handlampe zeigt die wahre Farbe
-  if(uHand.w>0.){ vec3 h=uHand.xyz-s.P; float e=dot(h,h), a=uHand.w/(e+.10)*smoothstep(.0,.35,s.ao); vec3 L=h*inversesqrt(e); float nl=max(dot(s.N,L)*.93+.07,0.);
+  if(uHand.w>0.){ vec3 h=uHand.xyz-s.P; float e=dot(h,h), a=uHand.w/(e+.10)*smoothstep(.0,.35,s.ao)*s.hand; vec3 L=h*inversesqrt(e); float nl=max(dot(s.N,L)*.93+.07,0.);
     if(a*nl>.012){ a*=mix(dingschatten(s.P+s.N*(.03+.03*s.P.z),uHand.xyz,uSchritte/3+4,.5,.5),.6,smoothstep(110.,300.,length(zuPx(s.P)-zuPx(uHand.xyz))))*buchstabenschatten(s.P,uHand.xyz,.05);
       c+=mix(l,s.farbe,.80)*WARM*a*nl; sp+=WARM*a*schein(s.N,L,V,40.)*.5; } }
   c+=sp*s.glanz*(.012+l*.9);
@@ -548,17 +582,26 @@ void main(){
   vec2 px=uBild.xy+vS*uBild.z; vec3 C=uKam.xyz; float j=rausch(gl_FragCoord.xy);
   vec3 d=vec3((px.x-uG.x*.5)/uG.z,(px.y-uG.w)/uG.z,1.); d.xy-=C.xy/uKam.w; if(C.z!=0.) d.xy*=1.; 
   vec2 p0=vec2(uG.x*.5,uG.w)+d.xy*uG.z, dp=uG.z*(C.xy-C.z*d.xy);  // px(w)=p0+w·dp
-  float wm=min(uBild.w*1.02,C.z>0.?.92/C.z:9.), w1, L=length(dp)*wm;
+  float wm=min(uBild.w*1.02,C.z>0.?.92/C.z:9.), w1, w2, a1, L=length(dp)*wm; vec3 cF=vec3(0),cB,c;
+#ifdef EBENE
+  { // zwei glatte Flächen: ein paar Schritte Festpunkt genügen, kein Umriss wird abgetastet
+    w1=naheW(p0); w2=uEbene; for(int i=0;i<4;i++){ w1=naheW(p0+dp*w1); w2=ferneW(p0+dp*w2); }
+    vec2 pN=p0+dp*w1; a1=maske(pN,0.); if(a1<.997) cB=beleuchte(fern(p0+dp*w2,w2,d,C),d,C,j); else cB=vec3(0);
+    if(a1>.003){ // Farbe am Rand kommt ein, zwei Pixel weiter innen her, sonst klebt der alte Hintergrund daran
+      vec2 e=vec2(1.5,0.), g=vec2(maske(pN+e.xy,1.)-maske(pN-e.xy,1.),maske(pN+e.yx,1.)-maske(pN-e.yx,1.)); float n=length(g);
+      cF=beleuchte(ding(pN+(n>.02?g/n*2.2*(1.-a1):vec2(0)),w1,d,C),d,C,j); } }
+#else
   if(L<.4) w1=vorn(p0);
   else { int n=clamp(int(L/2.4),4,uSchritte); float w=wm, dw=wm/float(n), a=wm, b=0.; bool hit=false;
     for(int i=0;i<=n;i++){ if(vorn(p0+dp*w)>=w){ b=w; hit=true; break; } a=w; w=max(w-dw,0.); }
     if(hit) for(int i=0;i<5;i++){ float m=.5*(a+b); if(vorn(p0+dp*m)>=m) b=m; else a=m; }
     w1=max(b,.03); }
-  w1=glattW(p0+dp*w1,w1); vec2 p1=p0+dp*w1; float a1=uWand>.5?1.:deckung(p1);
+  w1=glattW(p0+dp*w1,w1); vec2 p1=p0+dp*w1; a1=uWand>.5?1.:deckung(p1);
   if(L>=.4&&uWand<.5){ vec2 r=dp/length(dp)*1.3; float x=vorn(p1+r),y=vorn(p1-r); a1*=mix(1.,smoothstep(.74,.90,min(x,y)/max(x,y)),smoothstep(.15,.25,max(x,y))); }   // der Vorhang zwischen nah und fern gehört niemandem
   // zweite Schicht nur dort, wo ein Umriss sie freigibt
-  Flaeche F=ding(p1,w1,d,C); vec3 cF=beleuchte(F,d,C,j), c; float w2=w1; vec3 cB=cF;
+  cF=beleuchte(ding(p1,w1,d,C),d,C,j); w2=w1; cB=cF;
   if(a1<.985){ w2=w1*.7; for(int i=0;i<5;i++) w2=hinten(p0+dp*w2); w2=min(glattW(p0+dp*w2,max(w2,.03)),w1); vec3 f=texture(tHinten,clamp(p0+dp*w2,vec2(.5),uG.xy-.5)/uG.xy).rgb; cB=mix(haupt(f),f,uTon.y)*uBankF[1]*uHintenK; }
+#endif
   float wO=a1>.5?w1:w2;
   // die Schrift: Scheibe zwischen zwei Ebenen, darin wandert der Strahl nach Abstand
   float pw=uBild.z/uG.z, wS=0.;
@@ -577,7 +620,7 @@ void main(){
       if(uHand.w>0.){ vec3 h=uHand.xyz-Q; float e2=dot(h,h); cs+=WARM*uHand.w*max(dot(N,h)*inversesqrt(e2),0.)/(e2+.4); } cs*=vec3(.10,.26,.56);
       cT=aF>0.?mix(cs,cT,aF):cs; }
     if(aT>.5) wS=max(wS,wT);
-    float vor=smoothstep(-uWeich,uWeich,wT*uVorzug/w1-1.);
+    float vor=uEbene>0.?0.:smoothstep(-uWeich,uWeich,wT*uVorzug/w1-1.); // bei zwei Schichten steht die Schrift immer dazwischen
     cF=mix(cF,cT,aT*vor); if(wT*uVorzug>w2) cB=mix(cB,cT,aT);
     if(aT>.5&&(vor>.5||(a1<.5&&wT*uVorzug>w2))) wO=wT; }
   c=mix(cB,cF,a1);
@@ -644,7 +687,7 @@ const kasten=(zl,x0,x1,y0,y1,z)=>[[x0+zl,y0,z],[x1+zl,y0,z],[x1,y1,z],[x0,y1,z]]
    zwei scharfen Kanten im Dunst. Beim Zünden öffnet er sich als Schlitz von links. */
 const strahl=(L,auf,x0,x1,y,z,k)=>{ const a=Math.max(auf,.012), P=[L[0]/L[2]*z,L[1]/L[2]*z], x=x0+(x1-x0)*a, hin=q=>[q+(P[0]-q)*k,y+(P[1]-y)*k,z]; return [hin(x0),hin(x),[x,y,z],[x0,y,z]]; };
 const RAEUME={
- hero:{W:1365,H:768,f:910,vh:388,boden:1.55,decke:-4.3,wm:.4821,mx:[1.338,.1544,.4614,.3733],hg:.3864,hinten:1.1,hg:.6333,
+ hero:{W:1365,H:768,f:910,vh:388,boden:1.55,decke:-4.3,wm:.4821,mx:[1.338,.1545,.5378,.3665],hg:.9478,hinten:1.1,hg:.6333,kopf:[753,326,28,42],
   quer:[1,.5,.5,.5,.5],hoch:[.46,.485,.60,.5,.56],z0:5.2,
   bank:[[-6.9,-4.2,12.6,5.2],[-4.3,-4.2,9.4,4.6],[4,-3.6,8.2,4.1],[.2,-3.4,4,6.6]],kraft:[2.6,9,3.4,1.8],
   rohre:[[-4.06,-4.3,12.15,-5.0,-4.3,13.75,0],[-7.7,-4.3,12.1,-8.5,-4.3,13.4,0],[-2.87,-4.3,10.1,-3.75,-4.3,11.6,1],[-6.5,-4.3,10.1,-7.3,-4.3,11.4,1],[-1.7,-4.3,8.1,-2.6,-4.3,9.65,1],[-.5,-4.3,6.1,-1.4,-4.3,7.6,3],[.7,-4.3,4.1,-.2,-4.3,5.6,3]],
@@ -656,7 +699,7 @@ const RAEUME={
   quer:[1,.47,.44,.66,.52],hoch:[.62,.47,.45,.5,.52],z0:3,
   bank:[[-2.8,-2.2,5.2,1.8],[-.85,-2.2,5,2],[1.1,-2.2,5,2],[2.95,-2,5.1,2]],kraft:[62,46,46,54],rohre:[],
   keil:[1.2,-1.5,.9],keilW:0,hand:[.36,.62,1.6],ton:[.80,.22,1.2,1],dicht:[.01,.0006],blende:()=>kasten(0,-1,1,-1,1,3),fahrt:p=>[(p-.5)*.16,0,0]},
- vormachen:{W:909,H:768,f:800,vh:215,boden:1.5,decke:-2.6,wm:.4698,mx:[1.184,.3562,.3654,.1604],hg:1.038,hinten:1.15,hg:1.444,
+ vormachen:{ebene:.1163,W:909,H:768,f:800,vh:215,boden:1.5,decke:-2.6,wm:.4217,mx:[.02919,.1169,.1243,.1731],hg:1,hinten:1.15,hg:1.444,
   quer:[1,.5,0,.5,.068,0],hoch:[.56,.525,.55,.5,.505],z0:4.6,schwenk:.07,stueck:[20,560,280,170],saum:[190,.85,.35],saumH:[300,.9,.5],
   bank:[[0,-2.3,10.5,8],[-2.3,-2.2,4.9,2.6],[2.3,-2.2,4.2,2.4],[1.7,-1.4,1.6,.9]],kraft:[4,10,9,16],rohre:[],
   keil:[-2.3,-2.1,1.5],keilW:14,hand:[.75,.40,3],ton:[.95,.24,1,.35],dicht:[.012,.0009],dicke:.15,
@@ -672,7 +715,7 @@ const RAEUME={
   quer:[1,.5,1,.5,1,1],hoch:[.27,.15,1,.5,.93],z0:1.6,schwenk:.02,saum:[190,.8,.35],saumH:[190,.85,.4],
   bank:[[-1.2,-.67,.97,.42],[.35,-.67,.97,.42],[-.3,-.67,.97,.42],[1.2,-.67,.97,.42]],kraft:[2.6,2.6,2.6,2.6],rohre:[],
   keil:[0,-2,1],keilW:0,hand:[.5,.3,1.2],glimm:.4,wand:true,stueck:[802,12,162,255],licht:[.70,.85,1],grund:[.12,.16,.235],ton:[1.6,.88,2.4,.2],dicht:[.01,.0012],blende:()=>kasten(0,-1,1,-1,1,3),fahrt:p=>[(p-.5)*.03,0,0]},
- kursgruppe:{W:1365,H:910,f:1200,vh:390,boden:1.1,decke:-3,wm:.4068,mx:[.06718,.2026,.54,.1547],hg:.8033,hinten:1.12,hg:.818,
+ kursgruppe:{ebene:.1351,W:1365,H:910,f:1200,vh:390,boden:1.1,decke:-3,wm:.2601,mx:[.04003,.3372,.6836,.1186],hg:1,hinten:1.12,hg:.818,
   quer:[1,.5,.62,.5,.60],hoch:[.60,.60,.56,.5,.42],z0:3,stueck:[100,775,800,110],saum:[260,.88,.42],saumH:[330,.9,.55],
   bank:[[-2.2,-2.3,8.5,2.4],[2.5,-2.2,5.6,2.2],[.3,-1.9,3.8,2.4],[-1.8,-1.5,2,1.3]],kraft:[34,8,3.4,5],rohre:[],
   keil:[-1.9,-2,1.6],keilW:16,hand:[.62,.45,3],ton:[1,.22,1,1],dicht:[.012,.0009],dicke:.16,vorzug:1.1,
@@ -685,11 +728,17 @@ const Halle=(()=>{
   const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance',depth:false,stencil:false});
   if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'))) return null;
   const guete=parseFloat(new URLSearchParams(location.search).get('guete')), klein=()=>innerWidth<760;
-  const prog=(f)=>{ const p=gl.createProgram(); for(const [a,b] of [[gl.VERTEX_SHADER,ECKE],[gl.FRAGMENT_SHADER,f]]){ const s=gl.createShader(a); gl.shaderSource(s,b); gl.compileShader(s);
-      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)&&!gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p,s); }
-    gl.bindAttribLocation(p,0,'aP'); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  // bauen fragt nichts ab und blockiert darum nicht; erst fertigen wartet auf den Treiber
+  const bauen=f=>{ const p=gl.createProgram(), t=[]; for(const [a,b] of [[gl.VERTEX_SHADER,ECKE],[gl.FRAGMENT_SHADER,f]]){ const s=gl.createShader(a); gl.shaderSource(s,b); gl.compileShader(s); gl.attachShader(p,s); t.push(s); }
+    gl.bindAttribLocation(p,0,'aP'); gl.linkProgram(p); return {p,t}; };
+  const fertigen=({p,t})=>{ for(const s of t) if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)&&!gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     const u={}; for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){ const a=gl.getActiveUniform(p,i), k=a.name.replace('[0]',''); u[k]={o:gl.getUniformLocation(p,a.name),t:a.type}; }
     return {p,u}; };
+  const prog=f=>fertigen(bauen(f)), zwei=f=>f.replace('precision highp float;','#define EBENE\nprecision highp float;');
+  /* Räume mit zwei Schichten haben eine eigene Fassung. Sie entsteht erst, wenn
+     die Halle brennt, damit das Licht vorne nicht auf sie wartet. */
+  function vorbauen(){ P.roh??=[bauen(zwei(RAUMSCHATTER)),bauen(zwei(DUNST))]; }
+  const paar=R=>{ if(!R.ebene) return [P.raum,P.dunst]; if(!P.zwei){ vorbauen(); P.zwei=P.roh.map(fertigen); } return P.zwei; };
   let P={}, leer, dunst, ziel={}, cssB=0, cssH=0, q=1;
   const F={1:'uniform1fv',2:'uniform2fv',3:'uniform3fv',4:'uniform4fv'}, GR={[0x1406]:1,[0x8B50]:2,[0x8B51]:3,[0x8B52]:4};
   function nimm(pr,werte){ gl.useProgram(pr.p); let e=0;
@@ -742,7 +791,7 @@ const Halle=(()=>{
   async function laden(n){ const R=RAEUME[n]; if(R.tex) return R; if(R.warten) return R.warten;
     return R.warten=(async()=>{ const A='../assets/'; if(R.wie){ const V=await laden(R.wie); R.bilder=V.bilder; R.tex=V.tex; return R; } const b=await Promise.all([hol(R.foto||`${A}o-${n}.webp`),hol(`${A}arena-ii/${n}-kante.webp`),hol(`${A}arena-ii/${n}-dahinter.webp`),hol(`${A}arena-ii/${n}-licht.webp`)]);
       R.bilder=b; hochladen(R); return R; })(); }
-  function hochladen(R){ const b=R.bilder; R.tex={tFoto:textur(b[0],false,true),tKante:textur(b[1],true),tHinten:textur(b[2],false),tLicht:textur(b[3],true)}; }
+  function hochladen(R){ const b=R.bilder; R.tex={tFoto:textur(b[0],false,true),tKante:textur(b[1],true,R.ebene>0),tHinten:textur(b[2],false),tLicht:textur(b[3],true)}; }
   function groesse(){ const d=Math.min(devicePixelRatio||1,klein()?1.5:1.75); cssB=W.clientWidth; cssH=cv.clientHeight||innerHeight; const b=Math.round(cssB*d),h=Math.round(cssH*d); if(cv.width!==b||cv.height!==h){ cv.width=b; cv.height=h; } }
   // Ausschnitt des Raums auf dem Schirm
   function bild(R){ const hoch=cssB/cssH<.95, a=hoch?R.hoch:R.quer; let k=R.W*a[0]/cssB; if(!hoch&&!a[5]) k=Math.min(k,R.H*(a[6]||1)/cssH)*.985; return [R.W*a[1]-cssB*a[3]*k,R.H*a[2]-cssH*a[4]*k,k,R.wm]; }
@@ -759,7 +808,7 @@ const Halle=(()=>{
   /* Ein Bild. s: {bank:[4],warm:[4],keil,auf,hand:[x,y,z,w],kam:[4],zeit}
      g: {o,u: Streifen in CSS-Pixeln, ab: so weit steht die Bühne unter dem oberen
      Rand, zug: so weit ist die Schrift gegen das Foto gewandert, naht: zwei Räume} */
-  function zeichne(R,s,g,nurDunst){
+  function zeichne(R,s,g,nurDunst){ const [pRaum,pDunst]=paar(R);
     const B=bild(R); B[1]+=(s.kam[3]||0)*R.H-g.ab*B[2]; sch=g.o>0||g.u<cssH?[g.o/cssH,g.u/cssH]:null; const fein=klein()?.95:1, b=cv.width*q*fein, h=cv.height*q*fein;
     const K=cssB/cssH<.95&&R.keilH||R.keil, farbe=new Float32Array(12); for(let i=0;i<4;i++){ const w=s.warm[i], k=R.licht||[.30,.58,1]; farbe[i*3]=k[0]+(1-k[0])*w; farbe[i*3+1]=k[1]+(.63-k[1])*w; farbe[i*3+2]=k[2]+(.38-k[2])*w; }
     const ro=new Float32Array(128), rohre=cssB/cssH<.95&&R.rohreH||R.rohre; rohre.forEach((r,i)=>{ ro.set([r[0],r[1],r[2],s.bank[r[6]]*(r[7]||1)],i*8); ro.set([r[3],r[4],r[5],0],i*8+4); });
@@ -767,17 +816,17 @@ const Halle=(()=>{
     const klemmt=v=>Math.min(1,Math.max(0,v)), saum=[...((cssB/cssH<.95?R.saumH:R.saum)||[1,0,0])]; saum[1]*=1-.45*klemmt(-g.zug/300);
     const u={uCssG:[cssB,cssH],uBild:B,uG:[R.W,R.H,R.f,R.vh],uKam:[s.kam[0],s.kam[1],s.kam[2],R.z0],uHalle:[R.boden||0,R.decke||-4],uBank:s.bank.map((v,i)=>v*R.kraft[i]),uMx:R.mx,uBankF:farbe,uBankP:R.bank.flat(),
       uRohr:ro,uRohre:rohre.length,uZeile:ze,uAtlas:at,uZeilen:R.zeilen.length,uDicke:R.dicke||.3,uKeil:[...K,s.keil*R.keilW],uFlanke:flanken(K,R.blende(s.auf,R.zeilen,K)),uHand:s.hand,uZeit:s.zeit,
-      uTon:R.ton,uGrund:R.grund||[.055,.12,.26],uWand:R.wand?1:0,uFenster:R.fenster||[0,0,0,0],uVorzug:cssB/cssH<.95&&R.vorzugH||R.vorzug||1,uWeich:R.weich||.05,uSchrift:R.schriftlicht||1,uOben:R.oben||0,uWach:s.wach,uHintenK:(R.hg||0)*(R.hinten||1)*(s.bank[0]+s.bank[1]+s.bank[2]+s.bank[3])*.25,uStueck:R.stueck||[0,0,1,1],uSaum:saum,uCssG2:innerHeight+g.ab,uRand:[g.o,150*klemmt(g.ab/40),g.u,150*klemmt((cssH-g.u)/40)],uStart:[R.zeilen.length?R.zeilen[R.zeilen.length-1][2]-(R.start||[0])[0]:0,...(R.start||[0,0,0]).slice(1),0],uDicht:R.dicht,uTonD:R.ton[0],uSchritte:klein()?18:28,uProben:klein()?9:14,uKorn:1,...R.tex,tSchrift:R.schrift&&R.schrift.t,tDunst:dunst};
+      uTon:R.ton,uGrund:R.grund||[.055,.12,.26],uWand:R.wand?1:0,uEbene:R.ebene||0,uFenster:R.fenster||[0,0,0,0],uKopf:R.kopf||[0,0,0,0],uVorzug:cssB/cssH<.95&&R.vorzugH||R.vorzug||1,uWeich:R.weich||.05,uSchrift:R.schriftlicht||1,uOben:R.oben||0,uWach:s.wach,uHintenK:(R.hg||0)*(R.hinten||1)*(s.bank[0]+s.bank[1]+s.bank[2]+s.bank[3])*.25,uStueck:R.stueck||[0,0,1,1],uSaum:saum,uCssG2:innerHeight+g.ab,uRand:[g.o,150*klemmt(g.ab/40),g.u,150*klemmt((cssH-g.u)/40)],uStart:[R.zeilen.length?R.zeilen[R.zeilen.length-1][2]-(R.start||[0])[0]:0,...(R.start||[0,0,0]).slice(1),0],uDicht:R.dicht,uTonD:R.ton[0],uSchritte:klein()?18:28,uProben:klein()?9:14,uKorn:1,...R.tex,tSchrift:R.schrift&&R.schrift.t,tDunst:dunst};
     const zb=flaeche('bild',b,h), zd=flaeche('dunst',b/3,h/3), zg=flaeche('glatt',b/3,h/3), h1=flaeche('h1',b/4,h/4), h1b=flaeche('h1b',b/4,h/4), h2=flaeche('h2',b/16,h/16), h2b=flaeche('h2b',b/16,h/16);
     if(g.naht) for(const z of [zb,zd,zg,h1,h1b,h2,h2b]) leeren(z);
-    if(!nurDunst){ nimm(P.raum,u); male(zb); }
-    nimm(P.dunst,{...u,tBild:zb.t}); male(zd); nimm(P.glatt,{uCssG:u.uCssG,tA:zd.t,tB:zb.t}); male(zg);
+    if(!nurDunst){ nimm(pRaum,u); male(zb); }
+    nimm(pDunst,{...u,tBild:zb.t}); male(zd); nimm(P.glatt,{uCssG:u.uCssG,tA:zd.t,tB:zb.t}); male(zg);
     if(!nurDunst){ const e={uCssG:u.uCssG}; nimm(P.hell,{...e,tA:zb.t,tB:zg.t,uR:[2,1]}); male(h1); nimm(P.weich,{...e,tA:h1.t,uR:[1,0]}); male(h1b); nimm(P.weich,{...e,tA:h1b.t,uR:[0,1]}); male(h1);
       nimm(P.hell,{...e,tA:h1.t,tB:leer,uR:[2,0]}); nimm(P.weich,{...e,tA:h1.t,uR:[2,0]}); male(h2b); nimm(P.weich,{...e,tA:h2b.t,uR:[0,1.6]}); male(h2); nimm(P.weich,{...e,tA:h2.t,uR:[1.6,0]}); male(h2b); nimm(P.weich,{...e,tA:h2b.t,uR:[0,1.6]}); male(h2); }
     nimm(P.fertig,{...u,tBild:zb.t,tDampf:zg.t,tH1:h1.t,tH2:h2.t}); male(null,cv.width,cv.height);
   }
   grund();
-  return {gl,cv,laden,leeren,zeilen,bild,groesse,zeichne,fest:guete>0,get q(){return q},set q(v){q=v},
+  return {gl,cv,vorbauen,laden,leeren,zeilen,bild,groesse,zeichne,fest:guete>0,get q(){return q},set q(v){q=v},
     neu(){ grund(); for(const n in RAEUME){ const R=RAEUME[n]; if(R.bilder&&!R.wie){ hochladen(R); for(const m in RAEUME) if(RAEUME[m].wie===n) RAEUME[m].tex=R.tex; R.satz=null; R.schrift=null; } } }, get mass(){return [cssB,cssH]}};
 });
 /* ── Regie: wer leuchtet, wann, und wohin die Kamera geht ─────────────── */
@@ -804,8 +853,8 @@ const Regie=(()=>{
       const ab=r.top>0?r.top:Math.min(0,r.bottom-h), g=e.querySelector('.buehne,.schild'), n=e.dataset.raum, w=r.height-h;
       l.push({e,n,R:RAEUME[n],o:Math.max(0,r.top),u:Math.min(H,r.bottom),ab,zug:g?g.getBoundingClientRect().top-ab:0,sicht:(Math.min(r.bottom,h)-Math.max(r.top,0))/Math.min(h,r.height),p:w>40?klemm(-r.top/w):klemm((h-r.top)/(h+r.height))}); }
     for(const x of l) x.naht=l.length>1; return l; }
-  function tiefeAn(R,px,py){ if(!R.cpu){ const c=document.createElement('canvas'); c.width=128; c.height=72; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(R.bilder[1],0,0,R.W,R.H,0,0,128,72); R.cpu=x.getImageData(0,0,128,72).data; }
-    const i=klemm(Math.floor(px/R.W*128),0,127), j=klemm(Math.floor(py/R.H*72),0,71), e=R.cpu[(j*128+i)*4]/255; let w=e*e*R.wm; if(py>R.H&&R.boden) w=(py-R.vh)/(R.f*R.boden); return 1/Math.max(w,.05); }
+  function tiefeAn(R,px,py){ if(!R.cpu){ const c=document.createElement('canvas'); c.width=256; c.height=72; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(R.bilder[1],0,0,256,72); R.cpu=x.getImageData(0,0,256,72).data; }
+    const i=klemm(Math.floor(px/R.W*128),0,127), j=klemm(Math.floor(py/R.H*72),0,71), e=R.cpu[(j*256+i)*4]/255; let w=e*e*R.wm; if(R.ebene&&(px<0||px>R.W||py<0||py>R.H||R.cpu[(j*256+128+i)*4]<128)) w=Math.max(R.ebene,R.boden?(py-R.vh)/(R.f*R.boden):0); else if(py>R.H&&R.boden) w=(py-R.vh)/(R.f*R.boden); return 1/Math.max(w,.05); }
   function handZiel(x){ const R=x.R, B=halle.bild(R), da=maus.da&&maus.y>=x.o&&maus.y<x.u; let px,py; if(da){ px=B[0]+maus.x*B[2]; py=B[1]+(maus.y-x.ab)*B[2]; } else { px=R.hand[0]*R.W+(x.p-.5)*R.W*.10; py=R.hand[1]*R.H; }
     const zs=da?Math.min(tiefeAn(R,px,py),R.handMax||9):R.hand[2]; const z=Math.max(zs-klemm(zs*.32,.12,1.7),.35), m=z/R.f; return [(px-R.W/2)*m,(py-R.vh)*m-.05*zs,z]; }
   function lade(e){ return halle.laden(e.dataset.raum).then(R=>{ const g=e.querySelector('.buehne,.schild'); R.fuer=e; if(g) halle.zeilen(R,g); else R.zeilen=[]; return R; }); }
@@ -820,7 +869,7 @@ const Regie=(()=>{
       s.bank[i]=Math.max(ist*L,s.lang?0:GLIMM[i]*(R.glimm??1))*s.gw[i]; }
     s.wach=R0?1:.42+.58*hell*L; const t=t0-KV; s.auf=R0?1:weich(klemm(t/KD))**1.4; s.keil=(R0?1:klemm(t/.07)*(1+.9*Math.exp(-Math.max(t,0)*4)))*L;
     if(!R0&&s.an&&t0<KV+KD+.9) ruhig=false; if(!R0&&!s.an&&sicht>.30) ruhig=false;
-    if(!bereit&&(R0||t>KD+.25)){ bereit=true; WURZEL.dataset.bereit=''; } return ruhig; }
+    if(!bereit&&(R0||t>KD+.25)){ bereit=true; WURZEL.dataset.bereit=''; setTimeout(()=>{ if(halle&&!halle.gl.isContextLost()) halle.vorbauen(); },400); } return ruhig; }
   const EINS=[1,1,1,1], tagGewicht=()=>[0,1,2,3].map(i=>.30+.95*Math.exp(-((i-tag/6*3)**2)*1.1));
   function bild(jetzt){ laeuft=0; if(!halle||document.hidden||halle.gl.isContextLost()) return; const roh=(jetzt-vor)/1000, dt=klemm(roh,.001,.3), R0=reduziert(); vor=jetzt;
     const l=lage(), da=l.filter(x=>{ if(x.R.tex&&x.R.zeilen) return true; lade(x.e).then(()=>wach(400),()=>{}); return false; }), [b,h]=halle.mass; let ruhig=true, weg=0, key=halle.cv.width+'x'+halle.cv.height+'|'+halle.q;
