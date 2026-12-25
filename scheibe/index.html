@@ -71,11 +71,11 @@ ul,ol{list-style:none;padding:0}
 .live .grund{position:sticky;inset:0 auto auto;width:100%;height:100lvh;margin-bottom:-100lvh}
 .live .raum+.raum{margin-top:calc(-1*(var(--vor) + 100lvh))}
 .live .marke{top:calc(var(--vor) + 2px)}
-.live .rot{--nach:180svh}
-.live .blau{--vor:180svh;--nach:170svh}
-.live .gelb{--vor:170svh;--stand:120svh;--nach:150svh}
-.live .gruen{--vor:150svh;--stand:70svh;--nach:170svh}
-.live .weiss{--vor:170svh;--stand:10svh}
+.live .rot{--nach:155svh}
+.live .blau{--vor:155svh;--nach:145svh}
+.live .gelb{--vor:145svh;--stand:95svh;--nach:125svh}
+.live .gruen{--vor:125svh;--stand:40svh;--nach:145svh}
+.live .weiss{--vor:145svh;--stand:10svh}
 .live .verdeckt{clip-path:inset(0 0 100% 0)!important}          /* nicht visibility: Tabulator und Vorlesestimme sollen hinkommen */
 
 #buehne{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:10;pointer-events:none;display:none}
@@ -151,18 +151,22 @@ html:not(.live) #kopf{position:absolute}
 .info a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
 /* ── Gelb: der Preis ──────────────────────────────────────────────────────── */
-.preis{position:relative;height:100vh;height:100svh;min-height:560px;padding:96px var(--rand) clamp(28px,6svh,64px);display:flex;flex-direction:column}
-.preis .riese{font-size:min(22.1vw,44svh);line-height:.8;white-space:nowrap;letter-spacing:-.055em}
-.preis h2 small{display:block;font:900 min(3.9vw,7.4svh)/.98 var(--zahl);font-stretch:140%;letter-spacing:-.04em;margin:.6em 0 0 .06em}
+/* Alles auf einem Bildschirm: Wer hier anhält, sieht den Preis immer ganz. */
+.saal{--zeile:clamp(68px,10.5svh,92px);--luft:clamp(8px,2svh,22px);position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.preis{position:relative;flex:1 0 auto;min-height:calc(100svh - var(--zeile) - var(--luft));padding:96px var(--rand) 22px;display:flex;flex-direction:column}
+.preis .riese{font-size:min(22.1vw,38svh);line-height:.8;white-space:nowrap;letter-spacing:-.055em}
+.preis h2 small{display:block;font:900 min(3.9vw,6.5svh)/.98 var(--zahl);font-stretch:140%;letter-spacing:-.04em;margin:.6em 0 0 .06em}
 .preis .fuss{margin-top:auto;max-width:25em}
-.mehr{position:relative;padding:8svh var(--rand) 16svh}
-.mehr details{border-top:5px solid #000}
-.mehr summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:92px;cursor:pointer;list-style:none;
-  font:800 clamp(21px,2.5vw,38px)/1.05 var(--zahl);font-stretch:122%;letter-spacing:-.03em}
+.mehr{position:relative;padding:0 var(--rand) var(--luft)}
+.mehr:has([open]){padding-bottom:14svh}
+.mehr summary{width:min(100%,47vw)}          /* rechts davon steht die Scheibe; die Tabelle beginnt erst unter ihr */
+.mehr summary{border-top:5px solid #000}
+.mehr summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:var(--zeile);cursor:pointer;list-style:none;
+  font:800 clamp(18px,1.75vw,28px)/1.08 var(--zahl);font-stretch:118%;letter-spacing:-.03em;text-wrap:balance}
 .mehr summary::-webkit-details-marker{display:none}
 .mehr summary svg{flex:none;width:34px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .mehr [open] summary svg{transform:rotate(135deg)}
-.tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px clamp(28px,4vw,70px);padding:14px 0 30px}
+.tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px clamp(28px,4vw,70px);padding:clamp(22px,5svh,48px) 0 30px}
 .tafel h3{font:800 20px/1.2 var(--zahl);font-stretch:118%;padding-bottom:12px}
 .tafel table{width:100%;border-collapse:collapse;font-size:17px}
 .tafel td,.tafel th{padding:11px 10px 11px 0;border-top:1px solid rgba(0,0,0,.4);text-align:left;vertical-align:top;font-weight:500;font-feature-settings:'tnum'}
@@ -172,21 +176,23 @@ html:not(.live) #kopf{position:absolute}
 .tafel thead th:last-child{text-align:right;padding-right:0}
 
 /* ── Grün: der Grund ──────────────────────────────────────────────────────── */
-.grund-text{position:relative;padding:clamp(84px,12svh,120px) var(--rand) 0}
+.grund-text{position:relative;padding:clamp(80px,11svh,112px) var(--rand) 0}
 .grund-text .riese span{display:block}
 .grund-text .riese{text-wrap:initial;font-size:min(6.5vw,12.5svh)}
-.reihe{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.reihe{--b:min(54svh,40vw);position:relative;display:flex;justify-content:center;align-items:flex-end}
 .reihe figure{position:relative;flex:none}
-.reihe img{height:min(54svh,42vw);width:auto}
+.reihe img{height:var(--b);width:auto}
 .reihe figure:first-child img{position:relative;z-index:1}          /* Dominiks Bild ist links angeschnitten, Mikes Arm liegt darüber */
-.reihe figure+figure{margin-left:max(-7.4svh,-5.4vw)}
+.reihe figure+figure{margin-left:calc(var(--b)*-.137)}
 .reihe figcaption{position:absolute;z-index:2;left:0;right:0;bottom:16px;text-align:center;font:900 min(2.5vw,4.6svh)/1 var(--zahl);font-stretch:135%;letter-spacing:-.04em}
-.sockel{position:relative;background:var(--gruen-t);padding:clamp(40px,8svh,84px) var(--rand) clamp(46px,9svh,96px)}
-.sockel p{font:700 clamp(24px,3vw,46px)/1.16 var(--text);letter-spacing:-.025em;max-width:25em;text-wrap:pretty}
-.sockel p+p{font-size:clamp(17px,1.35vw,20px);font-weight:500;letter-spacing:0;line-height:1.45;margin-top:22px;max-width:32em}
-.live .gruen .blatt{min-height:calc(var(--vh-v,150svh) + 40svh)}
-.live .vorn{position:absolute;left:0;right:0;top:calc(var(--vor) + var(--stand))}
-.live .reihe{height:100svh}
+.sockel{position:relative;z-index:3;background:var(--gruen-t);padding:clamp(20px,3.6svh,38px) var(--rand) clamp(22px,4svh,42px);display:grid;grid-template-columns:1.75fr 1fr;gap:12px clamp(30px,5vw,90px);align-items:end}
+.sockel p{font:700 clamp(20px,min(2.45vw,4.3svh),42px)/1.17 var(--text);letter-spacing:-.022em;text-wrap:pretty}
+.sockel p+p{font-size:clamp(16px,1.25vw,19px);font-weight:500;letter-spacing:0;line-height:1.45}
+/* Live steht die Mannschaft fest im Bild, zwischen Überschrift und Sockel, so gross wie Platz ist: kein Kopf wird je angeschnitten */
+.live .vorn{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;padding-top:var(--kopf-h,30svh);display:flex;flex-direction:column;pointer-events:none}
+.live .vorn>*{pointer-events:auto}
+.live .reihe{--b:min(100cqh,40vw);flex:1 1 0;min-height:0;container-type:size}
+.live .sockel{flex:none}
 
 /* ── Weiss: Probetraining und Fuss ───────────────────────────────────────── */
 .probe{position:relative;height:100vh;height:100svh;min-height:600px;padding:clamp(92px,13svh,130px) var(--rand) clamp(28px,6svh,60px);display:flex;flex-direction:column}
@@ -206,13 +212,13 @@ footer{position:relative;background:var(--schwarz);color:#fff;padding:64px var(-
 /* ── Stille Fassung: dieselben Scheiben, vorgerechnet ─────────────────────── */
 .stand-bild{position:absolute;pointer-events:none;user-select:none;height:auto;max-width:none;width:calc(var(--r)/var(--m,.44));left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
 .live .stand-bild{display:none}
-html:not(.live) .grund{overflow:hidden}
+html:not(.live) .grund{overflow:clip}
 .rot .stand-bild{--r:98svh;--x:calc(55.5vw + 95svh);--y:56svh}
-.blau .stand-bild{--r:42.5svh;--x:calc(100vw - 36svh);--y:50.5svh}
-.gelb .stand-bild{--m:.27;--r:24.5svh;--x:80vw;--y:66svh}
-.gruen .stand-bild{--r:44svh;--x:50vw;--y:77svh}
+.blau .stand-bild{--r:42.5svh;--x:calc(100vw - 36svh);--y:50.5svh;position:sticky;left:auto;margin-left:var(--x)}   /* bleibt neben dem Plan stehen */
+.gelb .stand-bild{--m:.27;--r:25.5svh;--x:79vw;--y:67svh}
+.gruen .stand-bild{--r:42svh;--x:50vw;--y:75svh}
 .weiss .stand-bild{--m:.27;--r:27.5svh;--x:80vw;--y:62.5svh}
-html:not(.live) .reihe{margin-top:-54svh}
+html:not(.live) .reihe{margin-top:calc(var(--b)*-1)}
 html:not(.js) :is(#stand,#plan){display:none}
 html:not(.js) .woche{padding-bottom:12svh}
 html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
@@ -233,23 +239,28 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
   .unten{display:flex}
   .woche{padding-top:14svh}
   .woche .riese{font-size:14vw}
-  .woche .stand{margin-top:20px;width:46vw;min-height:47vw}
-  .plan{width:100%;margin-top:24px}
+  .woche{padding-bottom:12svh}
+  .woche .stand{margin-top:14px;width:43vw;min-height:78vw;display:flex;flex-direction:column;justify-content:flex-end;text-wrap:balance}
+  .plan{width:100%;margin-top:22px}
   .tag{display:block;padding:8px 0 26px}
   .tag h3{display:flex;justify-content:space-between;align-items:baseline;font-size:38px;padding:6px 0 10px}
   .tag h3 small{margin:0}
   .kurs{font-size:20px;min-height:56px;grid-template-columns:3.6em 1fr 20px}
   .info{padding-right:0}
-  .preis{padding-top:max(88px,11svh)}
+  .saal{--zeile:78px}
+  .preis{padding-top:max(82px,10svh)}
   .preis .riese{font-size:min(29vw,18svh);font-stretch:104%}
+  .saal .preis{padding-bottom:0}
   .preis h2 small{font-size:min(9.4vw,5.4svh);line-height:1;margin-top:.5em}
-  .preis .fuss{margin-top:20px}
-  .grund-text{padding-top:max(84px,10.5svh)}
+  .preis .fuss{margin:18px 0 0;padding-bottom:0}
+  .mehr summary{width:auto;font-size:18px}
+  .grund-text{padding-top:max(80px,10svh)}
   .grund-text .riese{font-size:min(12.4vw,7svh);font-stretch:114%;text-wrap:balance}
   .grund-text .riese span{display:inline}
   .rot .stand-bild{--r:60svh;--x:86vw;--y:110svh}
-  .blau .stand-bild{--r:32vw;--x:95vw;--y:calc(14svh + 57.5vw)}
-  .gelb .stand-bild{--r:min(16.5svh,37vw);--x:62vw;--y:74svh}
+  .blau .stand-bild{--r:44vw;--x:98vw;--y:calc(14svh + 70vw);position:absolute;left:var(--x);margin:0}
+  html:not(.js) .blau .stand-bild{--r:32vw;--x:97vw;--y:calc(14svh + 57.5vw)}
+  .gelb .stand-bild{--r:min(14.4svh,34vw);--x:61vw;--y:69.5svh}
   .gruen .stand-bild{--r:61vw;--x:50vw;--y:55.5svh}
   .weiss .stand-bild{--r:min(15.5svh,35vw);--x:64vw;--y:39.5svh}
   html:not(.live) .reihe{margin-top:calc(var(--b)*-1.48)}
@@ -257,8 +268,12 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
   html:not(.js) .woche{padding-bottom:18svh}
   html:not(.js) .woche .gross{max-width:58vw;font-size:19px}
   /* Telefon: Mannschaftsfoto in zwei Reihen. Dominiks Bild ist rechts angeschnitten, also steht er am Rand. */
-  .reihe{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:end;overflow:hidden}
+  .reihe{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:end}
   .reihe{--b:min(37svh,79vw)}
+  .live .reihe{--b:min(calc(100cqh/1.48),79vw)}
+  .sockel{display:block;padding:18px var(--rand) 20px}
+  .sockel p{font-size:20px}
+  .sockel p+p{font-size:16px;line-height:1.4;margin-top:10px}
   .reihe figure:nth-child(n){margin:0;display:flex;position:relative}
   .reihe figure:first-child img{z-index:auto}
   .reihe img{height:var(--b)}
@@ -326,7 +341,7 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
 <section class="raum gelb" aria-labelledby="h-gelb">
   <span class="marke" id="preis"></span>
   <div class="halt"><div class="blatt"><div class="grund"><img class="stand-bild" src="../assets/scheibe/still-gelb.webp" alt="" width="1100" height="1100" loading="lazy"></div>
-    <div class="preis">
+    <div class="saal"><div class="preis">
       <h2 id="h-gelb"><span class="riese" style="display:block">150&nbsp;€</span><small>im Monat.<br>Drei Mal<br>die Woche.</small></h2>
       <div class="fuss">
         <p class="gross">Keine Einschreibgebühr.</p>
@@ -363,7 +378,7 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
           </div>
         </div>
       </details>
-    </div>
+    </div></div>
   </div></div>
 </section>
 
@@ -379,7 +394,7 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
       <figure><img src="../assets/frei/coachdiego.webp" alt="Diego, Coach" width="537" height="720" loading="lazy"><figcaption>Diego</figcaption></figure>
       <figure><img src="../assets/frei/coachbenni.webp" alt="Benni, Coach" width="480" height="720" loading="lazy"><figcaption>Benni</figcaption></figure>
     </div>
-    <div class="sockel">
+    <div class="sockel" id="sockel">
       <p>Die kleinsten Kurse sind bei 12 Leuten voll, die meisten bei 16. Der Coach korrigiert dich, er sagt nicht nur an.</p>
       <p>75 Minuten pro Einheit, dazu ein eigener Kraftaufbauplan. Mike und Dominik sind Brüder und haben das Gym 2017 gegründet.</p>
     </div>
@@ -545,7 +560,7 @@ $$('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 if(!H.classList.contains('live')){H.dataset.bereit='';return}
 const lw=$('#buehne'), D=1.9, NAH=.012, FERN=30;
 const gl=lw.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
-const still=()=>{H.classList.remove('live');$$('.raum,#vorn,#reihe,#unten').forEach(r=>r.style.cssText='');$$('.blatt').forEach(b=>{b.style.clipPath='';b.classList.remove('verdeckt')});$('#vorn').classList.remove('verdeckt');H.dataset.bereit=''};
+const still=()=>{H.classList.remove('live');delete H.dataset.kopf;delete H.dataset.raum;H.style.backgroundColor='';$$('.raum,#vorn,#reihe,#sockel,#unten').forEach(r=>r.style.cssText='');$$('.blatt').forEach(b=>{b.style.clipPath='';b.classList.remove('verdeckt')});$('#vorn').classList.remove('verdeckt');H.dataset.bereit=''};
 if(!gl) return still();
 const telefon=matchMedia('(pointer:coarse)').matches;
 
@@ -893,15 +908,24 @@ const FARBE={rot:lin('#d8001c'),blau:lin('#0b49d8'),gelb:lin('#ffc800'),gruen:li
 const RAUM=[lin('#d5001c'),lin('#0a47d1'),lin('#ffc700'),lin('#00803a'),lin('#e4e3df')];
 const TON=['#4d0006','#02134a','#7a4300','#00301a','#3a3833'].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));   // Schatten bleiben farbig: Streulicht aus dem Raum
 const DICKE={rot:.29,blau:.24,gelb:.19,gruen:.155}, NABE={rot:0,blau:1,gelb:2,gruen:3};
-const raeume=$$('.raum'), blaetter=$$('.blatt'), reihe=$('#reihe'), mess=el('div'); mess.style.cssText='position:absolute;visibility:hidden;width:1px;left:0;top:0';
+const raeume=$$('.raum'), blaetter=$$('.blatt'), reihe=$('#reihe'), sockel=$('#sockel'), mess=el('div'); mess.style.cssText='position:absolute;visibility:hidden;width:1px;left:0;top:0';
 document.body.append(mess);
-let vw,sv,lv,hoch,R=[],guete=1,dpr=1,rotBahn;
+let vw,sv,lv,hoch,zonen=[],anker=null,gelbLage,weissLage,gruenLage,blauY,zug=0,R=[],guete=1,dpr=1,rotBahn;
 const festeGuete=+new URLSearchParams(location.search).get('guete')||0;
 function messen(){
   mess.style.height='100svh';sv=mess.offsetHeight;mess.style.height='100lvh';lv=mess.offsetHeight;vw=H.clientWidth;hoch=vw<700||vw/sv<.8;
-  const v=$('#vorn'); raeume[3].style.setProperty('--vh-v',v.offsetHeight+'px');
+  const gk=$('#h-gruen').getBoundingClientRect(), gb=blaetter[3].getBoundingClientRect(); $('#vorn').style.setProperty('--kopf-h',(gk.bottom-gb.top+sv*.012).toFixed(0)+'px');
+  { const k=(gk.bottom-gb.top)/sv+.012, r=hoch?Math.min(vw/sv*.62,(1-k)*.58):.395; gruenLage={r,y:Math.max(hoch?0:.70,k+r)}; }   // die Scheibe beginnt unter der Überschrift
   let T=0; R=raeume.map((r,i)=>{const c=getComputedStyle(r),z=n=>(parseFloat(c.getPropertyValue(n))||0)/100*sv,h=blaetter[i].offsetHeight,o={T,vor:z('--vor'),stand:z('--stand'),nach:z('--nach'),h};
     r.style.setProperty('--h',h+'px');T+=o.vor+o.stand+h-lv;return o});
+  /* Ruhelagen: in diesen Strecken stehen beide Räume fest, die Szene darf also für sich zu Ende laufen */
+  zonen=[1,2,3,4].map(i=>{const{T,vor,stand}=R[i],v=T+vor,e=v+stand;return{i,a:T,e,rast:i===2?[[T,T],[v+.31*stand,v+.31*stand],[v+.61*stand,v+.61*stand],[v+.92*stand,e]]:i===3?[[T,T],[v+.6*stand,e]]:[[T,T],[v,e]]}});
+  anker=null;
+  const pg=$('.preis .fuss').getBoundingClientRect(), pz=$('.mehr').getBoundingClientRect(), pb=blaetter[2].getBoundingClientRect(), luft=(pz.top-pg.bottom)/sv;
+  blauY=($('.woche .stand').getBoundingClientRect().bottom-blaetter[1].getBoundingClientRect().top)/sv-.44*vw/sv;
+  gelbLage=hoch?{y:(pg.bottom+pz.top)/2/sv-pb.top/sv-luft*.025,r:klemm(luft*.435,.10,Math.min(.2,vw/sv*.41))}:{y:.665,r:.262};
+  const wh=$('#h-weiss').getBoundingClientRect(), wf=$('.probe .fuss').getBoundingClientRect(), wb=blaetter[4].getBoundingClientRect(), frei=(wf.top-wh.bottom)/sv;
+  weissLage=hoch?{y:(wh.bottom+wf.top)/2/sv-wb.top/sv-frei*.02,r:klemm(frei*.42,.09,Math.min(.17,vw/sv*.36))}:{y:.625,r:.275};
   dpr=Math.min(devicePixelRatio||1,hoch?1.5:1.75);
   bahnRot(); groesse();
 }
@@ -1006,8 +1030,8 @@ function regie(S){
 function blauRuhe(t,lauf){
   const b=buehneLeer(1), l=Math.max(lauf[1],0), k=1-(1-klemm((t-.35)/.65))**3;
   let o;
-  if(!hoch){ o=ort(vw-.36*sv,.505,.425,-.3); o.x+=(1-k)*.7; o.gier=-.36; o.roll=.2-l/.425-(1-k)*.7/o.R; }
-  else{ const w=vw/sv; o=ort(vw*.95,.14+.235*w+.34*w-l,.32*w,-.3); o.x+=(1-k)*.35; o.gier=-.36; o.roll=.3-(1-k)*.35/o.R-l*1.4; if(o.y-o.R>.75) return b; }
+  if(!hoch){ o=ort(vw-.36*sv,.505,.425,-.3); o.x+=(1-k)*.7; o.gier=-.36; o.roll=.2-(l+zug)/.425-(1-k)*.7/o.R; }
+  else{ const w=vw/sv; o=ort(vw*.98,blauY-l,.47*w,-.3); o.x+=(1-k)*.35; o.gier=-.36; o.roll=.3-(1-k)*.35/o.R-(l+zug)*1.4; if(o.y-o.R>.75) return b; }
   b.o=[scheibe('blau',o,{gier:o.gier+neig.x*.12,nick:neig.y*.08,roll:o.roll+dreh.w})];
   b.boden=o.y-o.R; b.wand=o.z-.55; b.kehle=.35; return b;
 }
@@ -1022,25 +1046,25 @@ function stange(b,o,gier,teile){
 const gleiten=(a,b,t)=>1-(1-klemm((t-a)/(b-a)))**2.6;              // anschieben, auslaufen, anstehen
 function gelbSzene(h,l){
   l=Math.max(l,0);                                                 // solange der Raum steht, steht auch die Stange
-  const b=buehneLeer(2), gier=hoch?-.62:-.78, o=hoch?ort(vw*.62,.74-l,Math.min(.165,vw/sv*.37),-.1):ort(vw*.80,.66-l,.245,-.1), weit=hoch?7.5:7;
+  const b=buehneLeer(2), gier=hoch?-.62:-.78, o=ort(vw*(hoch?.60:.795),gelbLage.y-l,gelbLage.r,-.1), weit=hoch?7.5:7;
   const w=(a,c)=>h<=a?null:(1-gleiten(a,c,h))*weit;
-  stange(b,o,gier,[['gelb',w(.02,.30),.5],['gelb',w(.32,.60),2.2],['gelb',w(.62,.90),-1.1+dreh.w]]);
+  stange(b,o,gier,[['gelb',w(.02,.30),.5-zug*.5],['gelb',w(.32,.60),2.2-zug*.8],['gelb',w(.62,.90),-1.1+dreh.w-zug*1.2]]);
   b.boden=o.y-o.R; b.wand=-1.5; b.kehle=.6; if(l>1.2) b.o=[]; return b;
 }
 function gruenRuhe(h){
-  const b=buehneLeer(3), o=hoch?ort(vw*.5,.555,vw/sv*.61,-.35):ort(vw*.5,.775,.44,-.35);
-  b.o=[scheibe('gruen',o,{gier:neig.x*.13-.10,nick:neig.y*.09-.15,roll:.62+dreh.w})];
+  const b=buehneLeer(3), o=ort(vw*.5,gruenLage.y,gruenLage.r,-.35);
+  b.o=[scheibe('gruen',o,{gier:neig.x*.13-.10,nick:neig.y*.09-.15,roll:.62+dreh.w-zug*1.2})];
   b.boden=o.y-o.R; b.wand=-.75; b.kehle=.3; return b;
 }
 function weissSzene(t,l){
-  l=Math.max(l,0); const b=buehneLeer(4), gier=hoch?-.98:-1.02, o=hoch?ort(vw*.64,.395-l,Math.min(.155,vw/sv*.35),-.1):ort(vw*.80,.625-l,.275,-.1);
+  l=Math.max(l,0); const b=buehneLeer(4), gier=hoch?-.98:-1.02, o=ort(vw*(hoch?.64:.80),weissLage.y-l,weissLage.r,-.1);
   const g=weich(.34,.80,t), zu=gleiten(.80,.93,t), klick=klemm((t-.93)/.045), stoss=Math.sin(klemm((t-.93)/.07)*Math.PI)*.006;
   o.x+=stoss*.6;
   const r=stange(b,o,gier,[['rot',0,.4],['blau',0,1.9],['gelb',0,-.8],['gruen',null]]);
   const platz=r.s-DICKE.gruen/2-.004, e=r.an(platz);
   if(g<1){ const w=Math.hypot(vw/sv,1)*.5*1.22, v=ort(vw/2,.5,Math.max(1.16,w),.5), d=1-(1-weich(0,.78,g))**1.5, vor=r.an(platz+1.15*(1-weich(.45,1,g))+(1-d)*2);
     const s=scheibe('gruen',{x:misch(v.x,vor.x,d),y:misch(v.y,vor.y,d),z:misch(v.z,vor.z,d)},{gier:gier*weich(0,.7,g),roll:-.2+g*1.4}); s.R=Math.exp(misch(Math.log(v.R),Math.log(o.R),d)); b.o.push(s); }
-  else b.o.push(scheibe('gruen',e,{gier,roll:1.2+dreh.w}));
+  else b.o.push(scheibe('gruen',e,{gier,roll:1.2+dreh.w-zug}));
   if(t>.79){
     const weg=(1-zu)*3.4, c=r.an(r.s+weg+.006); b.o.push({m:M.verschluss,art:2,farbe:[0,0,0],T:0,nabe:0,gier,nick:0,roll:0,...c});
     const h=r.an(r.s+weg+.13), w=klick<1?misch(1.35,0,klick*klick):0;   // Hebel: steht ab, schnappt an
@@ -1108,23 +1132,50 @@ function seite(z,S){
     if(n&&n[0]===i){ const o=b.getBoundingClientRect(); if(n[1]==='x') c=`inset(0 0 0 ${Math.max(n[2],0).toFixed(1)}px)`; else if(n[1]==='zu') weg=true; else c=`circle(${n[4].toFixed(1)}px at ${n[2].toFixed(1)}px ${(n[3]-o.top).toFixed(1)}px)`; }
     if(b._c!==c){b.style.clipPath=c;b._c=c} if(b._w!==weg){b.classList.toggle('verdeckt',weg);b._w=weg}
   });
-  const g=R[3], t=S-(g.T+g.vor), v=$('#vorn'), da=z.p[3]>=.7&&z.p[4]<.6; if(v._d!==da){v.classList.toggle('verdeckt',!da);v._d=da}
+  const g=R[3], v=$('#vorn'), da=z.p[3]>=.7&&z.p[4]<.3; if(v._d!==da){v.classList.toggle('verdeckt',!da);v._d=da}
   const u=klemm(z.p[1]/.14), t0=$('#unten'); if(t0._u!==u){t0._u=u;t0.style.transform=u?`translateY(${(u*150).toFixed(1)}px)`:'';t0.style.visibility=u<1?'':'hidden'}
-  if(da){ const h=klemm((S-g.T-g.vor*.82)/(g.vor*.18+g.stand*.55)); reihe.style.transform=h<1?`translateY(${((1-h)**2.2*62).toFixed(2)}svh)`:''; }
-  const rr=R[z.raum], imLauf=S-(rr.T+rr.vor+rr.stand)>sv*.05, hoch2=scrollY<letztesY-1; if(Math.abs(scrollY-letztesY)>1){auf_=hoch2;letztesY=scrollY}
+  /* Die Coaches kommen hinter dem Sockel hoch und stehen dann ganz; bevor die Scheibe nach vorn kommt, treten sie ab */
+  if(da){ const h=klemm((S-g.T-g.vor*.78)/(g.vor*.22+g.stand*.6)), ab=weich(0,.27,z.p[4]), y=(1-h)**2.4*80+ab*95, q=(1-weich(0,.6,h))*108+ab*108;
+    reihe.style.transform=y>.01?`translateY(${y.toFixed(2)}svh)`:''; sockel.style.transform=q>.01?`translateY(${q.toFixed(1)}%)`:''; }
+  const rr=R[z.raum], imLauf=scrollY-(rr.T+rr.vor+rr.stand)>sv*.015, hoch2=scrollY<letztesY-1; if(Math.abs(scrollY-letztesY)>1){auf_=hoch2;letztesY=scrollY}
   const mitten=z.p[2]>.1&&z.p[2]<.97||z.p[4]>.05&&z.p[4]<.55;      // Stahl füllt das Bild: der Kopf hätte keinen Kontrast
   const k=mitten?'weg':!imLauf?'':auf_?'fest':'weg'; if(H.dataset.kopf!==k)H.dataset.kopf=k;
   if(z.raum!==letzterRaum){letzterRaum=z.raum;H.dataset.raum=z.raum;H.style.backgroundColor=['#d5001c','#0a47d1','#ffc700','#00803a','#0c0c0d'][z.raum];
     $('meta[name=theme-color]').content=['#d5001c','#0a47d1','#ffc700','#00803a','#e4e3df'][z.raum]}
 }
 
-/* ── Takt ───────────────────────────────────────────────────────────────── */
-let S=scrollY, laeuft=false, vorher=0, start=0, bereit=false, ruhe=0, zeitSumme=0, zeitZahl=0;
+/* ── Takt ───────────────────────────────────────────────────────────────────
+   Hält jemand mitten in einem Übergang an, rollt die Scheibe von selbst zu Ende. Ein
+   Zwanzigstel des Weges genügt, damit schon die erste Raste eines Mausrads den Raum
+   wechselt; nur ein versehentliches Antippen schaukelt zurück. Steht die Szene dann,
+   holt der Scrollstand sie ein (einholen). Beide Stände zeigen dasselbe Bild, man sieht
+   davon nichts, aber die nächste Raste bewegt wieder etwas.                              */
+let S=scrollY, vS=0, Y=scrollY, laeuft=false, vorher=0, start=0, bereit=false, ruhe=0, zeitSumme=0, zeitZahl=0;
+let zuletzt=0, letzt=scrollY, richtung=1, finger=false, zugAb=0;
+function abbild(y){
+  if(!anker) return y; const {z,y0,s0}=anker;
+  if(y<=z.a||y>=z.e){anker=null;return y}
+  return y>y0?s0+(y-y0)*(z.e-s0)/(z.e-y0):z.a+(y-z.a)*(s0-z.a)/(y0-z.a);
+}
+function ruhelage(z,s,sprung,y=s){
+  if(sprung&&z.i===2&&s>z.a+(z.rast[1][0]-z.a)*.4) return z.rast[3][0];
+  for(let i=0;i<z.rast.length;i++){ const [von,bis]=z.rast[i]; if(s<=bis&&s>=von) return s;
+    if(s<von){const a=z.rast[i-1][1]; return ((richtung>0?Math.max(s,y):Math.min(s,y))-a)/(von-a)>(richtung>0?.05:.95)?von:a} }
+  return s;
+}
 function takt(jetzt){
   if(!bereit||document.hidden){laeuft=false;return}
-  const dt=Math.min((jetzt-vorher)/1000,.25)||.016; vorher=jetzt;
-  const ziel=klemm(scrollY,0,1e7), d=ziel-S;
-  if(Math.abs(d)>2.6*sv) S=ziel; else S+=d*(1-Math.exp(-dt*9)); if(Math.abs(ziel-S)<.2) S=ziel;
+  const lang=Math.min((jetzt-vorher)/1000,.5)||.016, dt=Math.min(lang,.25); vorher=jetzt;
+  const y=Math.max(scrollY,0), sprung=Math.abs(y-letzt)>1.5*sv; if(y!==letzt){richtung=y>letzt?1:-1;letzt=y}
+  const rast=sprung||!finger&&jetzt-zuletzt>150;
+  let ziel=abbild(y);
+  if(rast){ const z=zonen.find(z=>y>z.a&&y<z.e); if(z){ const r=ruhelage(z,ziel,sprung,y); if(Math.abs(r-ziel)>.5){anker={z,y0:y,s0:r,weiter:(r-ziel)*richtung>0};ziel=r} } }
+  if(sprung){S=ziel;vS=0;Y=y}
+  else{ const k=anker&&rast?7:17, x=S-ziel, t=(vS+k*x)*lang, e=Math.exp(-k*lang); S=ziel+(x+t)*e; vS=(vS-k*t)*e; Y+=(y-Y)*(1-Math.exp(-lang*11)); }
+  if(Math.abs(ziel-S)<.25&&Math.abs(vS)<2){S=ziel;vS=0} if(Math.abs(y-Y)<.25)Y=y;
+  if(anker&&anker.weiter&&rast&&!finger&&S===ziel&&Math.abs(y-S)>1){   // einholen
+    scrollTo({top:richtung>0?Math.ceil(S):Math.floor(S),behavior:'instant'}); letzt=Math.max(scrollY,0); zugAb+=(Y-letzt)/sv; S=Y=letzt; vS=0; anker=null }
+  zug=(Y-S)/sv+zugAb;
   /* Auftritt: rollt mit gleichmässiger Verzögerung ein und wippt aus */
   if(start){ const t=(jetzt-start)/1000, T=1.55; auftritt=t<T?1.75*(1-t/T)**2:-.016*Math.sin((t-T)*7.5)*Math.exp(-(t-T)*3.4); if(t>T+1.6||S>sv*.25){start=0;auftritt=0} }
   /* Neigung: gedämpfte Feder, die Scheibe ist schwer */
@@ -1132,14 +1183,18 @@ function takt(jetzt){
   /* Schwung: läuft mit Lagerreibung aus */
   if(!griff){dreh.v*=Math.exp(-dt*.75);dreh.v-=Math.sign(dreh.v)*Math.min(Math.abs(dreh.v),dt*.22);dreh.w+=dreh.v*dt}
   const z=regie(S); zeichne(z); seite(z,S);
-  const still=S===ziel&&!start&&!griff&&Math.abs(dreh.v)<.002&&Math.abs(neig.zx-neig.x)+Math.abs(neig.zy-neig.y)+Math.abs(neig.vx)+Math.abs(neig.vy)<.002;
+  const still=S===ziel&&Y===y&&(rast||finger)&&!start&&!griff&&Math.abs(dreh.v)<.002&&Math.abs(neig.zx-neig.x)+Math.abs(neig.zy-neig.y)+Math.abs(neig.vx)+Math.abs(neig.vy)<.002;
   ruhe=still?ruhe+1:0;
   if(!festeGuete&&!still&&dt<.2){ zeitSumme+=dt;zeitZahl++; if(zeitZahl>=24){const m=zeitSumme/zeitZahl;zeitSumme=zeitZahl=0;
     const n=m>.0215?Math.max(guete*.84,.5):m<.0135&&guete<1?Math.min(guete*1.08,1):guete; if(n!==guete){guete=n;groesse()} } }
   if(ruhe<2) requestAnimationFrame(takt); else{laeuft=false;zeitSumme=zeitZahl=0}
 }
 function weck(){ if(!laeuft&&bereit&&!document.hidden){laeuft=true;ruhe=0;vorher=performance.now()-16;requestAnimationFrame(takt)} }
-addEventListener('scroll',weck,{passive:true});
+addEventListener('scroll',()=>{zuletzt=performance.now();weck()},{passive:true});
+addEventListener('touchstart',()=>{finger=true},{passive:true});
+for(const n of ['touchend','touchcancel']) addEventListener(n,e=>{if(!e.touches.length){finger=false;zuletzt=performance.now();weck()}},{passive:true});
+/* Aufgeklappte Preise liegen unter der Kante: nach dem Klick dorthin gehen, wie bei einem Sprungziel */
+$('.mehr details').addEventListener('toggle',e=>{ if(!e.target.open) return; messen(); const o=R[2]; const oben=$('.mehr summary').getBoundingClientRect().top-blaetter[2].getBoundingClientRect().top; scrollTo({top:o.T+o.vor+o.stand+klemm(oben-sv*.05,0,o.h-lv),behavior:'smooth'}) });
 document.addEventListener('visibilitychange',weck);
 let alt=[0,0]; addEventListener('resize',()=>{ if(H.clientWidth!==alt[0]||Math.abs(innerHeight-alt[1])>140||!telefon){alt=[H.clientWidth,innerHeight];messen();weck()} });
 new ResizeObserver(()=>{messen();weck()}).observe(document.body);
@@ -1175,11 +1230,10 @@ addEventListener('focusin',e=>{
 lw.addEventListener('webglcontextlost',e=>{e.preventDefault();bereit=false;const i=Math.max(letzterRaum,0);still();raeume[i].scrollIntoView()});
 const bild=new Image();
 bild.onload=()=>{
-  if(gl.isContextLost()) return; ringTextur(bild); messen(); S=scrollY; alt=[H.clientWidth,innerHeight];
+  if(gl.isContextLost()) return; ringTextur(bild); messen(); S=Y=letzt=scrollY; { const z=zonen.find(z=>S>z.a&&S<z.e), r=z?ruhelage(z,S,true):S; if(r!==S){anker={z,y0:S,s0:r};S=r} } alt=[H.clientWidth,innerHeight];
   if(S<sv*.2) {start=performance.now();auftritt=1.75}
   bereit=true; const z=regie(S); zeichne(z); seite(z,S); H.dataset.bereit=''; weck();
 };
-window.__s={dreh,gr:()=>griff,lf:()=>laeuft,gl,regie,zeichne,lw,M,scheibe,ort,stange,buehneLeer,leuchten,DICKE,mass:()=>({vw,sv,lv,R,hoch})};
 bild.onerror=still; bild.src='../assets/scheibe/ring.webp';
 })();
 </script>
