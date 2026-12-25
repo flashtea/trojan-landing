@@ -6,7 +6,7 @@
 Meldet nur, was nicht stimmt. Ueberlauf und Konsolenfehler prueft es nicht —
 dafuer ist schuss.mjs/klick.mjs zustaendig, das laeuft im Browser.
 """
-import re, sys, pathlib
+import re, sys, pathlib, html
 
 VORHER = {'stele':928,'umbra':788,'logbuch':1035,'protokoll':1174,'rotstift':1060,
           'satz':645,'nacht':1174,'schrift':1051,'schirm':105,'spalte':1017,
@@ -31,6 +31,24 @@ VERBOTEN = [
                                  'Coach-Biografie'),
 ]
 
+# Formeln, an denen man Text aus dem Automaten erkennt (siehe inhalt.md, Wortwahl).
+# Gilt nicht fuer matrix, phalanx und arena: die bleiben auf Kundenwunsch unveraendert.
+FORMELN = [
+    (r'nicht\s+nur\s+an(?:gesagt)?\b',  '„er sagt nicht nur an"'),
+    (r'\bnicht\b[^.;:!?]{3,60}\bsondern\b', '„nicht X, sondern Y"'),
+    (r'nicht\s+an\s+\w+,\s+nicht\s+an',   'Dreierreihe „nicht an …"'),
+    (r'\bmehr\s+(?:braucht\s+es\s+)?nicht\b\.', 'Nachklapp „mehr nicht"'),
+    (r'eine\s+einheit,\s+ein\s+coach',   'Dreierreihe „Eine Einheit, ein Coach"'),
+    (r'im\s+monat\.\s+drei\s*mal',       'Überschrift aus zwei Kurzsätzen'),
+    (r'coaches\.\s+zwei\s+davon',        'Überschrift aus zwei Kurzsätzen'),
+    (r'\w[^\n]*\s—\s+\w',               'Gedankenstrich als Bindeglied'),
+]
+UNVERAENDERT = {'matrix', 'phalanx', 'arena'}
+
+def ohne_kommentare(html):
+    h = re.sub(r'<!--.*?-->', '', html, flags=re.S)
+    return re.sub(r'<style\b.*?</style>|/\*.*?\*/|(?m:(?<=[\s;{}),])//[^\n]*$)', '', h, flags=re.S)
+
 def sichtbar(html):
     h = re.sub(r'<(script|style)\b.*?</\1>', '', html, flags=re.S)
     return re.sub(r'<[^>]+>', ' ', h)
@@ -49,6 +67,14 @@ def pruefe(ordner):
         heu = roh.lower() if muster.startswith('<') else klein
         if re.search(muster, heu):
             mangel.append(f'{warum} ({muster})')
+
+    # Auch Saetze im Skript: Kurstexte und Hinweise erscheinen erst beim Tippen.
+    if ordner not in UNVERAENDERT:
+        heu = html.unescape(re.sub(r'<[^>]+>', ' ', ohne_kommentare(roh))).lower()
+        for muster, warum in FORMELN:
+            treffer = re.search(muster, heu)
+            if treffer:
+                mangel.append(f'Formel: {warum}: …{re.sub(chr(92)+"s+", " ", treffer.group(0))[-60:]}')
 
     # Anker, die ins Leere zeigen. Anker, die das JS erst zusammensetzt
     # ("#' + id + '"), sind hier nicht beurteilbar — die prueft der Browser.

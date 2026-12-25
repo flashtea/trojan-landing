@@ -126,7 +126,7 @@ h1{font-size:min(5.72vw,13svh);white-space:nowrap}
     <noscript><style>.plan .fuss{display:none}</style><p>Der Wochenplan braucht JavaScript. Die Zeiten sagen wir dir gern am Telefon: <a href="tel:+4367682277302">+43 676 8227 7302</a></p></noscript>
 </section>
 <section class="leute" id="coaches">
-  <h2>Vier Coaches. Zwei davon Brüder.</h2><p>Tipp sie an, sie können auch anders.</p>
+  <h2>Vier Coaches, zwei davon Brüder.</h2><p>Tipp sie an, sie können auch anders.</p>
   <ul class="vier">
       <li><button class="coach" type="button" aria-pressed="false" aria-label="Mike, anderes Foto zeigen"><img class="b1" src="../assets/zehn/mike.webp" alt="Mike" width="640" height="960" loading="lazy"><img class="b2" src="../assets/zehn/mike-lachen.webp" alt="" width="640" height="960" loading="lazy"></button><h3>Mike</h3><p>Gründer</p></li>
       <li><button class="coach" type="button" aria-pressed="false" aria-label="Dominik, anderes Foto zeigen"><img class="b1" src="../assets/zehn/dominik.webp" alt="Dominik" width="640" height="960" loading="lazy"><img class="b2" src="../assets/zehn/dominik-lachen.webp" alt="" width="640" height="960" loading="lazy"></button><h3>Dominik</h3><p>Gründer</p></li>
@@ -135,7 +135,7 @@ h1{font-size:min(5.72vw,13svh);white-space:nowrap}
     </ul>
 </section>
 <section class="preis" id="preis">
-  <div class="oben"><p class="gross">150&nbsp;€</p><div><p class="stark">im Monat, für drei Einheiten pro Woche.</p><p>Keine Einschreibgebühr, und dein eigener Kraftaufbauplan ist dabei. Wir sind nicht das billigste Gym der Stadt. Dafür sparen wir nicht an Betreuung, nicht an Zeit und nicht an Platz im Kurs.</p></div></div>
+  <div class="oben"><p class="gross">150&nbsp;€</p><div><p class="stark">im Monat, für drei Einheiten pro Woche.</p><p>Keine Einschreibgebühr, und dein eigener Kraftaufbauplan ist dabei. Wir sind nicht das billigste Gym der Stadt, dafür ist in jedem Kurs ein Coach dabei.</p></div></div>
   <details>
       <summary>Alle Tarife und Einzelpreise</summary>
       <div class="tafel">
@@ -159,7 +159,7 @@ h1{font-size:min(5.72vw,13svh);white-space:nowrap}
 </section>
 <section class="probe" id="probe">
   <img src="../assets/zehn/fans.webp" alt="Freunde und Familie stehen am Geländer der Halle und klatschen" width="1365" height="910" loading="lazy">
-  <div class="innen"><h2>Einmal mittrainieren, 15&nbsp;€.</h2><p>Eine Einheit, ein Coach, 75 Minuten. Vorkenntnisse brauchst du keine. Nimm ein Handtuch, eine Trinkflasche und Hallenschuhe mit sauberer Sohle mit.</p><div class="tun"><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a><a class="neben" href="tel:+4367682277302">+43 676 8227 7302</a></div></div>
+  <div class="innen"><h2>Einmal mittrainieren, 15&nbsp;€.</h2><p>Das Probetraining dauert 75&nbsp;Minuten. Vorkenntnisse brauchst du keine. Nimm ein Handtuch, eine Trinkflasche und Hallenschuhe mit sauberer Sohle mit.</p><div class="tun"><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a><a class="neben" href="tel:+4367682277302">+43 676 8227 7302</a></div></div>
 </section>
 </main>
 <footer class="unten">
@@ -194,14 +194,14 @@ const PLAN_STAND=[
 const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 /* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
 const KURSINFO={
- 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer, aufgebaut nach einem langfristigen Plan.'},
  'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
  'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
- 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
- 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Übungen für Beckenboden, Rumpf und Kraft.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft, für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
  'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
  'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
- 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in großer Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
 /* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
    bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
 const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);

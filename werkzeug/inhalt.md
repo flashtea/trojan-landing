@@ -16,18 +16,34 @@ Gratis Parkplätze rund ums Gebäude. Zwei Garderoben, je ein Duschraum mit drei
 Ansprache: **du**, Deutsch (österreichisch), sachlich. Kein Werbedeutsch, keine
 Ausrufezeichen. Der Betreiber sagt selbst: „Nicht das billigste Gym der Stadt."
 
+### Wortwahl
+
+Dieses Blatt liefert Fakten, keine fertigen Sätze. Bis zur elften Runde sind Kurzformen von
+hier wörtlich auf bis zu 24 Seiten gewandert und klangen dort nach Textautomat. Daher:
+
+- Kein „nicht X, sondern Y" und kein „er korrigiert, er sagt nicht nur an". Sag, was ist:
+  „Der Coach korrigiert deine Technik."
+- Keine Dreierreihen aus Satzstücken („Eine Einheit, ein Coach, 75 Minuten"). Ein ganzer
+  Satz: „Das Probetraining dauert 75 Minuten und kostet 15 €."
+- Kein Nachklapp wie „mehr nicht" oder „mehr braucht es nicht".
+- Überschriften nicht aus zwei Kurzsätzen („150 € im Monat. Drei Mal die Woche.").
+- Kein Gedankenstrich als Bindeglied. Punkt, Komma oder Doppelpunkt.
+- Der erste Satz unter einer Überschrift wiederholt sie nicht.
+
+`pruef.py` meldet die ersten fünf Muster.
+
 ## Die acht Kurse
 
 Jede Einheit dauert **75 Minuten** (Mama reloaded 45). In jedem Kurs steht ein Coach
-auf der Fläche und korrigiert — er sagt nicht nur an.
+auf der Fläche und korrigiert die Technik.
 
 | # | Kurs | Häufigkeit | Plätze | Beschreibung |
 |---|------|-----------|--------|--------------|
-| 1 | Performance | 7× pro Woche | 12–16 | Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung. |
+| 1 | Performance | 7× pro Woche | 12–16 | Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Aufgebaut nach einem langfristigen Plan (periodisiert). |
 | 2 | FBB/Strength & Power | 6× pro Woche | 16 | Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit. |
 | 3 | Powercircle | 3× pro Woche | 24 | Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet. |
-| 4 | Mama reloaded | 3× pro Woche | 45 Minuten | Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst. **(Text ist Platzhalter, nicht vom Betreiber)** |
-| 5 | Hyrox | 2× pro Woche | 24 | Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf. |
+| 4 | Mama reloaded | 3× pro Woche | 45 Minuten | Wiedereinstieg nach der Schwangerschaft. Übungen für Beckenboden, Rumpf und Kraft. **(Text ist Platzhalter, nicht vom Betreiber)** |
+| 5 | Hyrox | 2× pro Woche | 24 | Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft, für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf. |
 | 6 | Team-WOD | 1× pro Woche | 16 | Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst. |
 | 7 | FBB | 1× pro Woche | 12 | Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung. |
 | 8 | Community TeamWOD | 1× pro Woche | 24 | Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst. |
@@ -98,8 +114,8 @@ YouTube https://www.youtube.com/channel/UChUZebvjDwrWEdOCa86xNiA
 Anliegen, die der Betreiber selbst führt: Probetraining, allgemeine Anfrage,
 1:1 Coaching, Firmentraining.
 
-Probetraining: eine Einheit, ein Coach, 75 Minuten, 15 €. Vorkenntnisse braucht es
-keine. Handtuch, Trinkflasche, Hallenschuhe mit sauberer Sohle — mehr nicht.
+Probetraining: dauert 75 Minuten, mit Coach, kostet 15 €. Vorkenntnisse sind nicht nötig.
+Mitzubringen: Handtuch, Trinkflasche und Hallenschuhe mit sauberer Sohle.
 
 ---
 

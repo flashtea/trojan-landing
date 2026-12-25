@@ -339,6 +339,20 @@ Jeder Entwurf ist eine einzelne HTML-Datei mit eingebettetem CSS und JS. Keine
 Build-Kette, kein Framework. Die Schriften (Archivo, Archivo Black, IBM Plex Mono)
 liegen unter `assets/fonts/` und werden vom eigenen Host geladen.
 
+## Wortlaut, durchgesehen am 25.12.2026
+
+Alle Seiten sind auf Formeln durchgesehen, die nach Textautomat klingen. Die meisten kamen
+aus Kurzformen in `werkzeug/inhalt.md`, die wörtlich übernommen wurden, allen voran „er
+sagt nicht nur an" auf 24 Seiten. Die Regeln stehen jetzt in `inhalt.md` unter „Wortwahl",
+`werkzeug/pruef.py` meldet Rückfälle. Drei Stellen sind bewusst offen:
+
+- **Matrix, Phalanx und Arena** sind auch im Wortlaut unverändert (Kundenwunsch).
+- **Rotstift II** schreibt „mehr nicht." als gezeichnete Handschrift, der Text ist Teil der Linie.
+- **Kurstexte:** „nicht willkürlich kombiniert, sondern …" bei Performance ist gekürzt auf
+  „aufgebaut nach einem langfristigen Plan". Das Gym muss die Kurstexte noch freigeben.
+
+Dabei berichtigt: In `wende`, `schirm` und `spalte` fehlte im Telefon-Link eine Ziffer.
+
 ## Offene Punkte
 
 - **„Acht Kurse" stimmt nicht.** Die Buchungsschnittstelle liefert in vier geprüften

@@ -342,7 +342,7 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
   <span class="marke" id="preis"></span>
   <div class="halt"><div class="blatt"><div class="grund"><img class="stand-bild" src="../assets/scheibe/still-gelb.webp" alt="" width="1100" height="1100" loading="lazy"></div>
     <div class="saal"><div class="preis">
-      <h2 id="h-gelb"><span class="riese" style="display:block">150&nbsp;€</span><small>im Monat.<br>Drei Mal<br>die Woche.</small></h2>
+      <h2 id="h-gelb"><span class="riese" style="display:block">150&nbsp;€</span><small>im Monat<br>für dreimal<br>die Woche.</small></h2>
       <div class="fuss">
         <p class="gross">Keine Einschreibgebühr.</p>
         <p style="margin-top:8px">Wenn du neu anfängst, empfehlen wir drei Einheiten pro Woche: zwei für die Kraft, eine für die Ausdauer.</p>
@@ -395,8 +395,8 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
       <figure><img src="../assets/frei/coachbenni.webp" alt="Benni, Coach" width="480" height="720" loading="lazy"><figcaption>Benni</figcaption></figure>
     </div>
     <div class="sockel" id="sockel">
-      <p>Die kleinsten Kurse sind bei 12 Leuten voll, die meisten bei 16. Der Coach korrigiert dich, er sagt nicht nur an.</p>
-      <p>75 Minuten pro Einheit, dazu ein eigener Kraftaufbauplan. Mike und Dominik sind Brüder und haben das Gym 2017 gegründet.</p>
+      <p>Die kleinsten Kurse sind bei 12 Leuten voll, die meisten bei 16. Der Coach korrigiert deine Technik.</p>
+      <p>Eine Einheit dauert 75 Minuten, und du bekommst einen eigenen Kraftaufbauplan. Mike und Dominik sind Brüder und haben das Gym 2017 gegründet.</p>
     </div>
   </div>
 </section>
@@ -407,8 +407,8 @@ html:not(.js) .woche .gross{margin-top:28px;max-width:17em}
     <div class="probe">
       <h2 class="riese" id="h-weiss">Einmal<br>mittrainieren.</h2>
       <div class="fuss">
-        <p class="gross">Eine Einheit, ein Coach, 75 Minuten: 15&nbsp;€. Vorkenntnisse brauchst du keine.</p>
-        <p>Handtuch, Trinkflasche, Hallenschuhe mit sauberer Sohle. Mehr braucht es nicht.</p>
+        <p class="gross">Das Probetraining dauert 75&nbsp;Minuten und kostet 15&nbsp;€. Vorkenntnisse brauchst du keine.</p>
+        <p>Nimm Handtuch, Trinkflasche und Hallenschuhe mit sauberer Sohle mit.</p>
         <div class="taten">
           <a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a>
           <a class="weg" href="tel:+4367682277302"><span>+43 676 8227 7302</span></a>
@@ -461,14 +461,14 @@ const PLAN_STAND=[
 const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 /* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
 const KURSINFO={
- 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer, aufgebaut nach einem langfristigen Plan.'},
  'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
  'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
- 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
- 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Übungen für Beckenboden, Rumpf und Kraft.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft, für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
  'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
  'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
- 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in großer Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
 /* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
    bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
 const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);

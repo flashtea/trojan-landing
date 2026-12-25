@@ -119,13 +119,13 @@ h1{font-size:min(5.7vw,12.4svh);margin-top:.18em}
 <section class="grund">
   <img src="__PH_VORMACHEN__" alt="Ein Coach macht eine Übung mit der Langhantel vor, die Gruppe steht ihm gegenüber" loading="lazy">
   <div><h2>Im Kurs schaut immer ein Coach hin.</h2>
-    <dl><dt>Ein Coach auf der Fläche</dt><dd>Er sagt nicht nur an, er korrigiert deine Technik.</dd>
+    <dl><dt>Ein Coach auf der Fläche</dt><dd>Er korrigiert deine Technik.</dd>
     <dt>Kleine Gruppen</dt><dd>Die meisten Kurse haben höchstens 16 Plätze, manche nur 12.</dd>
     <dt>75 Minuten</dt><dd>So lange dauert eine Einheit. Für den Einstieg empfehlen wir drei pro Woche.</dd></dl></div>
 </section>
 <section class="preis" id="preis">
   <div class="zahl" data-kommt><p class="gross">150&nbsp;€</p><img class="zug" style="--w:90deg" src="../assets/zehn/wand-unter.webp" alt=""></div>
-  <div class="was"><p>im Monat, für drei Einheiten pro Woche.</p><p>Keine Einschreibgebühr, und dein eigener Kraftaufbauplan ist dabei. Wir sind nicht das billigste Gym der Stadt. Dafür sparen wir nicht an Betreuung, nicht an Zeit und nicht an Platz im Kurs.</p></div>
+  <div class="was"><p>im Monat, für drei Einheiten pro Woche.</p><p>Keine Einschreibgebühr, und dein eigener Kraftaufbauplan ist dabei. Wir sind nicht das billigste Gym der Stadt, dafür ist in jedem Kurs ein Coach dabei.</p></div>
   <details>
       <summary>Alle Tarife und Einzelpreise</summary>
       <div class="tafel">
@@ -148,7 +148,7 @@ h1{font-size:min(5.7vw,12.4svh);margin-top:.18em}
     </details>
 </section>
 <section class="leute" id="coaches">
-  <h2>Vier Coaches. Zwei davon Brüder.</h2><p>Tipp sie an, sie können auch anders.</p>
+  <h2>Vier Coaches, zwei davon Brüder.</h2><p>Tipp sie an, sie können auch anders.</p>
   <ul class="vier">
       <li><button class="coach" type="button" aria-pressed="false" aria-label="Mike, anderes Foto zeigen"><img class="b1" src="../assets/zehn/mike.webp" alt="Mike" width="640" height="960" loading="lazy"><img class="b2" src="../assets/zehn/mike-lachen.webp" alt="" width="640" height="960" loading="lazy"></button><h3>Mike</h3><p>Gründer</p></li>
       <li><button class="coach" type="button" aria-pressed="false" aria-label="Dominik, anderes Foto zeigen"><img class="b1" src="../assets/zehn/dominik.webp" alt="Dominik" width="640" height="960" loading="lazy"><img class="b2" src="../assets/zehn/dominik-lachen.webp" alt="" width="640" height="960" loading="lazy"></button><h3>Dominik</h3><p>Gründer</p></li>
@@ -158,7 +158,7 @@ h1{font-size:min(5.7vw,12.4svh);margin-top:.18em}
 </section>
 <section class="probe" id="probe">
   <figure><img src="../assets/zehn/brueder.webp" alt="Mike und Dominik, die beiden Gründer, in der Halle" width="1365" height="910" loading="lazy"></figure>
-  <div class="innen"><h2>Einmal mittrainieren, 15&nbsp;€.</h2><div><p>Eine Einheit, ein Coach, 75 Minuten. Nimm ein Handtuch, eine Trinkflasche und Hallenschuhe mit sauberer Sohle mit.</p><div class="tun"><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a><a class="neben" href="tel:+4367682277302">+43 676 8227 7302</a></div></div></div>
+  <div class="innen"><h2>Einmal mittrainieren, 15&nbsp;€.</h2><div><p>Das Probetraining dauert 75&nbsp;Minuten. Nimm ein Handtuch, eine Trinkflasche und Hallenschuhe mit sauberer Sohle mit.</p><div class="tun"><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a><a class="neben" href="tel:+4367682277302">+43 676 8227 7302</a></div></div></div>
 </section>
 </main>
 <footer class="unten">
@@ -193,14 +193,14 @@ const PLAN_STAND=[
 const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 /* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
 const KURSINFO={
- 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer, aufgebaut nach einem langfristigen Plan.'},
  'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
  'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
- 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
- 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Übungen für Beckenboden, Rumpf und Kraft.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft, für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
  'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
  'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
- 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in großer Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
 /* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
    bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
 const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);

@@ -299,7 +299,7 @@ body::before{background:url('../assets/horizont/still-nacht.webp') 50% 100%/cove
 <section class="szene grund" id="grund" data-szene="grund" aria-labelledby="grundh">
   <div class="block" data-tinte>
     <h2 id="grundh">In jedem Kurs<br> steht ein Coach.</h2>
-    <p class="vor">Er korrigiert dich, er sagt nicht nur an. Die kleinsten Kurse sind bei 12&nbsp;Leuten voll, die meisten bei&nbsp;16. Eine Einheit dauert 75&nbsp;Minuten.</p>
+    <p class="vor">Er korrigiert deine Technik. Die kleinsten Kurse sind bei 12&nbsp;Leuten voll, die meisten bei&nbsp;16. Eine Einheit dauert 75&nbsp;Minuten.</p>
   </div>
 </section>
 
@@ -326,7 +326,7 @@ body::before{background:url('../assets/horizont/still-nacht.webp') 50% 100%/cove
 <section class="szene probe" id="probe" data-szene="probe" aria-labelledby="probeh">
   <div class="block" data-tinte>
     <h2 id="probeh">Einmal mittrainieren,<br> 15&nbsp;€.</h2>
-    <p class="vor">Eine Einheit, ein Coach, 75&nbsp;Minuten. Vorkenntnisse brauchst du keine. Handtuch, Trinkflasche, Hallenschuhe mit sauberer Sohle, mehr braucht es nicht.</p>
+    <p class="vor">Das Probetraining dauert 75&nbsp;Minuten. Vorkenntnisse brauchst du keine. Nimm Handtuch, Trinkflasche und Hallenschuhe mit sauberer Sohle mit.</p>
     <p class="griffe"><a class="knopf voll" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a> <a class="knopf" href="tel:+4367682277302">+43 676 8227 7302</a></p>
   </div>
 </section>
@@ -367,7 +367,7 @@ body::before{background:url('../assets/horizont/still-nacht.webp') 50% 100%/cove
   <p>Wenn du neu anfängst, empfehlen wir drei Einheiten: zwei für die Kraft, eine für die Ausdauer. Ein eigener Kraftaufbauplan ist immer dabei.</p>
   <dl><div><dt>Probetraining</dt><dd>15&nbsp;€</dd></div><div><dt>Drop-in</dt><dd>25&nbsp;€</dd></div><div><dt>10er-Block, ein Jahr gültig</dt><dd>200&nbsp;€</dd></div><div><dt>Personal Training</dt><dd>100&nbsp;€</dd></div><div><dt>Open Gym, täglich <span class="nb">06:00–22:00</span>, monatlich kündbar</dt><dd>60&nbsp;€</dd></div></dl>
   <p>Pause: bei 6&nbsp;Monaten einmal, bei 12&nbsp;Monaten zweimal, je bis 4&nbsp;Wochen. Bei triftigem Grund ist der Vertrag übertragbar.</p>
-  <p>Selbstständig und SVS-versichert? Die SVS überweist dir 100&nbsp;€, für jeden Tarif ausser Open Gym und für den 10er-Block.</p>
+  <p>Selbstständig und SVS-versichert? Die SVS überweist dir 100&nbsp;€, für jeden Tarif außer Open Gym und für den 10er-Block.</p>
 </dialog>
 
 <script>
@@ -748,14 +748,14 @@ const PLAN_STAND=[
 const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 /* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
 const KURSINFO={
- 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer, aufgebaut nach einem langfristigen Plan.'},
  'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
  'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
- 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
- 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Übungen für Beckenboden, Rumpf und Kraft.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft, für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
  'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
  'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
- 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in großer Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
 /* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
    bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
 const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);
@@ -854,7 +854,7 @@ function zeichnePlan(){
   const w=$('#wahl');w.hidden=false;w.replaceChildren();
   for(let i=0;i<7;i++){const d=new Date(woche.von.getFullYear(),woche.von.getMonth(),woche.von.getDate()+i),n=TAGE[(d.getDay()+6)%7],b=el('button','',schmal?n.slice(0,2):n);
     b.type='button';b.setAttribute('aria-label',`${n}, ${lang(d)}`);b.append(el('small','',kurz(d)));b.onclick=()=>waehle(i);w.append(b);}
-  const mitte=woche.termine.some(t=>{const h=dez(t.zeit);return h>=12&&h<14.5});$('#mittag').textContent=mitte?'Zu Mittag über Geld reden.':'Mittags läuft kein Kurs. Zeit, über Geld zu reden.';
+  const mitte=woche.termine.some(t=>{const h=dez(t.zeit);return h>=12&&h<14.5});$('#mittag').textContent=mitte?'Unsere Preise.':'Mittags läuft kein Kurs. Hier stehen die Preise.';
   waehle(0);
 }
 function waehle(i){

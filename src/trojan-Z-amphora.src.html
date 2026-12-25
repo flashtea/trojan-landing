@@ -251,7 +251,7 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
   <div class="grund" id="coach">
     <div>
       <h2>In jedem Kurs steht ein Coach.</h2>
-      <p>Er korrigiert deine Technik, er sagt nicht nur an. Die kleinsten Kurse sind bei 12&nbsp;Leuten voll, die meisten bei&nbsp;16. Eine Einheit dauert 75&nbsp;Minuten.</p>
+      <p>Er korrigiert deine Technik. Die kleinsten Kurse sind bei 12&nbsp;Leuten voll, die meisten bei&nbsp;16. Eine Einheit dauert 75&nbsp;Minuten.</p>
     </div>
   </div>
 </section>
@@ -274,7 +274,7 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
   </div>
   <div class="preis-text">
     <h2 id="preis-titel">im Monat, für drei Einheiten pro&nbsp;Woche.</h2>
-    <div><p><b>Keine Einschreibgebühr.</b> Dein eigener Kraftaufbauplan ist dabei. Wir sind nicht das billigste Gym der Stadt, dafür sparen wir nicht an Betreuung, nicht an Zeit und nicht an Platz im&nbsp;Kurs.</p><a class="verweis" href="#start">Erst einmal probieren, 15&nbsp;€</a></div>
+    <div><p><b>Keine Einschreibgebühr.</b> Dein eigener Kraftaufbauplan ist dabei. Wir sind nicht das billigste Gym der Stadt, dafür ist in jedem Kurs ein Coach dabei.</p><a class="verweis" href="#start">Erst einmal probieren, 15&nbsp;€</a></div>
   </div>
   <details class="mehr">
     <summary>Andere Rhythmen, Laufzeiten, Einzelpreise<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9.5 14 19l9-9.5" fill="none" stroke="currentColor" stroke-width="3"/></svg></summary>
@@ -293,14 +293,14 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
         <div><dt>Bindung</dt><dd>1, 6 oder 12 Monate</dd></div>
         <div><dt>Pause</dt><dd>bei 6 Monaten einmal, bei 12 zweimal, je bis 4 Wochen</dd></div>
         <div><dt>Übertragung</dt><dd>bei triftigem Grund möglich</dd></div>
-        <div><dt>SVS</dt><dd>überweist dir 100 €, für jeden Tarif ausser Open Gym und für den 10er-Block</dd></div></dl></div>
+        <div><dt>SVS</dt><dd>überweist dir 100 €, für jeden Tarif außer Open Gym und für den 10er-Block</dd></div></dl></div>
     </div>
   </details>
 </section>
 <canvas class="band" data-band="tiere" style="--h:190" aria-hidden="true"></canvas>
 
 <section id="coaches" class="coaches glanz" aria-labelledby="coaches-titel">
-  <h2 id="coaches-titel">Vier Coaches. <span>Zwei davon Brüder.</span></h2>
+  <h2 id="coaches-titel">Vier Coaches, <span>zwei davon Brüder.</span></h2>
   <div class="reihe">
     <figure><img src="../assets/amphora/mike.webp" width="536" height="704" loading="lazy" alt="Mike, Glatze und Vollbart"><figcaption>Mike<small>Gründer</small></figcaption></figure>
     <figure><img src="../assets/amphora/dominik.webp" width="456" height="704" loading="lazy" alt="Dominik, kurze Haare, lacht"><figcaption>Dominik<small>Gründer</small></figcaption></figure>
@@ -314,7 +314,7 @@ dialog::backdrop{background:rgba(16,10,6,.78)}
   <div class="start-innen">
     <div class="start-text">
       <h2 id="start-titel">Einmal mittrainieren.</h2>
-      <p>Eine Einheit, ein Coach, 75&nbsp;Minuten, <b>15&nbsp;€</b>. Vorkenntnisse brauchst du keine. Mitbringen musst du nur drei Dinge.</p>
+      <p>Das Probetraining dauert 75&nbsp;Minuten und kostet <b>15&nbsp;€</b>. Vorkenntnisse brauchst du keine. Nimm diese drei Dinge mit.</p>
       <div class="tun"><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a><a class="verweis" href="tel:+4367682277302">+43&nbsp;676&nbsp;8227&nbsp;7302</a></div>
     </div>
     <div class="dinge"><canvas data-figur="dinge" aria-hidden="true"></canvas>
@@ -371,14 +371,14 @@ const PLAN_STAND=[
 const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 /* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
 const KURSINFO={
- 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer, aufgebaut nach einem langfristigen Plan.'},
  'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
  'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
- 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
- 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Übungen für Beckenboden, Rumpf und Kraft.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft, für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
  'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
  'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
- 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in großer Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
 /* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
    bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
 const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);

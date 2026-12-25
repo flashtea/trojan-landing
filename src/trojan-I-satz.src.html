@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trojan Performance — Performance Center Klagenfurt</title>
-<meta name="description" content="Sag in einem Satz, wo du stehst und was du willst — und du siehst, welche Kurse passen, wann sie laufen und was sie kosten. Performance Center in Klagenfurt. Probetraining 15 €.">
+<title>Trojan Performance | Performance Center Klagenfurt</title>
+<meta name="description" content="Sag in einem Satz, wo du stehst und was du willst. Die Seite zeigt dir die passenden Kurse mit Zeiten und Preis. Performance Center in Klagenfurt. Probetraining 15 €.">
 <link rel="preload" href="../assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -258,8 +258,8 @@ footer{border-top:1px solid var(--line);padding-block:clamp(34px,5vw,56px) 22px}
             aria-haspopup="listbox" aria-controls="mZiel"><span class="rolle">stärker werden</span><span class="punkt">.</span></button>
   </h1>
 
-  <p class="hinweis">Die <b>blauen Wörter</b> kannst du ändern — der Vorschlag darunter
-    schreibt sich mit.</p>
+  <p class="hinweis">Die <b>blauen Wörter</b> kannst du ändern. Der Vorschlag darunter
+    passt sich an.</p>
 
   <div class="menue" id="mStufe" role="listbox" aria-labelledby="lStufe"></div>
   <div class="menue" id="mZiel" role="listbox" aria-labelledby="lZiel"></div>
@@ -290,13 +290,13 @@ footer{border-top:1px solid var(--line);padding-block:clamp(34px,5vw,56px) 22px}
         </div>
         <div class="pgrp"><h3>Vertrag</h3>
           <div class="prow"><b>Bindung</b><span>1, 6 oder 12 Monate</span></div>
-          <div class="prow"><b>Pause</b><span>bei 6 Monaten einmal, bei 12 zweimal — je bis 4 Wochen</span></div>
+          <div class="prow"><b>Pause</b><span>bei 6 Monaten einmal, bei 12 zweimal, je bis 4 Wochen</span></div>
           <div class="prow"><b>Übertragung</b><span>bei triftigem Grund möglich</span></div>
-          <div class="prow"><b>SVS</b><span>100 € zurück, für jeden Tarif ausser Open Gym</span></div>
+          <div class="prow"><b>SVS</b><span>100 € zurück, für jeden Tarif außer Open Gym</span></div>
         </div>
       </div>
     </details>
-    <div class="tun"><a class="btn" href="#start">Probetraining — 15 €</a></div>
+    <div class="tun"><a class="btn" href="#start">Probetraining, 15 €</a></div>
     <!-- Angesagt wird ein Satz, nicht der ganze Block. Läge aria-live auf dem
          Bereich darüber, würde jede hochzählende Zwischenzahl vorgelesen. -->
     <p class="vh" id="stimme" role="status" aria-live="polite"></p>
@@ -306,7 +306,7 @@ footer{border-top:1px solid var(--line);padding-block:clamp(34px,5vw,56px) 22px}
 <div class="wrap">
   <section class="blk" id="coaches">
     <div class="sechead">
-      <h2 class="sec">Vier Coaches.<br>Zwei davon <span class="bl">Brüder.</span></h2>
+      <h2 class="sec">Vier Coaches,<br>zwei davon <span class="bl">Brüder.</span></h2>
     </div>
     <div class="coaches">
       <figure class="co rv"><img src="__PH_COACHMIKE__" alt="Coach Mike" loading="lazy">
@@ -324,11 +324,11 @@ footer{border-top:1px solid var(--line);padding-block:clamp(34px,5vw,56px) 22px}
     <div class="sechead">
       <h2 class="sec">Einmal <span class="bl">mittrainieren.</span></h2>
     </div>
-    <p class="grund" style="margin-top:0">Eine Einheit, ein Coach, 75 Minuten. In jedem Kurs
-      steht ein Coach mit dir auf der Fläche und korrigiert — die kleinsten Kurse sind bei
+    <p class="grund" style="margin-top:0">Das Probetraining dauert 75 Minuten. In jedem Kurs
+    steht ein Coach mit dir auf der Fläche und korrigiert deine Technik. Die kleinsten Kurse sind bei
       zwölf Leuten voll, die meisten bei sechzehn. Vorkenntnisse brauchst du keine.</p>
     <div class="tun">
-      <a class="btn" href="#">Probetraining buchen — 15 €</a>
+      <a class="btn" href="#">Probetraining buchen, 15 €</a>
     </div>
     <p class="tquelle mono">Sebastiangasse 1, 9020 Klagenfurt · Keine Einschreibgebühr</p>
   </section>
@@ -383,14 +383,14 @@ footer{border-top:1px solid var(--line);padding-block:clamp(34px,5vw,56px) 22px}
    hat, stand hier doppelt: die echten Termine weiter unten sagen es genauer und
    stimmen auch dann noch, wenn der Betreiber den Plan ändert. */
 const KURSE = {
-  'Performance':          'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.',
+  'Performance':          'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer, aufgebaut nach einem langfristigen Plan.',
   'FBB/Strength & Power': 'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.',
   'Powercircle':          'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.',
-  'Mama reloaded':        'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',
-  'Hyrox':                'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.',
+  'Mama reloaded':        'Wiedereinstieg nach der Schwangerschaft. Übungen für Beckenboden, Rumpf und Kraft.',
+  'Hyrox':                'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft, für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.',
   'Team-WOD':             'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.',
   'FBB':                  'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.',
-  'Community TeamWOD':    'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.',
+  'Community TeamWOD':    'Team-Workout in großer Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.',
 };
 
 /* Die Wörter, die in den Satz passen. Sie sind so formuliert, dass jede der
@@ -413,49 +413,49 @@ function empfehlen(stufe, ziel){
   const E = (kurse, oft, grund) => ({kurse, oft, grund});
   if(ziel === 'zurueck') return E(
     [['Mama reloaded','Dein Kurs']], 2,
-    'Dafür gibt es einen eigenen Kurs: Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst. Für ihn gibt es kein offenes Probetraining — ruf vorher kurz an.');
+    'Dafür gibt es einen eigenen Kurs mit Übungen für Beckenboden, Rumpf und Kraft. Ein offenes Probetraining gibt es dafür nicht, ruf vorher kurz an.');
   if(ziel === 'hyrox'){
     if(stufe === 'anfang') return E(
       [['Powercircle','Die Basis'],['Hyrox','Das Rennen']], 3,
-      'Powercircle ist technisch anspruchslos und baut genau die Kondition auf, die das Rennen verlangt. Der Hyrox-Kurs ist für jedes Level offen, vom Einstieg bis zum Wettkampf — du musst nicht warten, bis du bereit bist.');
+      'Powercircle ist technisch anspruchslos und bringt dir Kondition. Der Hyrox-Kurs ist für jedes Level offen, vom Einstieg bis zum Wettkampf.');
     if(stufe === 'dabei') return E(
       [['Hyrox','Das Rennen'],['Powercircle','Die Intervalle'],['FBB/Strength & Power','Die Kraft']], 3,
-      'Der Hyrox-Kurs trainiert die Stationen, Powercircle die Intervalle dazwischen. Die Kraft kommt aus dem dritten — Sled Push und Farmers Carry sind Kraftstationen, keine Laufstationen.');
+      'Der Hyrox-Kurs bereitet dich auf das Rennen vor, Powercircle trainiert kurze harte Intervalle. FBB/Strength & Power gibt dir die Kraft dazu.');
     return E(
       [['Hyrox','Das Rennen'],['Performance','Die Planung'],['FBB/Strength & Power','Die Kraft']], 6,
-      'Auf Wettkampf hin wird nicht mehr nur trainiert, sondern periodisiert — dafür ist Performance da. Hyrox bleibt die Rennsimulation, die Kraft kommt aus dem dritten Kurs.');
+      'Performance ist nach einem langfristigen Plan aufgebaut, das hilft vor einem Wettkampf. Im Hyrox-Kurs trainierst du für das Rennen, in FBB/Strength & Power die Kraft.');
   }
   if(ziel === 'kraft'){
     if(stufe === 'anfang') return E(
       [['FBB/Strength & Power','Der Aufbau'],['Powercircle','Der Ausgleich']], 3,
-      'Muskelaufbau nach festem Schema — bei einem festen Schema musst du nicht selbst wissen, was du tust. Dazu einmal Powercircle: technisch anspruchslos, und es hält die Ausdauer mit, während die Kraft wächst.');
+      'In FBB/Strength & Power baust du Muskeln nach einem festen Schema auf. Dazu kommt einmal Powercircle für die Ausdauer, der Kurs ist technisch anspruchslos.');
     if(stufe === 'dabei') return E(
       [['FBB/Strength & Power','Der Aufbau'],['FBB','Die Feinarbeit']], 3,
-      'Zweimal nach festem Schema aufbauen, einmal gezielt: Bei FBB wählst du Ober- oder Unterkörper und arbeitest vier Übungen mit vorgegebenen Sätzen und Pausen ab.');
+      'Zweimal trainierst du nach festem Schema, einmal gezielt: Bei FBB wählst du Ober- oder Unterkörper und arbeitest vier Übungen mit vorgegebenen Sätzen und Pausen ab.');
     return E(
       [['FBB/Strength & Power','Der Aufbau'],['FBB','Die Feinarbeit'],['Performance','Die Planung']], 6,
-      'Auf diesem Niveau entscheidet die Planung über den Fortschritt, nicht die einzelne Einheit — Performance folgt einer periodisierten Planung, die anderen beiden liefern das Volumen.');
+      'Performance ist nach einem langfristigen Plan aufgebaut. Mit den anderen beiden Kursen kommst du auf mehr Krafteinheiten pro Woche.');
   }
   if(ziel === 'kondition'){
     if(stufe === 'anfang') return E(
       [['Powercircle','Der Einstieg'],['Community TeamWOD','Die Runde']], 3,
-      'Powercircle ist der offenste Kurs im Haus: kurze harte Intervalle, aber technisch anspruchslos. Community TeamWOD läuft in grosser Runde und wird auf die Leute angepasst, die da sind.');
+      'Powercircle besteht aus kurzen harten Intervallen und ist technisch anspruchslos. Community TeamWOD läuft in großer Runde und wird auf die Leute angepasst, die da sind.');
     if(stufe === 'dabei') return E(
       [['Powercircle','Die Intervalle'],['Hyrox','Die Distanz']], 3,
-      'Powercircle für die kurzen harten Intervalle, Hyrox für die lange Belastung — acht Kilometer im Wechsel mit acht Stationen. Zusammen decken sie beide Enden der Ausdauer ab.');
+      'Powercircle für die kurzen harten Intervalle, Hyrox für die lange Belastung.');
     return E(
       [['Hyrox','Die Distanz'],['Powercircle','Die Intervalle'],['Performance','Die Planung']], 6,
-      'Hyrox und Powercircle für die beiden Enden der Ausdauer, Performance für die Struktur darüber — periodisiert statt jede Woche gleich.');
+      'Hyrox für die lange Belastung, Powercircle für kurze harte Intervalle. Performance ist nach einem langfristigen Plan aufgebaut.');
   }
   if(stufe === 'anfang') return E(
     [['Powercircle','Die Ausdauer'],['FBB/Strength & Power','Die Kraft']], 3,
     'Genau die Aufteilung, die das Gym Einsteigern empfiehlt: zwei Einheiten für die Kraft, eine für die Ausdauer. Beide Kurse sind für ein Probetraining offen.');
   if(stufe === 'dabei') return E(
     [['Performance','Der Kern'],['FBB/Strength & Power','Die Kraft']], 3,
-    'Performance verbindet beides in einer Einheit — Powerlifting, Weightlifting, Gymnastics und Ausdauer, periodisiert geplant. Dazu Kraft nach festem Schema.');
+    'Performance verbindet Kraft und Ausdauer in einer Einheit, mit Powerlifting, Weightlifting und Gymnastics. Dazu kommt FBB/Strength & Power für die Kraft.');
   return E(
     [['Performance','Der Kern'],['FBB/Strength & Power','Die Kraft'],['Hyrox','Die Distanz']], 6,
-    'Performance als periodisierter Kern, Kraft nach festem Schema, und Hyrox als die lange Belastung, die im Wettkampf den Unterschied macht.');
+    'Performance ist nach einem langfristigen Plan aufgebaut. Dazu kommen FBB/Strength & Power für die Kraft und Hyrox für die lange Belastung.');
 }
 
 /* Die eine Zahl fällt aus dem Takt, nicht aus einer Liste: der Vorschlag sagt,
@@ -562,7 +562,7 @@ function ausgeben(){
       : i === namen.length - 2 ? ' <span class="und">und</span> ' : '')).join('');
 
   const warum = kurse.map(([n, rolle]) =>
-    `<div><span class="kn">${esc(rolle)}</span><p><b>${esc(n)}</b> — ${esc(KURSE[n])}</p></div>`
+    `<div><span class="kn">${esc(rolle)}</span><p><b>${esc(n)}</b>: ${esc(KURSE[n])}</p></div>`
   ).join('');
 
   let termine = '', hinweis = '';
@@ -591,7 +591,7 @@ function ausgeben(){
         : 'Letzter bekannter Stand'}</p></div>`;
     const zu = namen.filter(n => TERMINE.some(x => x.name === n && !x.probe));
     if(zu.length) hinweis = `<p class="tquelle mono" style="margin-top:12px">Für
-      ${esc(zu.join(' und '))} gibt es kein offenes Probetraining — frag vorher kurz nach.</p>`;
+      ${esc(zu.join(' und '))} gibt es kein offenes Probetraining, frag vorher kurz nach.</p>`;
   }
 
   document.getElementById('ausgabe').innerHTML = `
