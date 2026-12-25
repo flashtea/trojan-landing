@@ -91,6 +91,10 @@ SEITEN = {
     'trojan-X-horizont.src.html':  'horizont',     # ein Tag ueber den Karawanken
     'trojan-Y-kreide.src.html':    'kreide',       # Magnesiastaub
     'trojan-Z-amphora.src.html':   'amphora',      # attische Vase
+    # zehnte Runde: nur die drei Farben der Marke, die Fotos im Mittelpunkt
+    'trojan-ZA-wandbild.src.html': 'wandbild',
+    'trojan-ZB-kante.src.html':    'kante',
+    'trojan-ZC-kurse.src.html':    'kurse',
 }
 
 nur = set(sys.argv[1:])

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/monogram.png">
+<title>Trojan Performance, Gym in Klagenfurt: Gruppentraining mit Coach</title>
+<meta name="description" content="Gruppentraining für Kraft und Ausdauer in Klagenfurt. In jedem Kurs steht ein Coach. Probetraining 15 €.">
+<meta name="theme-color" content="#0d0f13">
+<link rel="preload" href="../assets/fonts/archivo-rotstift.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url('../assets/fonts/archivo-rotstift.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blau:#3971b7;--tief:#1f4b84;--schwarz:#0d0f13;--weiss:#fff;--rand:clamp(20px,4.45vw,84px);--e:min(1vw,1.6svh)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{font:400 18px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}ul{list-style:none}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+h1,h2,.gross{font-weight:800;font-stretch:108%;line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,76px)}h3{font-weight:750;font-size:20px;line-height:1.25}
+:focus-visible{outline:3px solid var(--ring,var(--blau));outline-offset:3px;border-radius:2px}
+.sprung{position:absolute;left:-999px;top:8px;z-index:30;background:#fff;color:#000;padding:12px 18px}.sprung:focus{left:12px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--blau);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border-radius:4px;transition:background .15s}
+.knopf:hover{background:var(--tief)}
+.neben{display:inline-flex;align-items:center;min-height:56px;font-weight:650;text-underline-offset:6px;text-decoration-thickness:2px}
+.tun1{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.leiste{position:fixed;z-index:20;inset:0 0 auto;height:72px;display:flex;align-items:center;gap:32px;padding:0 var(--rand)}
+.leiste .marke{margin-right:auto;display:flex;align-items:center;min-height:48px}.leiste .marke img{width:158px;height:auto}
+.leiste nav{display:flex;gap:28px}.leiste nav a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;font-size:17px}.leiste nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.leiste .knopf{min-height:46px;padding:0 20px;font-size:16.5px}
+/* Woche */
+.tage{display:grid;grid-template-columns:repeat(7,1fr);gap:0 clamp(10px,1.3vw,24px);margin-top:40px}
+.tag h3{padding-bottom:14px;border-bottom:3px solid currentColor}.tag h3 small{display:block;font-size:16px;font-weight:450;opacity:.78}
+.tag li button{display:block;width:100%;padding:14px 0;border-bottom:1px solid var(--linie);min-height:76px}
+.tag li b{display:block;font-size:22px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums}.tag li span{display:block;font-size:16px;line-height:1.3;margin-top:3px}
+.tag li button:hover b{color:var(--hell,var(--blau))}.tag li button:hover span{text-decoration:underline;text-underline-offset:4px}
+.leer{padding:16px 0;font-size:16px;opacity:.75}.tabs{display:none}.plan .fuss{margin-top:26px;font-size:17px}
+/* Preise zum Aufklappen */
+details{border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;font-weight:700;font-size:19px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:34px;font-weight:500;line-height:1}details[open] summary::after{content:'–'}
+.tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:34px clamp(28px,4vw,70px);padding:12px 0 38px}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.4;margin-top:10px}th,td{padding:10px 0;text-align:left;vertical-align:top;border-top:1px solid var(--linie);font-weight:450}td{text-align:right;font-weight:650;white-space:nowrap;padding-left:14px}thead th{border:0;font-size:16px}thead th+th{text-align:right}.lang td{white-space:normal;font-weight:450}
+/* Coaches */
+.coach{position:relative;display:block;width:100%}.coach img{width:100%;height:auto}.coach .b2{position:absolute;inset:0;opacity:0}.coach[aria-pressed=true] .b2{opacity:1}.coach[aria-pressed=true] .b1{opacity:0}
+@media(hover:hover){.coach:hover .b2{opacity:1}.coach:hover .b1{opacity:0}.coach[aria-pressed=true]:hover .b2{opacity:1}}
+/* Kurs-Karte */
+dialog{margin:auto;width:min(560px,calc(100vw - 32px));border:0;padding:34px clamp(22px,5vw,40px) 38px;background:#fff;color:var(--schwarz);border-radius:6px}dialog::backdrop{background:rgba(8,10,14,.72)}
+dialog h2{font-size:34px;margin-right:52px}dialog p{margin-top:14px}dialog .knopf{margin-top:26px}dialog .zu{position:absolute;right:14px;top:14px;width:48px;height:48px;font-size:30px;line-height:1;text-align:center}
+.unten a{text-underline-offset:4px;text-decoration-thickness:1px}.unten li a,.unten p a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:820px){
+  .leiste{height:64px;gap:12px}.leiste nav{display:none}.leiste .marke img{width:132px}.leiste .knopf{min-height:44px;padding:0 16px;font-size:16px}
+  .tage{display:block;margin-top:0}.tag{display:none}.tag.an{display:block}.tag h3{display:none}
+  .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:26px 0 6px}.tabs button{min-height:62px;text-align:center;font-weight:700;font-size:17px;line-height:1.2;border-bottom:4px solid var(--linie)}.tabs small{display:block;font-weight:450;font-size:14.5px}.tabs [aria-pressed=true]{border-color:var(--hell,var(--blau))}
+  .tag li button{display:flex;align-items:baseline;gap:20px;min-height:60px;padding:15px 0}.tag li span{font-size:18px;margin:0}.tag ul,.tag .leer{min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ── Kurse: schwarz wie die Halle, große Farbfotos, die Kurse als Hauptsache ── */
+body{background:var(--schwarz);color:#fff;--ring:#8fc0f5}:root{--linie:#343a45;--hell:#8fc0f5}
+.leiste{background:var(--schwarz)}.leiste img,.unten img{filter:brightness(0) invert(1)}
+.held{height:100svh;min-height:600px;display:flex;flex-direction:column;padding-top:72px}
+.held .bild{position:relative;flex:1;min-height:0;overflow:hidden}.held .bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:nah 1.8s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes nah{from{transform:scale(1.09)}}
+.worte{padding:clamp(22px,2.6vw,46px) var(--rand) clamp(30px,3.6vw,64px)}
+h1{font-size:min(5.72vw,13svh);white-space:nowrap}
+.worte .zeile{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:clamp(16px,1.7vw,30px)}.worte .satz{font-size:clamp(18px,1.45vw,25px);line-height:1.45;max-width:35em}
+.worte .tun1{flex:none;flex-direction:row;align-items:center;gap:30px}
+.kurse{position:relative;padding:clamp(64px,7vw,110px) 0 0}.kurse>h2{padding:0 var(--rand);margin-bottom:clamp(26px,3vw,48px)}
+.kurse ul{position:relative;border-top:1px solid var(--linie)}
+.kurse li{border-bottom:1px solid var(--linie);width:54%;padding:clamp(20px,2.1vw,34px) 40px clamp(20px,2.1vw,34px) var(--rand);border-left:10px solid transparent;transition:border-color .2s,background .2s}
+.kurse li.an{border-left-color:var(--blau);background:#171b22}
+.kurse h3 button{font-weight:800;font-stretch:104%;font-size:clamp(34px,3.7vw,62px);line-height:1.04;letter-spacing:-.02em}
+.kurse li p{margin-top:10px;max-width:31em}.kurse li .termin{font-weight:700;color:var(--hell);font-variant-numeric:tabular-nums;min-height:1.55em}
+.kurse li img{position:absolute;right:0;top:0;width:46%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.kurse li.an img{opacity:1}
+.kurse .mehr{padding:22px var(--rand) 0}
+.plan,.leute{padding:clamp(80px,9vw,140px) var(--rand) 0}.plan h2+p,.leute h2+p{margin-top:14px}
+.preis{margin-top:clamp(80px,9vw,140px);background:#fff;color:var(--schwarz);--ring:var(--blau);--linie:#cfd5de;padding:clamp(64px,7vw,110px) var(--rand)}
+.preis .oben{display:grid;grid-template-columns:auto 1fr;gap:20px clamp(30px,5vw,90px);align-items:end;margin-bottom:clamp(36px,4vw,64px)}
+.preis .gross{font-size:clamp(116px,18.5vw,310px);line-height:.8;letter-spacing:-.05em}.preis .oben p+p{margin-top:12px}.preis .stark{font-size:clamp(22px,1.9vw,30px);font-weight:750;line-height:1.25}
+.leute{padding-bottom:0}.vier{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(30px,3.4vw,54px) calc(var(--rand)*-1) 0}.vier h3{margin:18px 0 0;font-size:24px}.vier p{font-size:17px}.vier h3,.vier p{padding-left:20px}.vier li:first-child h3,.vier li:first-child p{padding-left:var(--rand)}
+.probe{background:var(--blau);--ring:#fff;display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch}
+.probe img{width:100%;height:100%;object-fit:cover;min-height:clamp(420px,42vw,760px);object-position:70% 50%}
+.probe .innen{padding:clamp(48px,5vw,90px) var(--rand) clamp(48px,5vw,90px) clamp(28px,4.4vw,80px);align-self:center}.probe .innen p{margin-top:22px;font-size:20px;font-weight:500}.probe .tun{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px}.probe .knopf{background:#fff;color:var(--schwarz)}.probe .knopf:hover{background:#dfe9f6}
+.unten{display:grid;grid-template-columns:1.4fr 1.2fr 1.2fr .8fr;gap:36px;padding:56px var(--rand) 70px;font-size:17px}.unten img{width:170px;height:auto;margin-bottom:16px}.unten h3{font-size:17px;margin-bottom:6px}
+@media(max-width:820px){
+  .held{height:auto;min-height:0;padding-top:64px}.held .bild{flex:none;height:min(66vw,44svh)}.held .bild img{object-position:62% 60%}h1{font-size:clamp(32px,9.9vw,72px);white-space:normal}.kurse{padding-top:34px}.worte .zeile{display:block}.worte .tun1{flex-direction:column-reverse;align-items:flex-start;gap:4px;margin-top:20px}
+  .kurse ul{border:0}.kurse li,.kurse li.an{width:auto;padding:0 0 34px;border:0;background:none}.kurse li img{position:static;opacity:1;height:auto;aspect-ratio:1/.82;width:100%}.kurse li h3,.kurse li p{padding:0 var(--rand)}.kurse li h3{padding-top:18px}.kurse h3 button{cursor:default;font-size:clamp(32px,9.4vw,60px)}.kurse .mehr{padding-top:0}
+  .preis .oben,.probe,.unten{grid-template-columns:1fr}.preis .gross{font-size:33vw}.probe img{min-height:0;aspect-ratio:1/.72}
+  .vier{grid-template-columns:1fr 1fr;gap:0 0}.vier li{padding-bottom:34px}.vier li:nth-child(odd) h3,.vier li:nth-child(odd) p{padding-left:var(--rand)}
+}
+</style>
+</head>
+<body>
+<a class="sprung" href="#woche">Zum Wochenplan</a>
+<header class="leiste">
+  <a class="marke" href="#oben"><img src="../assets/logo.png" alt="Trojan Performance" width="451" height="123"></a>
+  <nav aria-label="Seite"><a href="#woche">Wochenplan</a><a href="#preis">Preise</a><a href="#coaches">Coaches</a></nav>
+  <a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining</a>
+</header>
+<main id="oben">
+<section class="held">
+  <div class="bild"><img src="../assets/zehn/gruppe.webp" width="1170" height="780" alt="Eine Gruppe im Kurs, alle in der Liegestützposition auf dem schwarzen Hallenboden" fetchpriority="high"></div>
+  <div class="worte">
+    <h1>Gruppentraining in Klagenfurt.</h1>
+    <div class="zeile"><p class="satz">Bei Trojan Performance trainierst du Kraft und Ausdauer. In jedem Kurs steht ein Coach, der deine Technik korrigiert.</p>
+    <div class="tun1"><a class="neben" href="#woche">Wochenplan ansehen</a><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen, 15&nbsp;€</a></div></div>
+  </div>
+</section>
+<section class="kurse" id="kurse">
+  <h2>Was willst du trainieren?</h2>
+  <ul>
+    <li class="an" data-kurs="^performance$"><img src="../assets/zehn/perf-oben.webp" alt="Eine Frau hält eine Kettlebell über dem Kopf, zwei weitere stehen hinter ihr" style="object-position:50% 0" fetchpriority="low"><h3><button type="button">Performance</button></h3><p>Langhantel, Turnen, Kraftsport und Ausdauer gemischt, aufgebaut nach einem langfristigen Plan.</p><p class="termin"></p></li>
+    <li data-kurs="^fbb/strength"><img src="../assets/zehn/kraft.webp" alt="Eine Frau in der Kniebeuge mit der Langhantel auf den Schultern" style="object-position:50% 60%" loading="lazy"><h3><button type="button">FBB/Strength &amp; Power</button></h3><p>Muskelaufbau nach festem Schema, dazu kurze, intensive Ausdauerblöcke.</p><p class="termin"></p></li>
+    <li data-kurs="^powercircle$"><img src="../assets/zehn/runde.webp" alt="Ein Coach geht durch die Halle, während die Gruppe am Boden trainiert" style="object-position:62% 50%" loading="lazy"><h3><button type="button">Powercircle</button></h3><p>Kurze, harte Intervalle mit kurzen Pausen, zum Beispiel am Airbike. Technisch einfach, deshalb gut für den Einstieg.</p><p class="termin"></p></li>
+    <li data-kurs="^hyrox"><img src="../assets/zehn/hyrox.webp" alt="Ein Mann am Rudergerät" style="object-position:60% 50%" loading="lazy"><h3><button type="button">Hyrox</button></h3><p>Vorbereitung auf das Rennen, für jedes Level. Mitmachen kannst du auch, ohne je zu starten.</p><p class="termin"></p></li>
+  </ul>
+  <p class="mehr">Dazu kommen Team-WOD und Mama reloaded. Alle Termine stehen im Wochenplan.</p>
+</section>
+<section class="plan" id="woche">
+  <h2>Die nächsten sieben Tage</h2><p id="stand"></p>
+  <div class="tabs" role="group" aria-label="Tag wählen"></div>
+    <div class="tage" aria-live="polite"></div>
+    <p class="fuss">Tipp einen Kurs an, dann steht dort, was dich erwartet.</p>
+</section>
+<section class="leute" id="coaches">
+  <h2>Vier Coaches. Zwei davon Brüder.</h2><p>Tipp sie an, sie können auch anders.</p>
+  <ul class="vier">
+      <li><button class="coach" type="button" aria-pressed="false" aria-label="Mike, anderes Foto zeigen"><img class="b1" src="../assets/zehn/mike.webp" alt="Mike" width="640" height="960" loading="lazy"><img class="b2" src="../assets/zehn/mike-lachen.webp" alt="" width="640" height="960" loading="lazy"></button><h3>Mike</h3><p>Gründer</p></li>
+      <li><button class="coach" type="button" aria-pressed="false" aria-label="Dominik, anderes Foto zeigen"><img class="b1" src="../assets/zehn/dominik.webp" alt="Dominik" width="640" height="960" loading="lazy"><img class="b2" src="../assets/zehn/dominik-lachen.webp" alt="" width="640" height="960" loading="lazy"></button><h3>Dominik</h3><p>Gründer</p></li>
+      <li><button class="coach" type="button" aria-pressed="false" aria-label="Diego, anderes Foto zeigen"><img class="b1" src="../assets/zehn/diego.webp" alt="Diego" width="640" height="960" loading="lazy"><img class="b2" src="../assets/zehn/diego-lachen.webp" alt="" width="640" height="960" loading="lazy"></button><h3>Diego</h3><p>Coach</p></li>
+      <li><button class="coach" type="button" aria-pressed="false" aria-label="Benni, anderes Foto zeigen"><img class="b1" src="../assets/zehn/benni.webp" alt="Benni" width="640" height="960" loading="lazy"><img class="b2" src="../assets/zehn/benni-lachen.webp" alt="" width="640" height="960" loading="lazy"></button><h3>Benni</h3><p>Coach</p></li>
+    </ul>
+</section>
+<section class="preis" id="preis">
+  <div class="oben"><p class="gross">150&nbsp;€</p><div><p class="stark">im Monat, für drei Einheiten pro Woche.</p><p>Keine Einschreibgebühr, und dein eigener Kraftaufbauplan ist dabei. Wir sind nicht das billigste Gym der Stadt. Dafür sparen wir nicht an Betreuung, nicht an Zeit und nicht an Platz im Kurs.</p></div></div>
+  <details>
+      <summary>Alle Tarife und Einzelpreise</summary>
+      <div class="tafel">
+        <div><h3>Pro Monat</h3>
+          <table><thead><tr><th scope="col">Bindung</th><th scope="col">1 Mon.</th><th scope="col">6 Mon.</th><th scope="col">12 Mon.</th></tr></thead><tbody>
+            <tr><th scope="row">2× pro Woche</th><td>130&nbsp;€</td><td>120&nbsp;€</td><td>110&nbsp;€</td></tr>
+            <tr><th scope="row">3× pro Woche</th><td>150&nbsp;€</td><td>140&nbsp;€</td><td>130&nbsp;€</td></tr>
+            <tr><th scope="row">6× pro Woche</th><td>170&nbsp;€</td><td>160&nbsp;€</td><td>150&nbsp;€</td></tr></tbody></table></div>
+        <div><h3>Ohne Bindung</h3>
+          <table><tbody>
+            <tr><th scope="row">Probetraining</th><td>15&nbsp;€</td></tr><tr><th scope="row">Einzelne Einheit</th><td>25&nbsp;€</td></tr>
+            <tr><th scope="row">10er-Block, ein Jahr gültig</th><td>200&nbsp;€</td></tr><tr><th scope="row">Personal Training</th><td>100&nbsp;€</td></tr>
+            <tr><th scope="row">Open Gym, täglich 06:00–22:00</th><td>60&nbsp;€ im&nbsp;Monat</td></tr></tbody></table></div>
+        <div><h3>Gut zu wissen</h3>
+          <table class="lang"><tbody>
+            <tr><th scope="row">Pause</th><td>bei 6 Monaten einmal, bei 12 zweimal, je bis 4 Wochen</td></tr>
+            <tr><th scope="row">Übertragung</th><td>bei triftigem Grund möglich</td></tr>
+            <tr><th scope="row">SVS</th><td>100&nbsp;€ zurück, für jeden Tarif außer Open Gym</td></tr></tbody></table></div>
+      </div>
+    </details>
+</section>
+<section class="probe" id="probe">
+  <img src="../assets/zehn/fans.webp" alt="Freunde und Familie stehen am Geländer der Halle und klatschen" width="1365" height="910" loading="lazy">
+  <div class="innen"><h2>Einmal mittrainieren, 15&nbsp;€.</h2><p>Eine Einheit, ein Coach, 75 Minuten. Vorkenntnisse brauchst du keine. Nimm ein Handtuch, eine Trinkflasche und Hallenschuhe mit sauberer Sohle mit.</p><div class="tun"><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a><a class="neben" href="tel:+4367682277302">+43 676 8227 7302</a></div></div>
+</section>
+</main>
+<footer class="unten">
+  <div><img src="../assets/logo.png" alt="Trojan Performance" width="451" height="123" loading="lazy"><p>Gym in Klagenfurt am Wörthersee.<br>Offizieller HYROX Training Club.</p></div>
+  <div><h3>Hier sind wir</h3><p>Sebastiangasse 1<br>9020 Klagenfurt am Wörthersee<br>Gratis Parkplätze rund ums Gebäude</p></div>
+  <div><h3>So erreichst du uns</h3><ul><li><a href="tel:+4367682277302">+43 676 8227 7302</a></li><li><a href="mailto:office@trojanperformance.at">office@trojanperformance.at</a></li></ul></div>
+  <div><h3>Mehr</h3><ul><li><a href="https://www.instagram.com/trojan.performance/">Instagram</a></li><li><a href="https://www.facebook.com/trojanperformanceofficial">Facebook</a></li><li><a href="#" data-leer>Impressum</a></li><li><a href="#" data-leer>Datenschutz</a></li></ul></div>
+</footer>
+<dialog id="kurs" aria-labelledby="kname"><button class="zu" type="button" aria-label="Schließen" data-zu>×</button><h2 id="kname"></h2><p id="kwann"></p><p id="kwas"></p><a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a></dialog>
+<script>
+/* ── Kurse aus dem Buchungssystem ─ Baustein zum Einfügen ───────────────────
+   Unterschied zu den ersten zweiundzwanzig Entwürfen: kein „Diese Woche ab
+   Montag", sondern sieben Tage ab dem nächsten Termin. Am Donnerstag vor
+   Weihnachten war der alte Plan leer, obwohl ab Montag dreizehn Kurse stehen.
+
+   ladePlan() → {live, von:Date, bis:Date, termine:[{datum:Date, tag:0–6 (0=Mo),
+     schluessel:'2026-12-28', zeit:'08:15', ende:'09:30', dauer:75, name, farbe,
+     plaetze}]}  — sortiert, nie leer, wirft nie.
+   Namen stammen aus fremder Quelle: nur mit textContent einsetzen. */
+const PLAN_STAND=[
+  [1,'06:00',75,'Performance'],[3,'06:00',75,'Performance'],
+  [0,'08:15',75,'FBB/Strength & Power'],[1,'08:15',75,'Performance'],
+  [2,'08:15',75,'FBB/Strength & Power'],[4,'08:15',75,'Performance'],
+  [5,'08:15',75,'FBB/Strength & Power'],[5,'09:30',75,'Community TeamWOD'],
+  [4,'09:45',45,'Mama reloaded'],[2,'10:00',45,'Mama reloaded'],[4,'10:45',45,'Mama reloaded'],
+  [2,'16:00',75,'Powercircle'],[4,'16:00',75,'FBB/Strength & Power'],
+  [0,'17:15',75,'Powercircle'],[0,'17:15',75,'Performance'],
+  [1,'17:15',75,'FBB/Strength & Power'],[2,'17:15',75,'Team-WOD'],
+  [3,'17:15',75,'Performance'],[4,'17:15',75,'Hyrox'],
+  [0,'18:30',75,'FBB/Strength & Power'],[1,'18:30',75,'Performance'],
+  [2,'18:30',75,'Hyrox'],[3,'18:30',75,'FBB'],[3,'18:30',75,'Powercircle']];
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+/* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
+const KURSINFO={
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
+ 'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
+ 'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+/* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
+   bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
+const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);
+async function ladePlan(){
+  const z=n=>String(n).padStart(2,'0'), T=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+  const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const jetzt=new Date(), heute=plus(jetzt,0);
+  const fenster=(liste,live)=>{
+    liste=liste.filter(e=>e.name&&e.beginn>jetzt).sort((a,b)=>a.beginn-b.beginn||a.name.localeCompare(b.name,'de'));
+    if(!liste.length) return null;
+    const von=plus(liste[0].beginn,0), bis=plus(von,7);
+    return {live,von,bis:plus(von,6),termine:liste.filter(e=>e.beginn<bis).map(e=>({datum:e.beginn,
+      tag:(e.beginn.getDay()+6)%7,schluessel:T(e.beginn),zeit:`${z(e.beginn.getHours())}:${z(e.beginn.getMinutes())}`,
+      ende:`${z(e.ende.getHours())}:${z(e.ende.getMinutes())}`,dauer:Math.round((e.ende-e.beginn)/6e4)||75,
+      name:e.name,farbe:e.farbe||null,plaetze:e.plaetze||null}))};
+  };
+  try{
+    const ab=new AbortController(), uhr=setTimeout(()=>ab.abort(),6000);
+    const r=await fetch(`https://gymkloud.com/api/public/course-event/trojan_performance?from=${T(heute)}T00:00:00.000Z&to=${T(plus(heute,21))}T00:00:00.000Z&groupNames=Kurse`,{signal:ab.signal});
+    clearTimeout(uhr); if(!r.ok) throw 0;
+    const f=fenster((await r.json()).map(e=>({beginn:new Date(e.startTime),ende:new Date(e.endTime),
+      name:(e.course&&e.course.name||'').trim(),farbe:/^#[0-9a-f]{6}$/i.test(e.course&&e.course.color)?e.course.color:null,
+      plaetze:e.maxParticipants})),true);
+    if(f) return f;
+  }catch(_){}
+  const l=[]; for(let i=0;i<14;i++){const d=plus(heute,i),t=(d.getDay()+6)%7;
+    PLAN_STAND.forEach(([tag,zeit,dauer,name])=>{if(tag!==t)return;const [h,m]=zeit.split(':').map(Number);
+      const b=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m);l.push({beginn:b,ende:new Date(+b+dauer*6e4),name})})}
+  return fenster(l,false);
+}
+
+const $=(q,w=document)=>w.querySelector(q),$$=(q,w=document)=>[...w.querySelectorAll(q)];
+const el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e};
+const MON=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const langDatum=d=>`${d.getDate()}. ${MON[d.getMonth()]}`;
+function zeigeKurs(t){const i=kursInfo(t.name);$('#kname').textContent=t.name;
+  $('#kwann').textContent=`${TAGE[t.tag]}, ${langDatum(t.datum)}, ${t.zeit} bis ${t.ende} Uhr`+(t.plaetze?`. ${t.plaetze} Plätze.`:'');
+  $('#kwas').textContent=i&&!i.vorlaeufig?i.text:'';$('#kwas').hidden=!$('#kwas').textContent;$('#kurs').showModal()}
+function zeichneWoche(p){const T=$('.tage'),B=$('.tabs');T.replaceChildren();B.replaceChildren();
+  for(let i=0;i<7;i++){const d=new Date(p.von.getFullYear(),p.von.getMonth(),p.von.getDate()+i),w=(d.getDay()+6)%7,L=p.termine.filter(t=>t.datum.toDateString()===d.toDateString());
+    const g=el('div','tag'+(i?'':' an')),h=el('h3',0,TAGE[w]);h.append(el('small',0,langDatum(d)));g.append(h);
+    if(L.length){const u=el('ul');for(const t of L){const l=el('li'),b=el('button');b.type='button';b.append(el('b',0,t.zeit),el('span',0,t.name));b.onclick=()=>zeigeKurs(t);l.append(b);u.append(l)}g.append(u)}else g.append(el('p','leer','Kein Kurs'));T.append(g);
+    const b=el('button',0,TAGE[w].slice(0,2));b.type='button';b.append(el('small',0,`${d.getDate()}.${d.getMonth()+1}.`));b.setAttribute('aria-pressed',!i);b.setAttribute('aria-label',`${TAGE[w]}, ${langDatum(d)}`);
+    b.onclick=()=>{$$('.tag').forEach(x=>x.classList.toggle('an',x===g));$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b))};B.append(b)}
+  $('#stand').textContent=`${langDatum(p.von)} bis ${langDatum(p.bis)}`+(p.live?', live aus dem Buchungssystem':'')}
+ladePlan().then(p=>{zeichneWoche(p);window.nachPlan&&nachPlan(p);document.documentElement.dataset.bereit=''});
+$$('.coach').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-zu]'))d.close()}));
+$$('[data-leer]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+{const s=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');s.unobserve(e.target)}}),{threshold:.25});$$('[data-kommt]').forEach(e=>s.observe(e))}
+
+{const L=$$('.kurse li'),an=l=>L.forEach(x=>x.classList.toggle('an',x===l));
+L.forEach(l=>{l.addEventListener('pointerenter',()=>an(l));$('button',l).addEventListener('focus',()=>an(l));$('button',l).addEventListener('click',()=>an(l))});
+window.nachPlan=p=>L.forEach(l=>{const t=p.termine.find(t=>new RegExp(l.dataset.kurs,'i').test(t.name));
+  $('.termin',l).textContent=t?`Nächster Termin: ${TAGE[t.tag]}, ${langDatum(t.datum)}, ${t.zeit} Uhr`:'In den nächsten sieben Tagen kein Termin'})}
+</script>
+<noscript><style>[data-kommt]{opacity:1}</style></noscript>
+</body>
+</html>
