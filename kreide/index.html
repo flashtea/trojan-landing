@@ -108,8 +108,9 @@ html:not(.js) .platz.bild-mono::before,.ohnegl .platz.bild-mono::before{backgrou
 
 /* 3 — Die Woche */
 #woche{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
-#woche h2{position:absolute;left:calc(var(--rand) - .025em);top:96px;font-size:min(13vw,20.5svh)}
-#woche .platz{left:-3vw;right:-5vw;top:45svh;bottom:2svh}
+/* Die Frage steht oben, die Figur darunter: beide teilen sich die Höhe, nichts verdeckt das letzte Wort */
+#woche h2{position:absolute;left:calc(var(--rand) - .025em);top:min(92px,11svh);font-size:min(13vw,15svh)}
+#woche .platz{left:-5.5vw;right:-2.5vw;top:50.5svh;bottom:1svh}
 .plan{padding:100px var(--rand) 14svh 3vw}
 .stand{min-height:26px;font-size:15.5px;color:var(--grau)}
 .stand a{color:var(--kreide)}
@@ -149,13 +150,16 @@ html:not(.js) .platz.bild-mono::before,.ohnegl .platz.bild-mono::before{backgrou
 #preis .nach{position:absolute;left:var(--rand);bottom:clamp(28px,6svh,64px);font:300 clamp(40px,min(4.3vw,7.2svh),72px)/1.0 var(--hoch)}
 #preis .steh>p{position:absolute;right:var(--rand);bottom:clamp(30px,6.4svh,70px);width:min(40vw,33em)}
 .tafel{margin:2svh var(--rand) 0}
-.tafel summary{position:relative;display:flex;align-items:center;min-height:96px;padding:20px 44px;list-style:none;cursor:pointer;color:#0b0b0b;font:800 clamp(25px,2.7vw,38px)/1.06 var(--hoch);isolation:isolate}
+.tafel summary{position:relative;display:flex;align-items:center;min-height:96px;padding:20px 54px;list-style:none;cursor:pointer;color:#000;font:800 clamp(27px,2.9vw,42px)/1.06 var(--hoch);letter-spacing:.012em;isolation:isolate}
 .tafel summary::-webkit-details-marker{display:none}
-.tafel summary::before{content:"";position:absolute;z-index:-1;inset:-6px -10px;background:#dddcd9;-webkit-mask:url('../assets/kreide/flaeche.webp') 0 0/100% 100%;mask:url('../assets/kreide/flaeche.webp') 0 0/100% 100%;transition:background .25s}
+.tafel summary::before{content:"";position:absolute;z-index:-1;inset:-6px -10px;background:#e9e8e5;transition:background .25s;
+  /* mehrere Striche übereinander: die Rillen gehen zu, der Rand bleibt gerissen. Unter der Schrift noch eine weiche Lage */
+  --lagen:radial-gradient(closest-side,#000 62%,transparent) var(--ort,18% 50%)/var(--mass,72% 92%) no-repeat,url('../assets/kreide/flaeche.webp') 0 20%/99% 88% no-repeat,url('../assets/kreide/flaeche.webp') 40% 50%/98% 80% no-repeat,url('../assets/kreide/flaeche.webp') 0 80%/99% 86% no-repeat,url('../assets/kreide/flaeche.webp') 0 0/100% 100% no-repeat;
+  -webkit-mask:var(--lagen);mask:var(--lagen)}
 .tafel summary:hover::before{background:#fff}
 .tafel summary::after{content:"";margin-left:26px;flex:none;width:18px;height:18px;border:solid #0b0b0b;border-width:0 3px 3px 0;transform:translateY(-25%) rotate(45deg);transition:transform .3s}
 .tafel[open] summary::after{transform:translateY(25%) rotate(225deg)}
-.innen{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px 6vw;padding:52px 44px 20px}
+.innen{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px 5vw;padding:52px 54px 20px}
 /* Beim Aufklappen ist die Tafel noch voll Kreide; eine Hand wischt sie frei */
 .innen::before{content:"";position:absolute;inset:0 -10px;z-index:2;pointer-events:none;background:#dddcd9;-webkit-mask:url('../assets/kreide/flaeche.webp') 0 0/100% 100%;mask:url('../assets/kreide/flaeche.webp') 0 0/100% 100%;clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
 .tafel[open] .innen::before{animation:wisch .9s cubic-bezier(.5,.05,.3,1)}
@@ -179,6 +183,9 @@ td,thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums
 #coaches .reihe{left:0;right:0;bottom:14.5svh;height:min(66svh,34.2vw)}
 #coaches ul{position:absolute;left:0;right:0;bottom:4.4svh;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
 #coaches li{position:relative;min-height:9svh}
+/* Ein Name steht nur da, wenn auch der Mensch dasteht */
+.gl #coaches li :is(h3,p){opacity:0;transition:opacity .3s}
+.gl #coaches[data-steht] li :is(h3,p),.gl #coaches li[data-steht] :is(h3,p){opacity:1;transition:opacity .5s .4s}
 #coaches h3{font:300 clamp(44px,8.4svh,84px)/.9 var(--hoch);text-transform:uppercase}
 #coaches li p{font-size:15.5px;color:var(--grau);line-height:1.3}
 #coaches li .platz{display:none}
@@ -186,7 +193,7 @@ html:not(.js) #coaches li .platz,.ohnegl #coaches li .platz{display:block;left:-
 html:not(.js) .betrag,.ohnegl .betrag{-webkit-mask:url('../assets/kreide/korn.webp') 0 0/256px;mask:url('../assets/kreide/korn.webp') 0 0/256px}
 
 /* 6 — Probetraining */
-#probe{height:170vh;height:170svh}
+#probe{height:170vh;height:170svh;margin-top:-10svh}
 #probe .platz{left:2vw;top:7svh;bottom:3svh;width:50vw}
 #probe{--gf:min(11.6vw,24svh)}
 #probe h2{position:absolute;left:51vw;top:15svh;font-size:var(--gf);margin-left:-.025em}
@@ -273,7 +280,8 @@ html:not(.js) .betrag,.ohnegl .betrag{-webkit-mask:url('../assets/kreide/korn.we
   #preis .nach{position:relative;left:0;bottom:0;display:block;font-size:min(13.4vw,60px);line-height:.98}
   #preis .steh>p{position:relative;right:0;bottom:0;width:auto;margin-top:18px}
   .tafel{margin:0 12px}
-  .tafel summary{padding:20px 26px;min-height:104px;font-size:25px}
+  .tafel summary{padding:20px 26px;min-height:104px;font-size:26px}
+  .tafel summary::before{--ort:50% 50%;--mass:96% 96%}
   .innen{grid-template-columns:minmax(0,1fr);padding:36px 10px 8px;gap:34px}
   table{font-size:16px} thead th{font-size:14px}
   .klein{grid-template-columns:1fr}
@@ -290,7 +298,7 @@ html:not(.js) .betrag,.ohnegl .betrag{-webkit-mask:url('../assets/kreide/korn.we
   #coaches h3{position:relative;z-index:1;width:max-content;font-weight:100;font-size:min(34vw,20svh);line-height:.84;margin:0 -.02em}
   #coaches li p{padding-bottom:4px;font-size:16px;order:-1}
 
-  #probe{height:auto}
+  #probe{height:auto;margin-top:0}
   #probe{--gf:min(21.4vw,14svh)}
   #probe .steh{height:152svh;min-height:0;position:relative}
   #probe .platz{left:-4vw;right:-4vw;width:auto;top:9svh;height:78svh;bottom:auto}
@@ -609,7 +617,7 @@ void main(){
     ton=mix(ton,tz<.004?0.:halt>.5?tz:.62,1.-exp(-uDt*(halt>.5?3.2:2.)));
   }
   if(p.y<uBoden&&art!=2&&halt<.5){p.y=uBoden+r.x*.012;v.y*=-.12;v.xz*=1.-saett(uDt*6.);}
-  if(uStarr>.5){p=art==3?p:tz<.004?(r.w<.72?vec3(0.,-9.,0.):vec3((r.x*2.-1.)*uAsp*2.2,uBoden+.012*r.z,mix(-2.6,.9,sqrt(r.y)))):z;v=vec3(0);ton=art==3?ton:tz;alt=9.;sc=soll;}
+  if(uStarr>.5){p=art==3?(e.xyz*2.-1.)*vec3(uAsp*1.15+.2,1.25,1.2):tz<.004?(r.w<.72?vec3(0.,-9.,0.):vec3((r.x*2.-1.)*uAsp*2.2,uBoden+.012*r.z,mix(-2.6,.9,sqrt(r.y)))):z;v=vec3(0);ton=art==3?ton:tz;alt=9.;sc=soll;}
   float sitz=uStarr>.5?1.:halt*(1.-smoothstep(.015,.09,length(z-p)));if(art==3||tz<.004)sitz=0.;
   oS0=vec4(p,sc*16.+floor(min(sitz*15.+e.w*.98,15.))*step(.03,sitz)+clamp(ton,.004,.996));oS1=vec4(v,alt);gl_Position=vec4(0);
 }`;
@@ -941,11 +949,13 @@ const AKT={von:0,nach:0,nr:0,t:0,frei:1};                                // lauf
 function waehlen(sofort){
   let w=AKT.nach,best=dran(SZ[w],true);SZ.forEach((s,i)=>{const d=dran(s);if(d>best&&staub.saetze[s.satz]){best=d;w=i}});
   if(!best&&staub.saetze.boden)w=SZ.length-1;
-  if(sofort){AKT.von=AKT.nach=w;AKT.t=0;return}
+  if(sofort){AKT.von=AKT.nach=w;AKT.t=0;ansagen();return}
   if(AKT.von!==AKT.nach&&AKT.t>1.6)fertigStellen();
   if(w===AKT.nach||AKT.von!==AKT.nach&&AKT.t<.55)return;                  // erst wenn alles gelöst ist, darf derselbe Staub ein neues Ziel bekommen
   AKT.frei=AKT.von===AKT.nach?1:.45;if(AKT.von!==AKT.nach)fertigStellen();
-  AKT.nach=w;AKT.t=0}
+  AKT.nach=w;AKT.t=0;ansagen()}
+/* Im CSS hängt daran, ob die Namen zu sehen sind */
+function ansagen(){SZ.forEach((s,i)=>{if(s.platz)s.el.toggleAttribute('data-steht',i===AKT.nach)})}
 function fertigStellen(){AKT.von=AKT.nach;AKT.nr=(AKT.nr+1)%64;AKT.t=0}
 function schriftlage(s,m){if(!s.maske)return[m[0]-m[3]/2,m[1]+m[2]/2,m[3],m[2]];const r=s.gross.getBoundingClientRect();return[wx(r.left-s.rd),wy(r.top-s.rd),s.tb/MASS.h*2,s.th/MASS.h*2]}
 let bildNr=0;
