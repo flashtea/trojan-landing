@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/monogram.png">
+<title>Trojan Performance, Gruppentraining in Klagenfurt</title>
+<meta name="description" content="Gruppentraining mit Coach in Klagenfurt: Kraft, Ausdauer und HYROX. Probetraining 15&nbsp;€, Vorkenntnisse brauchst du keine.">
+<meta name="theme-color" content="#f1efe9">
+<link rel="preload" href="../assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Vor dem ersten Bild entscheiden, welche Fassung gebaut wird: „live" (gerendert,
+   Räume liegen übereinander) oder „still" (gestapelt, mit vorgerechneten Bildern). */
+(function(){var h=document.documentElement;h.classList.add('js');
+ try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.createElement('canvas').getContext('webgl2'))h.classList.add('live')}catch(_){}
+})();
+</script>
+<style>
+@font-face{font-family:'Archivo Black';src:url('../assets/fonts/archivo-black.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url('../assets/fonts/archivo-rotstift.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
+/* ── Drei Farben: Schwarz, Papier, Trojan-Blau. Mehr hat die Marke nicht. ── */
+:root{
+  --papier:#f1efe9; --blau:#3971b7; --nacht:#0d0e10; --tinte:#121315;
+  --rand:clamp(20px,4.4vw,84px);
+  --schwer:'Archivo Black',Archivo,'Arial Black',sans-serif;
+  --text:Archivo,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;background:var(--papier)}
+body{font:500 18px/1.5 var(--text);color:var(--tinte);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul,ol{list-style:none;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+::selection{background:var(--blau);color:#fff}
+.sprung{position:fixed;left:var(--rand);top:-90px;z-index:60;background:#000;color:#fff;padding:13px 20px;font-weight:700}
+.sprung:focus{top:14px}
+
+/* ── Räume ─────────────────────────────────────────────────────────────────────
+   Jeder Raum ist eine Farbe. Still: schlicht untereinander. Live: der nächste
+   Raum liegt schon deckungsgleich über dem alten und wird freigelegt, während
+   eine Scheibe darüber hinweggeht. Zwei ineinandergesteckte sticky-Kästen
+   halten ihn am Anfang (.blatt) und am Ende (.halt) fest — ohne ein Scrollbild
+   abzufangen.  --vor/--nach: Weg der Übergänge, --stand: Zusatzhalt.          */
+.raum{position:relative;overflow-x:clip;color:#fff}
+.blatt{position:relative;min-height:100vh;min-height:100svh;background:var(--g)}
+.grund{position:absolute;inset:0;background:var(--g)}
+.r-auf,.r-coach{--g:var(--papier);color:var(--tinte)}
+.r-woche,.r-probe{--g:var(--blau)}
+.r-preis{--g:var(--nacht)}
+.r-preis .grund{background:radial-gradient(75% 85% at 80% 62%,#34373d,transparent 70%),var(--g)}
+.r-auf .grund,.r-coach .grund{background:radial-gradient(70% 80% at 74% 40%,#fbfaf7,transparent 75%),var(--g)}
+.marke{position:absolute;top:0;height:1px;width:1px}
+
+.live .raum{--vor:0svh;--stand:0svh;--nach:0svh}
+.live .raum::after{content:'';display:block;height:var(--nach)}
+.live .halt{position:sticky;top:calc(100lvh - var(--h,100lvh) - var(--vor) - var(--stand))}
+.live .halt::after{content:'';display:block;height:calc(var(--vor) + var(--stand))}
+.live .blatt{position:sticky;top:0;min-height:100lvh}
+.live .grund{position:sticky;inset:0 auto auto;width:100%;height:100lvh;margin-bottom:-100lvh}
+.live .raum+.raum{margin-top:calc(-1*(var(--vor) + 100lvh))}
+.live .marke{top:calc(var(--vor) + 2px)}
+.live .r-auf{--nach:120svh}
+.live .r-woche{--vor:120svh;--nach:115svh}
+.live .r-preis{--vor:115svh;--nach:105svh}
+.live .r-coach{--vor:105svh;--stand:30svh;--nach:120svh}
+.live .r-probe{--vor:120svh;--stand:10svh}
+.live .raum{pointer-events:none}.live .blatt{pointer-events:auto}          /* der nächste Raum liegt durchsichtig darüber und finge sonst jeden Klick */
+.live .verdeckt{clip-path:inset(0 0 100% 0)!important}          /* nicht visibility: Tabulator und Vorlesestimme sollen hinkommen */
+
+#buehne{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:10;pointer-events:none;display:none}
+.live #buehne{display:block}
+.vorn{position:relative;z-index:20}
+
+/* ── Kopf ─ steht, solange ein Raum steht; beim Lesen weicht er, beim Zurückscrollen kommt er wieder ── */
+#kopf{position:fixed;left:0;right:0;top:0;z-index:15;display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1);align-items:center;gap:clamp(18px,2.4vw,40px);
+  padding:max(14px,env(safe-area-inset-top)) var(--rand) 0;color:#fff;font-weight:600;font-size:17px}
+#kopf .logo{display:flex;align-items:center;min-height:48px;margin-right:clamp(6px,1.4vw,26px)}
+#kopf .logo img{height:36px;width:auto;filter:brightness(0) invert(1)}
+#kopf nav{display:flex;gap:clamp(14px,2vw,34px)}          /* links beim Logo: rechts oben steht die Scheibe */
+#kopf .knopf{margin-left:auto}
+#kopf nav a{min-height:48px;min-width:46px;justify-content:center;display:flex;align-items:center;text-decoration:none}
+#kopf nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+:is(html:not([data-raum]),[data-raum="0"],[data-raum="3"]) #kopf{color:var(--tinte)}
+:is(html:not([data-raum]),[data-raum="0"],[data-raum="3"]) #kopf .logo img{filter:brightness(0)}
+html:not(.live) #kopf{position:absolute}
+[data-kopf=weg] #kopf:not(:focus-within){transform:translateY(-110%)}
+[data-kopf=fest] #kopf{background:var(--kopf-g);padding-bottom:12px}
+:is([data-raum="0"],[data-raum="3"]){--kopf-g:var(--papier)}:is([data-raum="1"],[data-raum="4"]){--kopf-g:var(--blau)}[data-raum="2"]{--kopf-g:var(--nacht)}
+
+/* Die rechte Kante des Knopfs hat die Schräge des Monogramms (155 auf 265). */
+.knopf{--kb:var(--blau);--kf:#fff;position:relative;z-index:0;display:inline-flex;align-items:center;min-height:62px;padding:0 54px 0 26px;white-space:nowrap;
+  color:var(--kf);text-decoration:none;font:400 18px/1 var(--schwer);letter-spacing:-.005em}
+.knopf::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--kb);clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,0 100%);transition:background .2s}
+.knopf:hover{--kb:#000}
+.knopf:active::before{transform:scale(.98)}
+.knopf.klein{min-height:48px;padding:0 42px 0 20px;font-size:15.5px}
+.knopf.klein::before{clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%)}
+:is(.r-woche,.r-probe) .knopf,:is([data-raum="1"],[data-raum="4"]) #kopf .knopf{--kb:#fff;--kf:#000}
+:is(.r-woche,.r-probe) .knopf:hover,:is([data-raum="1"],[data-raum="4"]) #kopf .knopf:hover{--kb:#000;--kf:#fff}
+[data-raum="2"] #kopf .knopf:hover{--kb:#fff;--kf:#000}
+.weg{display:inline-flex;align-items:center;min-height:62px;font-weight:700}
+.weg{text-decoration-thickness:3px;text-underline-offset:7px}
+.weg:hover{text-decoration-color:transparent}
+
+.riese{font:400 100px/.95 var(--schwer);text-transform:uppercase;letter-spacing:-.022em;margin-left:-.05em}
+.gross{font:700 clamp(21px,1.75vw,30px)/1.28 var(--text);letter-spacing:-.012em;text-wrap:balance}
+
+/* ── Auftakt: das Schild ──────────────────────────────────────────────────── */
+.ansage{position:relative;height:100vh;height:100svh;min-height:600px;padding:clamp(84px,11.5svh,126px) var(--rand) clamp(24px,5svh,56px);display:flex;flex-direction:column}
+.ansage>*{width:min(100%,50vw)}
+.ansage .riese{font-size:min(8.3vw,14.6svh);width:auto}
+.ansage .riese span{display:block}
+.ansage .gross{margin-top:clamp(16px,3.2svh,34px);max-width:23em}
+.fakten{margin-top:clamp(16px,3.4svh,36px);max-width:560px;border-bottom:1px solid var(--tinte)}
+.fakten div{display:grid;grid-template-columns:6.4em 1fr;border-top:1px solid var(--tinte);padding:clamp(5px,1.05svh,11px) 0}
+.fakten dt{font-weight:500}
+.fakten dd{margin:0;font-weight:700}
+.taten{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center}
+.ansage .taten{margin-top:auto;padding-top:18px}
+
+/* ── Woche: die Scheibe steht auf dem Tag ─────────────────────────────────── */
+.woche{position:relative;padding:clamp(84px,11.5svh,126px) var(--rand) 0}
+.woche .riese{font-size:min(5.8vw,11svh)}
+.woche .kopfzeile{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 50px}
+.woche .kopfzeile .riese{flex:none}
+.woche .kopfzeile p{flex:0 1 19em;padding-bottom:.4em}
+.spur{height:clamp(150px,31svh,380px)}
+.tabs{display:none}
+.plan{display:grid;grid-template-columns:repeat(7,1fr);min-height:330px}
+.tag{border-left:1px solid rgba(255,255,255,.5);display:flex;flex-direction:column}
+.tag:first-child{border-left:0}
+.tag h3{background:#fff;color:#000;font:400 clamp(17px,1.45vw,24px)/1 var(--schwer);margin-left:-1px;padding:13px 12px 12px;white-space:nowrap;transition:background .25s,color .25s}
+.tag h3 small{font:600 16px/1 var(--text);margin-left:.45em}
+.tag.an h3{background:#000;color:#fff}
+.tag ul{flex:1}
+.tag .frei{padding:15px 12px;font-weight:500}
+.kurs{display:block;width:100%;text-align:left;padding:9px 10px 10px 12px;font:600 clamp(16px,1.22vw,20px)/1.2 var(--text);hyphens:auto;overflow-wrap:break-word}
+.kurs time{display:block;font:400 clamp(17px,1.35vw,22px)/1.2 var(--schwer);font-feature-settings:'tnum';margin-bottom:2px}
+.kurs:hover,.kurs:focus-visible{background:#000;color:#fff}
+.kurs:focus-visible{outline-offset:-3px}
+.tag li+li{border-top:1px solid rgba(255,255,255,.5)}
+.woche .hinweis{padding:18px 0 0;font-weight:500}
+
+/* ── So sieht das aus: eine echte Einheit ─────────────────────────────────── */
+.echt{position:relative;padding:clamp(56px,10svh,120px) var(--rand) clamp(70px,14svh,150px);display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4.4vw,80px);align-items:end}
+.echt img{width:calc(100% + var(--rand));margin-left:calc(var(--rand)*-1);height:min(76svh,56vw);object-fit:cover;object-position:46% 50%;filter:grayscale(1) contrast(1.12)}
+.echt .riese{font-size:min(4.4vw,8.4svh);line-height:1}
+.echt p{margin-top:22px;max-width:27em;font-size:clamp(18px,1.4vw,22px)}
+
+/* ── Preis: eine Scheibe, eine Einheit pro Woche ──────────────────────────── */
+.saal{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:clamp(80px,11svh,120px) var(--rand) clamp(12px,2.6svh,28px)}
+.saal h2 .zahl{display:block;font-size:min(20vw,36svh);line-height:.84;letter-spacing:-.05em;white-space:nowrap}
+.saal h2 .satz{display:block;font:400 min(2.9vw,5.2svh)/1.12 var(--schwer);margin:.7em 0 0}
+.wahl{border:0;padding:0;margin-top:clamp(18px,4svh,42px);max-width:31em}
+.wahl legend{padding:0;font-weight:500;font-size:19px;max-width:23em}
+.wahl .stufen{display:flex;margin-top:14px;gap:10px}
+.wahl label{position:relative;display:block}
+.wahl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.wahl label span{display:grid;place-items:center;min-width:92px;min-height:62px;border:2px solid #fff;font:400 24px/1 var(--schwer);transition:background .2s,border-color .2s,color .2s}
+.wahl input:hover+span{background:#fff;color:#000}
+.wahl input:checked+span{background:var(--blau);border-color:var(--blau);color:#fff}
+.wahl input:focus-visible+span{outline:3px solid #fff;outline-offset:4px}
+.rechnung{margin-top:16px;max-width:30em}
+.mehr{margin-top:auto;padding-top:clamp(14px,3svh,34px)}
+.mehr summary{width:min(100%,31em);border-top:2px solid #fff;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;cursor:pointer;list-style:none;font-weight:700;font-size:19px}
+.mehr summary::-webkit-details-marker{display:none}
+.mehr summary svg{flex:none;width:24px;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.mehr [open] summary svg{transform:rotate(135deg)}
+.mehr:has([open]){padding-bottom:12svh}
+.tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px clamp(28px,4vw,70px);padding:clamp(22px,5svh,48px) 0 30px}
+.tafel h3{font:400 21px/1.2 var(--schwer);padding-bottom:12px}
+.tafel table{width:100%;border-collapse:collapse;font-size:18px}
+.tafel td,.tafel th{padding:11px 10px 11px 0;border-top:1px solid rgba(255,255,255,.42);text-align:left;vertical-align:top;font-weight:500;font-feature-settings:'tnum'}
+.tafel th{font-weight:700}
+.tafel td:last-child{text-align:right;padding-right:0}
+.tafel thead th{font-weight:500;border:0;padding-top:0}
+.tafel thead th:last-child{text-align:right;padding-right:0}
+
+/* ── Coaches ──────────────────────────────────────────────────────────────── */
+.grund-text{position:relative;padding:clamp(80px,11svh,116px) var(--rand) 0}
+.grund-text .riese{font-size:min(6.6vw,12svh)}
+.grund-text .riese span{display:block}
+.reihe{--b:min(54svh,40vw);position:relative;display:flex;justify-content:center;align-items:flex-end}
+.reihe figure{position:relative;flex:none}
+.reihe img{height:var(--b);width:auto}
+.reihe figure:first-child img{position:relative;z-index:1}          /* Dominiks Bild ist links angeschnitten, Mikes Arm liegt darüber */
+.reihe figure+figure{margin-left:calc(var(--b)*-.137)}
+.reihe figcaption{position:absolute;z-index:2;left:0;right:0;bottom:16px;text-align:center;color:#fff;font:400 min(2.2vw,4svh)/1 var(--schwer)}
+.sockel{position:relative;z-index:3;background:#000;color:#fff;padding:clamp(20px,3.6svh,38px) var(--rand) clamp(22px,4svh,42px);display:grid;grid-template-columns:1.6fr 1fr;gap:12px clamp(30px,5vw,90px);align-items:end}
+.sockel p{font:700 clamp(21px,min(2.2vw,4svh),38px)/1.2 var(--text);letter-spacing:-.018em;text-wrap:balance}
+.sockel p+p{font-size:clamp(17px,1.3vw,20px);font-weight:500;letter-spacing:0;line-height:1.45}
+.live .vorn{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;padding-top:var(--kopf-h,30svh);display:flex;flex-direction:column;pointer-events:none}
+.live .vorn>*{pointer-events:auto}
+.live .reihe{--b:min(100cqh,40vw);flex:1 1 0;min-height:0;container-type:size}
+.live .sockel{flex:none}
+
+/* ── Probetraining, Wand und Fuss ─────────────────────────────────────────── */
+.probe{position:relative;height:100vh;height:100svh;min-height:600px;padding:clamp(84px,11.5svh,126px) var(--rand) clamp(28px,6svh,60px);display:flex;flex-direction:column}
+.probe .riese{font-size:min(7.4vw,13.4svh)}
+.probe .fuss{margin-top:auto;max-width:28em}
+.probe .fuss p+p{margin-top:12px}
+.probe .taten{margin-top:26px}
+.wand{position:relative;overflow:clip}
+.wand img{width:100%;height:auto}
+footer{position:relative;background:#000;color:#fff;padding:64px var(--rand) 34px}
+.ff{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px 40px}
+.ff .logo{height:42px;width:auto;filter:brightness(0) invert(1);margin-bottom:20px}
+.ff p{max-width:24em}
+.ff li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.ff li a:hover{text-decoration:underline;text-underline-offset:5px}
+.recht{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;margin-top:44px;border-top:1px solid #55565a;padding-top:16px;font-size:16px}
+.recht a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+
+/* ── Kursblatt ────────────────────────────────────────────────────────────── */
+dialog{border:0;padding:clamp(26px,3.4vw,48px);width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;background:var(--papier);color:var(--tinte)}
+dialog::backdrop{background:rgba(8,10,14,.72)}
+dialog h2{font:400 clamp(28px,3.4vw,44px)/1.02 var(--schwer);text-transform:uppercase;letter-spacing:-.015em;padding-right:52px;overflow-wrap:break-word}
+dialog p{margin-top:14px;font-size:19px}
+#kwann{font-weight:700}
+dialog .knopf{margin-top:26px}
+.zu{position:absolute;right:14px;top:14px;width:52px;height:52px;font:500 36px/1 var(--text)}
+
+/* ── Stille Fassung: dieselben Scheiben, vorgerechnet ─────────────────────── */
+.stand-bild{position:absolute;pointer-events:none;user-select:none;height:auto;max-width:none;width:calc(var(--r)/var(--m,.44));left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+.live .stand-bild{display:none}
+html:not(.live) .grund{overflow:clip}
+.r-auf .stand-bild{--r:45svh;--x:calc(100vw - 40svh);--y:51svh}
+.r-woche .stand-bild{--r:14svh;--x:calc((var(--tag,0) + .5)*100%/7);--y:calc(100% - 14svh)}
+.r-preis .stand-bild{--m:.27;--r:25.5svh;--x:79vw;--y:67svh}
+.r-coach .stand-bild{--r:42svh;--x:50vw;--y:75svh}
+.r-probe .stand-bild{--m:.27;--r:27.5svh;--x:78vw;--y:62.5svh}
+html:not(.live) .spur{position:relative}
+html:not(.js) .spur{display:none}
+html:not(.live) .reihe{margin-top:calc(var(--b)*-1)}
+html:not(.js) :is(#stand,.tabs,#plan,.hinweis,.wahl){display:none}
+html:not(.js) .woche .gross{margin-top:28px;max-width:20em}
+
+/* ── Telefon: eigene Komposition ──────────────────────────────────────────── */
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  body{font-size:17.5px}
+  #kopf nav{display:none}
+  #kopf .logo img{height:32px}
+  :is(html:not([data-raum]),[data-raum="0"]) #kopf .knopf{display:none}   /* der grosse Knopf steht hier schon im Bild */
+  .knopf{min-height:58px;font-size:16.5px;padding:0 46px 0 20px}
+  .ansage{padding-top:max(78px,10svh);padding-bottom:0}
+  .ansage>*{width:auto}
+  .ansage .riese{font-size:min(16.4vw,9.4svh)}
+  .ansage .gross{margin-top:16px;font-size:clamp(19px,5.3vw,23px)}
+  .fakten{display:none}
+  .ansage .taten{margin-top:20px;padding-top:0;gap:0 22px}
+  .woche{padding-top:max(80px,11svh)}
+  .woche .riese{font-size:min(12.6vw,9svh)}
+  .woche .kopfzeile{display:block}
+  .woche .kopfzeile p{margin-top:12px;padding:0}
+  .spur{height:min(43vw,27svh)}
+  .tabs{display:grid;grid-template-columns:repeat(7,1fr);margin:0 calc(var(--rand)*-1);background:#fff;color:#000}
+  .tabs button{min-height:62px;font:400 18px/1.1 var(--schwer)}
+  .tabs small{display:block;font:600 14.5px/1.2 var(--text);margin-top:3px}
+  .tabs button[aria-pressed=true]{background:#000;color:#fff}
+  .plan{display:block;min-height:min(330px,48svh)}
+  .tag{display:none;border:0}
+  .tag.an{display:block}
+  .tag h3{background:none!important;color:inherit;padding:20px 0 8px;font-size:21px;margin:0}
+  .tag .frei{padding:12px 0}
+  .kurs{display:grid;grid-template-columns:4em 1fr;align-items:baseline;padding:15px 0;font-size:20px;font-weight:600}
+  .kurs time{font-size:20px;margin:0}
+  .echt{display:block;padding-top:40px}
+  .echt img{width:100vw;height:74vw}
+  .echt .riese{font-size:min(9.4vw,6.4svh);margin-top:26px}
+  .saal{padding-top:max(76px,10svh)}
+  .saal h2 .zahl{font-size:min(29vw,17svh)}
+  .saal h2 .satz{font-size:min(6.6vw,3.6svh);margin-top:.5em}
+  .wahl{margin-top:16px}
+  .wahl legend{font-size:17.5px}
+  .wahl .stufen{margin-top:10px}
+  .wahl label{flex:1}
+  .wahl label span{min-width:0;min-height:56px}
+  .rechnung{margin-top:12px;min-height:4.5em}
+  .mehr summary{width:auto;min-height:60px;font-size:18px}
+  .grund-text{padding-top:max(80px,10svh)}
+  .grund-text .riese{font-size:min(11.2vw,6.6svh);text-wrap:balance}
+  .grund-text .riese span{display:inline}
+  .r-auf .stand-bild{--r:min(44svh,92vw);--x:50vw;--y:102svh}
+  .r-preis .stand-bild{--r:min(14.4svh,34vw);--x:61vw;--y:72svh}
+  .r-woche .stand-bild{--r:min(19.5vw,12.2svh);--x:calc(22vw + var(--tag,0)*100%/9);--y:calc(100% - var(--r))}
+  .r-coach .stand-bild{--r:61vw;--x:50vw;--y:55.5svh}
+  .r-probe .stand-bild{--m:.27;--r:min(15.5svh,35vw);--x:60vw;--y:43svh}
+  html:not(.live) .reihe{margin-top:calc(var(--b)*-1.48)}
+  /* Telefon: Mannschaftsfoto in zwei Reihen. Dominiks Bild ist rechts angeschnitten, also steht er am Rand. */
+  .reihe{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:end}
+  .reihe{--b:min(37svh,79vw)}
+  .live .reihe{--b:min(calc(100cqh/1.48),79vw)}
+  .sockel{display:block;padding:20px var(--rand) 22px}
+  .sockel p{font-size:21px}
+  .sockel p+p{font-size:17px;line-height:1.4;margin-top:10px}
+  .reihe figure:nth-child(n){margin:0;display:flex;position:relative}
+  .reihe figure:first-child img{z-index:auto}
+  .reihe img{height:var(--b)}
+  .reihe figure:nth-child(1){justify-content:flex-start;margin-left:-3vw}
+  .reihe figure:nth-child(2){justify-content:flex-end;margin-right:-1px}
+  .reihe figure:nth-child(3){justify-content:flex-end;margin-top:calc(var(--b)*-.52);margin-right:-4vw}
+  .reihe figure:nth-child(4){justify-content:flex-start;margin-top:calc(var(--b)*-.52);margin-left:-4vw}
+  .reihe figcaption{font-size:20px;bottom:14px}
+  .reihe figure:nth-child(-n+2) img{-webkit-mask:linear-gradient(#000 82%,transparent 98%);mask:linear-gradient(#000 82%,transparent 98%)}
+  .reihe figure:nth-child(-n+2) figcaption{bottom:calc(var(--b)*.36)}
+  .reihe figure:nth-child(1) figcaption{text-align:left;left:calc(var(--rand) + 3vw)}
+  .reihe figure:nth-child(2) figcaption{text-align:right;right:var(--rand)}
+  .probe{padding-top:max(82px,11svh)}
+  .probe .riese{font-size:min(10vw,6.4svh)}
+  .ff{grid-template-columns:1fr}
+}
+@media (max-width:380px){.knopf{padding:0 44px 0 18px;font-size:16px}.ansage .taten{gap:0 16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<canvas id="buehne" aria-hidden="true"></canvas>
+
+<header id="kopf">
+  <a class="logo" href="#inhalt"><img src="../assets/logo.png" alt="Trojan Performance" width="451" height="123"></a>
+  <nav aria-label="Seite"><a href="#woche">Woche</a><a href="#preis">Preis</a><a href="#coaches">Coaches</a></nav>
+  <a class="knopf klein" href="#probetraining">Probetraining</a>
+</header>
+
+<main id="inhalt">
+
+<section class="raum r-auf" aria-labelledby="h-auf">
+  <div class="halt"><div class="blatt"><div class="grund"><img class="stand-bild" src="../assets/scheibe-ii/still-auf.webp" alt="" width="1100" height="1100"></div>
+    <div class="ansage">
+      <h1 class="riese" id="h-auf"><span>Keiner</span> <span>hebt</span> <span>allein.</span></h1>
+      <p class="gross">Gruppentraining mit Coach in Klagenfurt: Kraft, Ausdauer und HYROX.</p>
+      <dl class="fakten">
+        <div><dt>Adresse</dt><dd>Sebastiangasse 1, 9020 Klagenfurt</dd></div>
+        <div><dt>Preis</dt><dd>150&nbsp;€ im Monat, drei Einheiten pro Woche</dd></div>
+        <div><dt>Einstieg</dt><dd>Probetraining 15&nbsp;€, ohne Vorkenntnisse</dd></div>
+      </dl>
+      <div class="taten">
+        <a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a>
+        <a class="weg" href="#woche">Wochenplan</a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="raum r-woche" aria-labelledby="h-woche">
+  <span class="marke" id="woche"></span>
+  <div class="halt"><div class="blatt"><div class="grund"></div>
+    <div class="woche">
+      <div class="kopfzeile"><h2 class="riese" id="h-woche">Wann kannst du?</h2>
+        <p id="stand">Die nächsten sieben Tage, direkt aus dem Buchungssystem.</p></div>
+      <noscript><p class="gross">Den Plan für diese Woche sagen wir dir am Telefon: <a href="tel:+4367682277302">+43 676 8227 7302</a></p></noscript>
+      <div class="spur" id="spur"><img class="stand-bild" src="../assets/scheibe-ii/still-auf.webp" alt="" width="1100" height="1100" loading="lazy"></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Tag wählen"></div>
+      <ol class="plan" id="plan" aria-busy="true"></ol>
+      <p class="hinweis">Tipp einen Kurs an, dann steht dort, was dich erwartet.</p>
+    </div>
+    <div class="echt">
+      <img src="../assets/zehn/gruppe.webp" alt="Eine Gruppe im Kurs, alle in der Liegestützposition auf dem schwarzen Hallenboden" width="1170" height="780" loading="lazy">
+      <div><h3 class="riese">75 Minuten, ein Plan, eine Gruppe.</h3>
+        <p>Trainiert wird im Kurs, nach Plan. Vorkenntnisse brauchst du keine.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="raum r-preis" aria-labelledby="h-preis">
+  <span class="marke" id="preis"></span>
+  <div class="halt"><div class="blatt"><div class="grund"><img class="stand-bild" id="preisbild" src="../assets/scheibe-ii/still-preis-3.webp" alt="" width="1100" height="1100" loading="lazy"></div>
+    <div class="saal">
+      <h2 id="h-preis"><span class="riese zahl" id="zahl">150&nbsp;€</span> <span class="satz" id="satz">im Monat. Drei Mal die Woche.</span></h2>
+      <fieldset class="wahl"><legend>Eine Scheibe ist eine Einheit pro Woche.<br>Wie viele legst du auf?</legend>
+        <div class="stufen">
+          <label><input type="radio" name="stufe" value="2" aria-label="2 Mal pro Woche"><span>2×</span></label>
+          <label><input type="radio" name="stufe" value="3" aria-label="3 Mal pro Woche" checked><span>3×</span></label>
+          <label><input type="radio" name="stufe" value="6" aria-label="6 Mal pro Woche"><span>6×</span></label>
+        </div>
+      </fieldset>
+      <p class="rechnung"><span id="rechnung" aria-live="polite">Zum Einstieg empfehlen wir drei: zwei für die Kraft, eine für die Ausdauer.</span> Keine Einschreibgebühr.</p>
+      <div class="mehr">
+        <details>
+          <summary>Laufzeiten und Einzelpreise <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3v28M3 17h28" stroke="currentColor" stroke-width="6"/></svg></summary>
+          <div class="tafel">
+            <div><h3>Pro Monat</h3>
+              <table><thead><tr><th scope="col">Bindung</th><th scope="col">1 Mon.</th><th scope="col">6 Mon.</th><th scope="col">12 Mon.</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">2× pro Woche</th><td>130&nbsp;€</td><td>120&nbsp;€</td><td>110&nbsp;€</td></tr>
+                <tr><th scope="row">3× pro Woche</th><td>150&nbsp;€</td><td>140&nbsp;€</td><td>130&nbsp;€</td></tr>
+                <tr><th scope="row">6× pro Woche</th><td>170&nbsp;€</td><td>160&nbsp;€</td><td>150&nbsp;€</td></tr>
+              </tbody></table>
+            </div>
+            <div><h3>Ohne Bindung</h3>
+              <table><tbody>
+                <tr><th scope="row">Probetraining</th><td>15&nbsp;€</td></tr>
+                <tr><th scope="row">Einzelne Einheit</th><td>25&nbsp;€</td></tr>
+                <tr><th scope="row">10er-Block, ein Jahr gültig</th><td>200&nbsp;€</td></tr>
+                <tr><th scope="row">Personal Training</th><td>100&nbsp;€</td></tr>
+                <tr><th scope="row">Open Gym, täglich 06:00–22:00</th><td>60&nbsp;€ im&nbsp;Monat</td></tr>
+              </tbody></table>
+            </div>
+            <div><h3>Gut zu wissen</h3>
+              <table><tbody>
+                <tr><th scope="row">Pause</th><td>bei 6 Monaten einmal, bei 12 zweimal, je bis 4 Wochen</td></tr>
+                <tr><th scope="row">Übertragung</th><td>bei triftigem Grund möglich</td></tr>
+                <tr><th scope="row">SVS</th><td>100&nbsp;€ zurück, für jeden Tarif außer Open Gym</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="raum r-coach" aria-labelledby="h-coach">
+  <span class="marke" id="coaches"></span>
+  <div class="halt"><div class="blatt"><div class="grund"><img class="stand-bild" src="../assets/scheibe-ii/still-coach.webp" alt="" width="1100" height="1100" loading="lazy"></div>
+    <div class="grund-text"><h2 class="riese" id="h-coach"><span>In jedem Kurs</span> <span>steht ein Coach.</span></h2></div>
+  </div></div>
+  <div class="vorn" id="vorn">
+    <div class="reihe" id="reihe">
+      <figure><img src="../assets/frei/coachmike.webp" alt="Mike, Coach und Gründer" width="536" height="720" loading="lazy"><figcaption>Mike</figcaption></figure>
+      <figure><img src="../assets/frei/coachdominik.webp" alt="Dominik, Coach und Gründer" width="443" height="720" loading="lazy"><figcaption>Dominik</figcaption></figure>
+      <figure><img src="../assets/frei/coachdiego.webp" alt="Diego, Coach" width="537" height="720" loading="lazy"><figcaption>Diego</figcaption></figure>
+      <figure><img src="../assets/frei/coachbenni.webp" alt="Benni, Coach" width="480" height="720" loading="lazy"><figcaption>Benni</figcaption></figure>
+    </div>
+    <div class="sockel" id="sockel">
+      <p>Er steht mit dir auf der Fläche und korrigiert deine Technik.</p>
+      <p>Mike und Dominik sind Brüder und haben das Gym 2017 gegründet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="raum r-probe" aria-labelledby="h-probe">
+  <span class="marke" id="probetraining"></span>
+  <div class="halt"><div class="blatt"><div class="grund"><img class="stand-bild" src="../assets/scheibe-ii/still-probe.webp" alt="" width="1100" height="1100" loading="lazy"></div>
+    <div class="probe">
+      <h2 class="riese" id="h-probe">Leg die erste<br>Scheibe auf.</h2>
+      <div class="fuss">
+        <p class="gross">Probetraining: eine Einheit, ein Coach, 75 Minuten, 15&nbsp;€.</p>
+        <p>Vorkenntnisse brauchst du keine. Nimm ein Handtuch, eine Trinkflasche und Hallenschuhe mit sauberer Sohle mit.</p>
+        <div class="taten">
+          <a class="knopf" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a>
+          <a class="weg" href="tel:+4367682277302">+43 676 8227 7302</a>
+        </div>
+      </div>
+    </div>
+    <div class="wand"><img src="../assets/zehn/mauer.webp" alt="Das Wandbild in der Halle: Athleten in Schwarz-Weiß, blaue Pinselschwünge und das Trojan-Logo" width="2048" height="941" loading="lazy"></div>
+    <footer>
+      <div class="ff">
+        <div><img class="logo" src="../assets/logo.png" alt="Trojan Performance" width="451" height="123" loading="lazy">
+          <p>Performance Center in Klagenfurt. Erster offizieller HYROX Training Club in Kärnten.</p></div>
+        <ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Sebastiangasse+1+9020+Klagenfurt" target="_blank" rel="noopener">Sebastiangasse 1, 9020 Klagenfurt</a></li>
+          <li><a href="tel:+4367682277302">+43 676 8227 7302</a></li>
+          <li><a href="mailto:office@trojanperformance.at">office@trojanperformance.at</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.instagram.com/trojan.performance/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/trojanperformanceofficial" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.youtube.com/channel/UChUZebvjDwrWEdOCa86xNiA" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+      <div class="recht"><span>© 2026 Trojan Performance</span><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+    </footer>
+  </div></div>
+</section>
+</main>
+
+<dialog id="kurs" aria-labelledby="kname"><button class="zu" type="button" aria-label="Schließen" data-zu>×</button><h2 id="kname"></h2><p id="kwann"></p><p id="kwas"></p><a class="knopf" id="kbuch" href="mailto:office@trojanperformance.at?subject=Probetraining">Probetraining buchen</a></dialog>
+<script>
+/* ── Kurse aus dem Buchungssystem ─ Baustein zum Einfügen ───────────────────
+   Unterschied zu den ersten zweiundzwanzig Entwürfen: kein „Diese Woche ab
+   Montag", sondern sieben Tage ab dem nächsten Termin. Am Donnerstag vor
+   Weihnachten war der alte Plan leer, obwohl ab Montag dreizehn Kurse stehen.
+
+   ladePlan() → {live, von:Date, bis:Date, termine:[{datum:Date, tag:0–6 (0=Mo),
+     schluessel:'2026-12-28', zeit:'08:15', ende:'09:30', dauer:75, name, farbe,
+     plaetze}]}  — sortiert, nie leer, wirft nie.
+   Namen stammen aus fremder Quelle: nur mit textContent einsetzen. */
+const PLAN_STAND=[
+  [1,'06:00',75,'Performance'],[3,'06:00',75,'Performance'],
+  [0,'08:15',75,'FBB/Strength & Power'],[1,'08:15',75,'Performance'],
+  [2,'08:15',75,'FBB/Strength & Power'],[4,'08:15',75,'Performance'],
+  [5,'08:15',75,'FBB/Strength & Power'],[5,'09:30',75,'Community TeamWOD'],
+  [4,'09:45',45,'Mama reloaded'],[2,'10:00',45,'Mama reloaded'],[4,'10:45',45,'Mama reloaded'],
+  [2,'16:00',75,'Powercircle'],[4,'16:00',75,'FBB/Strength & Power'],
+  [0,'17:15',75,'Powercircle'],[0,'17:15',75,'Performance'],
+  [1,'17:15',75,'FBB/Strength & Power'],[2,'17:15',75,'Team-WOD'],
+  [3,'17:15',75,'Performance'],[4,'17:15',75,'Hyrox'],
+  [0,'18:30',75,'FBB/Strength & Power'],[1,'18:30',75,'Performance'],
+  [2,'18:30',75,'Hyrox'],[3,'18:30',75,'FBB'],[3,'18:30',75,'Powercircle']];
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+/* Beschreibungen vom Betreiber; Mama reloaded ist vorläufig. */
+const KURSINFO={
+ 'Performance':{plaetze:'12–16',text:'Crosstraining aus Powerlifting, Weightlifting, Gymnastics, Calisthenics, Strongman und Ausdauer. Die Reize sind nicht willkürlich kombiniert, sondern folgen einer periodisierten Planung.'},
+ 'FBB/Strength & Power':{plaetze:'16',text:'Muskelaufbau nach festem Schema, kombiniert mit kurzen intensiven Ausdauerblöcken. Kraft und Ausdauer in einer Einheit.'},
+ 'Powercircle':{plaetze:'24',text:'Airbike, SkiErg, Schlitten, Jump-Box, Battle-Rope, Wallballs im Wechsel. Kurze harte Intervalle, kurze Pausen. Technisch anspruchslos, deshalb auch für Einsteiger geeignet.'},
+ 'Mama reloaded':{text:'Wiedereinstieg nach der Schwangerschaft. Beckenboden, Rumpf und Kraft in einem Tempo, das sich an den Tag anpasst.',vorlaeufig:true},
+ 'Hyrox':{plaetze:'24',text:'Vorbereitung auf das Rennformat, das weltweit unter denselben Bedingungen läuft — für Open, Pro, Doubles und Relay. Für jedes Level, vom Einstieg bis zum Wettkampf.'},
+ 'Team-WOD':{plaetze:'16',text:'Zu zweit mit deinem Trainingsbuddy. Jede Woche ein anderes Workout, Intensität und Schwierigkeitsgrad werden auf euch beide angepasst.'},
+ 'FBB':{plaetze:'12',text:'Nach dem gemeinsamen Warm-up wählst du Ober- oder Unterkörper, je vier Übungen mit vorgegebenen Sätzen, Wiederholungen und Pausen. Zum Abschluss eine kurze, intensive Belastung.'},
+ 'Community TeamWOD':{plaetze:'24',text:'Team-Workout in grosser Runde. Jede Woche ein anderes Programm, Intensität und Schwierigkeitsgrad individuell angepasst.'}};
+/* Varianten wie „Hyrox Volume" erben den Text des Grundkurses. Alles andere
+   bekommt null — dann stehen nur Zeit, Dauer und Plätze da, kein Ersatzsatz. */
+const kursInfo=n=>KURSINFO[n]||(/^hyrox\b/i.test(n)?KURSINFO['Hyrox']:null);
+async function ladePlan(){
+  const z=n=>String(n).padStart(2,'0'), T=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+  const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const jetzt=new Date(), heute=plus(jetzt,0);
+  const fenster=(liste,live)=>{
+    liste=liste.filter(e=>e.name&&e.beginn>jetzt).sort((a,b)=>a.beginn-b.beginn||a.name.localeCompare(b.name,'de'));
+    if(!liste.length) return null;
+    const von=plus(liste[0].beginn,0), bis=plus(von,7);
+    return {live,von,bis:plus(von,6),termine:liste.filter(e=>e.beginn<bis).map(e=>({datum:e.beginn,
+      tag:(e.beginn.getDay()+6)%7,schluessel:T(e.beginn),zeit:`${z(e.beginn.getHours())}:${z(e.beginn.getMinutes())}`,
+      ende:`${z(e.ende.getHours())}:${z(e.ende.getMinutes())}`,dauer:Math.round((e.ende-e.beginn)/6e4)||75,
+      name:e.name,farbe:e.farbe||null,plaetze:e.plaetze||null}))};
+  };
+  try{
+    const ab=new AbortController(), uhr=setTimeout(()=>ab.abort(),6000);
+    const r=await fetch(`https://gymkloud.com/api/public/course-event/trojan_performance?from=${T(heute)}T00:00:00.000Z&to=${T(plus(heute,21))}T00:00:00.000Z&groupNames=Kurse`,{signal:ab.signal});
+    clearTimeout(uhr); if(!r.ok) throw 0;
+    const f=fenster((await r.json()).map(e=>({beginn:new Date(e.startTime),ende:new Date(e.endTime),
+      name:(e.course&&e.course.name||'').trim(),farbe:/^#[0-9a-f]{6}$/i.test(e.course&&e.course.color)?e.course.color:null,
+      plaetze:e.maxParticipants})),true);
+    if(f) return f;
+  }catch(_){}
+  const l=[]; for(let i=0;i<14;i++){const d=plus(heute,i),t=(d.getDay()+6)%7;
+    PLAN_STAND.forEach(([tag,zeit,dauer,name])=>{if(tag!==t)return;const [h,m]=zeit.split(':').map(Number);
+      const b=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m);l.push({beginn:b,ende:new Date(+b+dauer*6e4),name})})}
+  return fenster(l,false);
+}
+
+/* ── Seite: Plan, Preis, Kursblatt ────────────────────────────────────────── */
+const H=document.documentElement, $=(s,w=document)=>w.querySelector(s), $$=(s,w=document)=>[...w.querySelectorAll(s)];
+const klemm=(x,a=0,b=1)=>x<a?a:x>b?b:x, misch=(a,b,t)=>a+(b-a)*t;
+const weich=(a,b,x)=>{x=klemm((x-a)/(b-a));return x*x*(3-2*x)};
+const el=(name,klasse,text)=>{const e=document.createElement(name);if(klasse)e.className=klasse;if(text!=null)e.textContent=text;return e};
+const MONATE=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const datum=d=>`${d.getDate()}. ${MONATE[d.getMonth()]}`;
+let wach=()=>{};                            // die Szene hängt sich hier ein und wacht auf, wenn sich etwas ändert
+let tagWahl=0, stufe=3;                     // worauf die Scheibe steht, und wie viele auf der Stange stecken
+
+function waehleTag(i){ if(i===tagWahl&&$('.tag.an')) return; tagWahl=i; $('#spur').style.setProperty('--tag',i);
+  $$('.tag').forEach((t,n)=>t.classList.toggle('an',n===i)); $$('#tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i))); wach(); }
+function zeigeKurs(k){
+  const w=kursInfo(k.name), plaetze=(w&&w.plaetze)||k.plaetze;
+  $('#kname').textContent=k.name;
+  $('#kwann').textContent=`${TAGE[k.tag]}, ${datum(k.datum)}, ${k.zeit} bis ${k.ende} Uhr${plaetze?`, ${plaetze} Plätze`:''}`;
+  $('#kwas').textContent=w&&!w.vorlaeufig?w.text:''; $('#kwas').hidden=!$('#kwas').textContent;
+  $('#kbuch').href='mailto:office@trojanperformance.at?subject=Probetraining&body='+encodeURIComponent(`${k.name}, ${TAGE[k.tag]}, ${datum(k.datum)}, ${k.zeit}`);
+  $('#kurs').showModal();
+}
+function zeichnePlan(p){
+  const liste=$('#plan'), stand=$('#stand'), tabs=$('#tabs');
+  if(p.live) stand.textContent=`${datum(p.von)} bis ${datum(p.bis)}, direkt aus dem Buchungssystem.`;
+  else{
+    stand.textContent='Das Buchungssystem antwortet gerade nicht. Hier steht die übliche Woche, ohne Feiertage. Im Zweifel ruf an: ';
+    const a=el('a','','+43 676 8227 7302'); a.href='tel:+4367682277302'; stand.append(a);
+  }
+  liste.textContent=''; tabs.textContent='';
+  for(let i=0;i<7;i++){
+    const d=new Date(p.von.getFullYear(),p.von.getMonth(),p.von.getDate()+i), t=(d.getDay()+6)%7, kurz=`${d.getDate()}.${d.getMonth()+1}.`;
+    const kurse=p.termine.filter(k=>k.datum.getDate()===d.getDate()&&k.datum.getMonth()===d.getMonth());
+    const li=el('li','tag'+(i===tagWahl?' an':'')), h=el('h3','',TAGE[t].slice(0,2)); h.append(el('small','',kurz)); h.setAttribute('aria-label',`${TAGE[t]}, ${datum(d)}`);
+    li.append(h);
+    if(!kurse.length) li.append(el('p','frei','Kein Kurs'));
+    else{ const ul=el('ul'); kurse.forEach(k=>{
+      const z=el('li'), b=el('button','kurs'), uhr=el('time','',k.zeit); uhr.dateTime=`${k.schluessel}T${k.zeit}`;
+      b.type='button'; b.append(uhr,el('span','',k.name.replace('/','/\u200b'))); b.addEventListener('click',()=>{waehleTag(i);zeigeKurs(k)});
+      z.append(b); ul.append(z) }); li.append(ul) }
+    li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')waehleTag(i)}); li.addEventListener('focusin',()=>waehleTag(i));
+    liste.append(li);
+    const b=el('button','',TAGE[t].slice(0,2)); b.type='button'; b.append(el('small','',kurz)); b.setAttribute('aria-label',`${TAGE[t]}, ${datum(d)}`); b.setAttribute('aria-pressed',String(i===tagWahl));
+    b.addEventListener('click',()=>waehleTag(i)); tabs.append(b);
+  }
+  liste.setAttribute('aria-busy','false'); wach();
+}
+ladePlan().then(zeichnePlan);
+
+/* Preis: Bindung ein Monat; die Beträge stehen darunter noch einmal in der Tafel */
+const TARIF={2:['130\u00a0€','im Monat. Zwei Mal die Woche.','Das sind 9 Einheiten im Monat, 14,44\u00a0€ pro Einheit.'],
+  3:['150\u00a0€','im Monat. Drei Mal die Woche.','Zum Einstieg empfehlen wir drei: zwei für die Kraft, eine für die Ausdauer.'],
+  6:['170\u00a0€','im Monat. Sechs Mal die Woche.','Das sind 26 Einheiten im Monat, 6,54\u00a0€ pro Einheit.']};
+function waehleStufe(n){stufe=n;['#zahl','#satz','#rechnung'].forEach((s,i)=>$(s).textContent=TARIF[n][i]);if(!H.classList.contains('live'))$('#preisbild').src=`../assets/scheibe-ii/still-preis-${n}.webp`;wach()}
+$$('[name=stufe]').forEach(r=>{r.addEventListener('change',()=>waehleStufe(+r.value));if(r.checked&&+r.value!==3)waehleStufe(+r.value)});
+
+$('#kurs').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-zu]'))e.currentTarget.close()});
+$$('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+/* ══ Die Szene ═══════════════════════════════════════════════════════════════
+   Eine Leinwand über der ganzen Seite, durchsichtig, wo keine Scheibe steht.
+   Der Raum selbst (Farbe, Schrift) ist DOM; gerendert werden nur die Körper und
+   ihre Schatten. So rollt die Scheibe wirklich VOR der Schrift und wirft ihren
+   Schatten darauf, und die Schrift bleibt Schrift.
+
+   Einheit: 1 = Höhe des kleinen Fensters (svh). Die Ebene z=0 liegt deckungsgleich
+   auf der Seite, die Kamera steht bei z=D.                                      */
+(function szene(){
+if(!H.classList.contains('live')){H.dataset.bereit='';return}
+const lw=$('#buehne'), D=1.9, NAH=.012, FERN=30;
+const gl=lw.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
+const still=()=>{H.classList.remove('live');delete H.dataset.kopf;delete H.dataset.raum;H.style.backgroundColor='';$$('.raum,#vorn,#reihe,#sockel').forEach(r=>r.style.cssText='');$$('.blatt').forEach(b=>{b.style.clipPath='';b.classList.remove('verdeckt')});$('#vorn').classList.remove('verdeckt');H.dataset.bereit=''};
+if(!gl) return still();
+const telefon=matchMedia('(pointer:coarse)').matches;
+
+/* ── Shader ─────────────────────────────────────────────────────────────── */
+const KOPF=`#version 300 es
+precision highp float; precision highp int;
+#define PI 3.14159265
+uniform vec2 uFlaeche; uniform float uD; uniform vec2 uF;            // Pixel, Kameraabstand, Brennweiten
+uniform vec3 uRaum, uRaum2; uniform vec3 uTeil;                      // zwei Raumfarben: x=Trennlinie (Welt), y=Mischung, z=geteilt?
+uniform vec4 uFen;                                                   // Ausschnitt: Art, x, y, r in Pixeln
+uniform int uZn; uniform vec3 uZp[8], uZa[8]; uniform vec3 uZr[8];   // Körper als Zylinder (Halbmesser, halbe Länge, Stärke), für Schatten
+uniform vec3 uLc[4], uLx[4], uLy[4]; uniform vec2 uLh[4]; uniform float uLi[4];   // vier Lichtwannen
+uniform float uBoden;
+`;
+const KOPF_F=KOPF+`
+float koernung(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+bool draussen(){
+  if(uFen.x<.5) return false;
+  vec2 q=gl_FragCoord.xy-uFen.yz; float d=length(q);
+  if(uFen.x<1.5) return d>uFen.w; if(uFen.x<2.5) return d<uFen.w;
+  if(uFen.x<3.5) return q.x<0.; return q.x>0.;
+}
+/* Wieviel vom Licht aus Richtung L verdeckt Zylinder i am Punkt p? Geschlossene Form:
+   der Umriss eines Zylinders in Richtung L ist eine Ellipse, um die Dicke verlängert.
+   Der Rand wird umso weicher, je weiter der Körper vom Punkt weg ist — deshalb ist
+   der Schatten dort, wo die Scheibe aufsteht, schwarz und scharf.                    */
+float deckt(vec3 p, vec3 L, int i, float s){
+  vec3 c=uZp[i]-p, a=uZa[i]; float R=uZr[i].x, h=uZr[i].y;
+  float al=dot(a,L), q=sqrt(max(1.-al*al,1e-4)); al=max(abs(al),.02);
+  vec3 e1=(a-L*dot(a,L))/q, e2=cross(L,e1);
+  float x=abs(dot(c,e1)), y=abs(dot(c,e2)), t=dot(c,L), bogen=sqrt(max(R*R-y*y,0.));
+  float d=max(y-R, x-h*q-al*bogen);
+  if(d>0.){ vec2 k=vec2(max(x-h*q,0.),y)+1e-4, rr=vec2(R*al,R); float k0=length(k/rr); d=k0*(k0-1.)/length(k/(rr*rr)); }
+  /* Strecke entlang L bis zur Mantelfläche, gerechnet quer zur Achse; schaut L fast in die Achse, zählt die Stirnfläche */
+  float laengs=dot(c,a), s0=(t-laengs*dot(a,L))/(q*q), quer=smoothstep(.92,.75,al), wolb=max(R-y*y/(2.*R),0.);   // Parabel statt Kreis: gleich am Aufstandspunkt, ohne Knick am Rand
+  float unter=max(mix(-3.*R,s0-wolb/q,quer),(laengs*sign(dot(a,L)+1e-6)-h)/al*smoothstep(.08,.40,al)), w=max(unter,0.)*s+.0035;
+  float saum=.45*R*smoothstep(0.,.25*R,d);                                   // im Halbschatten neben dem Körper weich auslaufen
+  float hinten=min(mix(3.*R,s0+bogen/q,h>R?1.:quer),abs(dot(a,L))<.06?1e3:(laengs*sign(dot(a,L))+h)/al);
+  float voll=min(1.,1.5*(h*q+R*al)/w)*min(1.,1.5*R/w);
+  float kasten=smoothstep(-w,w,R-y)*smoothstep(-w,w,h*q+al*bogen-x);       // hochkant gesehen ein Rechteck
+  return uZr[i].z*mix(kasten,smoothstep(w,-w,d),smoothstep(.35,.75,al))*voll*smoothstep(-saum,saum+.03*R+.002,hinten);                                     // liegt er überhaupt vor p?
+}`;
+const V_KOERPER=`
+layout(location=0) in vec4 aP;   // cos, sin, r, zf
+layout(location=1) in vec4 aN;   // nr, nz, seite, ao
+uniform mat3 uM; uniform vec3 uO; uniform float uR,uT;
+out vec3 vP,vL,vN; out vec2 vA;
+void main(){
+  float z=aN.z==0.?aP.w:aN.z*max(uT*.5+aP.w,0.);
+  vL=vec3(aP.xy*aP.z,z); vN=vec3(aP.xy*aN.x,aN.z==0.?aN.y:aN.z*aN.y); vA=aN.zw;
+  vP=uO+uM*(vL*uR);
+  float w=uD-vP.z;
+  gl_Position=vec4(vP.x*uF.x,vP.y*uF.y,(${FERN.toFixed(1)}+${NAH})/(${FERN.toFixed(1)}-${NAH})*w-2.*${FERN.toFixed(1)}*${NAH}/(${FERN.toFixed(1)}-${NAH}),w);
+}`;
+const F_KOERPER=`
+in vec3 vP,vL,vN; in vec2 vA; out vec4 aus;
+uniform mat3 uM; uniform float uR,uT; uniform vec3 uFarbe; uniform vec4 uLack; uniform float uSeide; uniform int uArt,uNabe,uSelbst,uProben;
+uniform sampler2D uRing,uKorn,uProfil;
+
+/* ── Umgebung: ein farbiges Studio, vorn dunkel, drei Lichtwannen ── */
+vec3 raum(vec3 d, float rau){
+  float b=.06+rau*.75;
+  float mitte=uTeil.z>.5?smoothstep(-.12-b,.12+b,d.x-(uTeil.x-vP.x)*.6):uTeil.y;
+  vec3 f=mix(uRaum,uRaum2,mitte); f=mix(f,vec3(dot(f,vec3(.3,.5,.2))),.55*smoothstep(.4,.2,rau));   // Stahl spiegelt den Raum, soll aber Stahl bleiben
+  float boden=smoothstep(b*.8,-b*.8,d.y+.05), hinten=smoothstep(.55+b,-.45-b,d.z);
+  float hell=mix(.10,.86,hinten)*mix(1.,.72,smoothstep(0.,1.,d.y));
+  hell=mix(hell,mix(.42,.95,hinten),boden);
+  float vorn=smoothstep(-.35-b,.45+b,d.z);
+  float seide=mix(.07,.46,smoothstep(-.75,.95,d.y+.25*d.x))*vorn;                 // helle Seide hinter der Kamera, ohne sie wäre Stahl schwarz
+  float fahne=smoothstep(.10+b,.02,abs(abs(d.x)-.62))+smoothstep(.09+b,.0,abs(d.y-.02)); // schwarze Fahnen: ohne Dunkel kein Chrom
+  fahne=1.-(uArt==0?.25:.86)*min(fahne,1.)*smoothstep(.45,.05,rau);
+  return (f*hell+vec3(seide*uSeide)*(.35+.65*(1.-boden)))*fahne;
+}
+float glocke(float x){return exp(-x*x);}
+float S(float x){x=clamp(x*.5+.5,0.,1.);return x*x*(3.-2.*x);}
+/* Spiegelung einer rechteckigen Wanne: Kasten, gefaltet mit einer Glocke, deren Breite
+   mit Rauheit und Entfernung wächst. Bei Chrom scharf, bei Gummi ein breiter Schein.  */
+float wanne(vec3 p, vec3 r, int i, float streu){
+  vec3 n=cross(uLx[i],uLy[i]), c=uLc[i]-p; float nr=dot(r,n);
+  float t=dot(c,n)/(nr>-1e-3?-1e-3:nr); if(nr>-.002||t<0.) return 0.;
+  vec3 q=r*t-c; float u=dot(q,uLx[i]), v=dot(q,uLy[i]), s=2.*(t*streu+.012); vec2 h=uLh[i];
+  return (S((u+h.x)/s)-S((u-h.x)/s))*(S((v+h.y)/s)-S((v-h.y)/s));
+}
+vec3 kante(vec3 a, vec3 b){float x=dot(a,b),y=abs(x),v=(.8543985+(.4965155+.0145206*y)*y)/(3.4175940+(4.1616724+y)*y);
+  return cross(a,b)*(x>0.?v:.5*inversesqrt(max(1.-x*x,1e-7))-v);}
+vec3 strom(vec3 p,int i){ // vektorieller Lichtstrom des Rechtecks (diffuser Anteil, exakt)
+  vec3 c=uLc[i]-p,x=uLx[i]*uLh[i].x,y=uLy[i]*uLh[i].y;
+  vec3 a=normalize(c-x-y),b=normalize(c+x-y),d=normalize(c+x+y),e=normalize(c-x+y);
+  return -(kante(a,b)+kante(b,d)+kante(d,e)+kante(e,a));
+}
+float flaechenlicht(vec3 F, vec3 n){float l=length(F);return l*max((l*l+dot(F,n)/l)/(l+1.),0.);}
+vec3 neutral(vec3 c){float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));
+  if(p<.76)return c;float n=1.-.0576/(p-.52);c*=n/p;return mix(vec3(n),c,1./(.15*(p-n)+1.));}
+vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}
+vec2 brdf(float r,float nv){vec4 k=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a=min(k.x*k.x,exp2(-9.28*nv))*k.x+k.y;return vec2(-1.04,1.04)*a+k.zw;}
+
+/* ── Relief der Scheibe: Drehprofil plus Ringschrift, in Einheiten des Halbmessers ── */
+const float MR=.695, HR=.3070;           // Mitte und Höhe des Schriftrings
+float buchstabe(float d){return .0165*smoothstep(-3.2,5.2,d);}                 // d in Texeln
+vec2 ringUV(vec2 q,float r,float s){return vec2(atan(q.x*s,q.y)/(2.*PI),(1.-(r-MR+HR*.5)/HR)*.5625);}
+float hoehe(vec2 q,float s,float lod){
+  float r=length(q), h=texture(uProfil,vec2((r-.1)/.92,.5)).r;
+  if(r>.555&&r<.835){float d=(textureLod(uRing,ringUV(q,r,s),lod).r-.5)*28.;h+=buchstabe(d);}
+  return h;
+}
+void main(){
+  if(draussen()) discard;
+  vec3 V=normalize(vec3(0,0,uD)-vP), nL=normalize(vN);
+  float s=vA.x<0.?-1.:1., ao=vA.y, korn=koernung(gl_FragCoord.xy);
+  vec3 alb=uFarbe; float rau=.56, metall=0., rille=0., fuge=1., selbst=1., bohrung=0.;
+  vec3 f0=vec3(.04), tR=vec3(0);          // tR: Richtung quer zu den Drehrillen
+  vec3 Lk=normalize(uLc[0]-vP);
+  if(uArt==0){
+    vec2 q=vL.xy; float r=length(q); vec2 er=q/max(r,1e-4), et=vec2(er.y,-er.x)*s;
+    vec2 gx=dFdx(q), gy=dFdy(q); float px=max(length(gx),length(gy));
+    float stirn=smoothstep(.55,.9,abs(nL.z)), lod=max(log2(px/.001066)-.35,0.);
+    float gummi=smoothstep(-px,px,r-.3695);
+    vec3 er3=vec3(er,0), et3=vec3(et,0);
+    if(gummi>.5){
+      float oben=0., d=-14.;
+      if(r>.545&&r<.845&&stirn>0.){
+        vec2 uv=ringUV(q,r,s); float rr=1./(r*r*2.*PI);
+        vec2 dx=vec2((q.y*gx.x-q.x*gx.y)*rr*s,-dot(er,gx)/HR*.5625), dy=vec2((q.y*gy.x-q.x*gy.y)*rr*s,-dot(er,gy)/HR*.5625);
+        vec4 t=textureGrad(uRing,uv,dx*.7,dy*.7);
+        d=(t.r-.5)*28.; vec2 g=(t.gb-.5)*2.;                          // g: Richtung nach innen, u nach rechts, v nach aussen
+        float k=clamp((d+3.2)/8.4,0.,1.), steil=.0165*6.*k*(1.-k)/(8.4*.001066);
+        steil*=smoothstep(3.5,1.2,lod);
+        nL=normalize(nL-(et3*g.x*(MR/r)+er3*g.y)*steil*stirn);
+        oben=smoothstep(-.5,4.5,d);
+        ao*=mix(1.,mix(.50,1.,smoothstep(.62,.0,t.a)),1.-oben);       // Mulde neben dem Buchstaben
+        ao*=1.-.38*glocke((d+3.6)/2.1);                         // Kehle am Fuss
+      }
+      /* Gummi: gegossene Narbung, Gebrauch, polierte Buchstabenflächen */
+      vec2 m=stirn>.5?q*7.9:vec2(atan(q.x,q.y)*7.9,vL.z*7.9);
+      vec4 k1=texture(uKorn,m), k2=texture(uKorn,m.yx*.43+.37), k3=texture(uKorn,m*.043+.11);
+      vec2 nb=((k1.rg-.5)*.60+(k2.rg-.5)*.24)*mix(1.,.55,oben);
+      nL=normalize(stirn>.5?nL+vec3(nb,0)*.9:nL+et3*nb.x*.9+vec3(0,0,nb.y*.9));
+      float wolke=k3.a, rand=smoothstep(.93,1.,r)*smoothstep(.2,.8,max(nL.z,.4));
+      rau=mix(.60,.47,oben)+(wolke-.5)*.16+(k1.b-.5)*.10;
+      ao*=1.-.16*(1.-k1.b)*smoothstep(3.,.5,lod);
+      float abrieb=rand*smoothstep(.50,.78,k3.a*.6+k2.b*.5);
+      alb=mix(alb,mix(alb,vec3(dot(alb,vec3(.33))+.25),.5),abrieb*.30);
+      alb*=mix(.93,1.05,oben)*(1.+(wolke-.5)*.10);
+      /* Lack auf den Buchstaben: mit der Rolle aufgetragen, an den Kanten etwas abgegriffen */
+      float lack=smoothstep(1.2,4.2,d)*uLack.a*(1.-.30*smoothstep(.62,.80,k3.a*.55+k1.b*.25+k2.b*.25));
+      alb=mix(alb,uLack.rgb*(1.+(k1.b-.5)*.12),lack); rau=mix(rau,.50,lack);
+      if(stirn<.5&&uT>.2){float n=abs(vL.z)-uT*.17; float fu=smoothstep(.0045+px,.0045,abs(n)); nL=normalize(nL+vec3(0,0,sign(n))*fu*.55*step(.0015,abs(n))); ao*=1.-.55*fu;}
+    }else{
+      /* Stahl: gedrehte Nabe. Rillen laufen im Kreis, also streuen die Mikroflächen radial. */
+      metall=1.; f0=vec3(.67,.665,.655); alb=vec3(0); rau=.20; tR=er3; rille=stirn;
+      float spur=(texture(uKorn,vec2(r*23.,.31)).b-.5)+(texture(uKorn,vec2(r*7.3,.77)).a-.5)*.8;
+      nL=normalize(nL+er3*spur*.075*stirn);
+      f0*=1.+spur*.18;
+      /* Bohrung: ein Rohr. Streifend spiegelt es den Raum dahinter, zu uns hin den Raum davor. */
+      bohrung=smoothstep(.121,.113,r)*(1.-stirn);
+      if(bohrung>0.){float zug=(texture(uKorn,vec2(vL.z*5.3,.53)).b-.5)+(texture(uKorn,vec2(vL.z*1.7,.2)).a-.5)*.7; nL=normalize(nL+vec3(0,0,zug)*.16); rau=.16; ao=mix(ao,1.,bohrung);}
+      if(stirn>.5){
+        float w=atan(q.y,q.x), sek=PI/3.; float wi=mod(w,sek)-sek*.5; vec2 b=vec2(cos(wi),sin(wi))*r-vec2(.2105,0.);  // sechs Schrauben
+        float bd=length(b); if(bd<.034){
+          vec2 bn=b/max(bd,1e-4); float c=cos(w-wi),e=sin(w-wi); vec2 bw=vec2(bn.x*c-bn.y*e,bn.x*e+bn.y*c);
+          vec2 hx=abs(b); float six=max(hx.x*.866+hx.y*.5,hx.y)-.0118;
+          float senk=smoothstep(.0335+px,.0335,bd)*smoothstep(.0265-px,.0265,bd), kopfR=smoothstep(.0265+px,.0265,bd);
+          nL=normalize(vec3(0,0,s)+vec3(bw,0)*(senk*-.75+kopfR*smoothstep(.019,.026,bd)*.7));
+          rille*=1.-kopfR; tR=mix(tR,vec3(bw,0),kopfR); rau=mix(rau,.26,kopfR);
+          ao*=1.-.75*smoothstep(.0035+px,.0,abs(bd-.0275));
+          float loch=smoothstep(px,-px,six); ao*=1.-.88*loch; f0*=1.-.5*loch;
+          ao*=1.-.4*smoothstep(.004,.0,abs(six));
+        }
+        float v=(r-.276)/.06; if(v>0.&&v<1.){
+          vec4 t=texture(uRing,vec2(atan(q.x*s,q.y)/(2.*PI),(288.+56.*(float(uNabe)+1.-v))/512.));
+          float g=smoothstep(.40,.62,t.r); fuge=1.-g; f0*=mix(1.,.10,g); alb=vec3(.03)*g; rau=mix(rau,.6,g); metall=1.-g;
+          nL=normalize(nL+(et3*(t.g-.5)+er3*(t.b-.5))*glocke((t.r-.42)*9.)*.9);
+        }
+        f0*=1.-.85*smoothstep(.3625,.3655,r);                        // Fuge zum Gummi
+      }
+    }
+    /* Eigenschatten: durch das Relief zum Hauptlicht laufen */
+    if(stirn>.2&&uProben>0){
+      vec3 l=transpose(uM)*Lk; l.z*=s;
+      if(l.z>.02){ float h0=hoehe(q,s,lod)+.0012, zu=0.; vec2 rk=l.xy/l.z;
+        for(int i=0;i<uProben;i++){ float f=(float(i)+korn)/float(uProben); float dh=.062*f*f+.0015;
+          float h=hoehe(q+rk*dh,s,lod+f*1.5); zu=max(zu,clamp((h-h0-dh)/(dh*.42+.0012),0.,1.)); }
+        selbst=1.-zu*.92*stirn; } else selbst=mix(1.,.1,stirn);
+    }
+  }else{
+    /* Stange und Verschluss */
+    metall=1.; f0=vec3(.74,.745,.75); alb=vec3(0); rau=uArt==1?.09:.17;
+    float r=length(vL.xy);
+    if(uArt==1){
+      float ring=texture(uKorn,vec2(vL.z*3.1,.4)).b-.5; nL=normalize(nL+vec3(0,0,ring*.02));
+      if(r<.075&&abs(nL.z)<.5){ float w=atan(vL.y,vL.x)*13.; vec2 g=vec2(w+vL.z*62.,w-vL.z*62.); vec2 fw=fwidth(g);
+        float an=smoothstep(1.4,.5,max(fw.x,fw.y)); nL=normalize(nL+an*.35*(cos(g.x)*vec3(-vL.y,vL.x,.06)/r+cos(g.y)*vec3(-vL.y,vL.x,-.06)/r)); rau=.34; f0*=.8; }
+    }
+    if(uArt==3){ metall=0.; f0=vec3(.04); alb=uFarbe; rau=.42; }
+  }
+  vec3 N=normalize(uM*nL); float nv=dot(N,V); if(nv<.02){N=normalize(N+V*(.02-nv));nv=.02;}
+  vec3 R=reflect(-V,N);
+  /* Schatten der anderen Körper und des Bodens */
+  float kern=selbst, aoW=1.;
+  for(int i=0;i<uZn;i++){ if(i==uSelbst) continue; kern*=1.-deckt(vP+N*.004,Lk,i,.22); if(uZr[i].y<uZr[i].x*.6) aoW*=1.-.85*deckt(vP+N*.002,N,i,.95); }
+  float ueber=vP.y-uBoden; aoW*=1.-.55*clamp(-N.y,0.,1.)*exp(-max(ueber,0.)/(uR*.28));
+  ao*=aoW;
+  /* diffus */
+  vec3 aus3=vec3(0);
+  vec3 irr=raum(N,1.)*.60;
+  float E0=flaechenlicht(strom(vP,0),N)*uLi[0]*kern, E1=flaechenlicht(strom(vP,1),N)*uLi[1], E2=flaechenlicht(strom(vP,2),N)*uLi[2]+flaechenlicht(strom(vP,3),N)*uLi[3];
+  vec3 aob=max(vec3(ao),((ao*(2.0404*alb-.3324)+(-4.7951*alb+.6417))*ao+(2.7552*alb+.6903))*ao);   // Mehrfachstreuung: Fugen bleiben farbig
+  aus3+=alb*(1.-metall)*(E0+(E1+E2)*mix(1.,ao,.6)+irr*aob);
+  /* Spiegelung */
+  vec2 AB=brdf(rau,nv); vec3 sp=f0*AB.x+AB.y*(metall>.5?1.:mix(1.,.6,rau));
+  float so=clamp(pow(nv+ao,exp2(-16.*rau-1.))-1.+ao,0.,1.);
+  vec3 L=vec3(0);
+  if(rille>.5){
+    vec3 T=normalize(uM*tR); float g=0.;
+    for(int i=-3;i<=3;i++){ float x=(float(i)+(korn-.5)*.6)*.095, w=exp(-x*x*16.); vec3 n=normalize(N+T*x), r=reflect(-V,n);
+      L+=w*(raum(r,.12)+uLi[0]*wanne(vP,r,0,.09)*kern+uLi[1]*wanne(vP,r,1,.09)+uLi[2]*wanne(vP,r,2,.09)+uLi[3]*.3*wanne(vP,r,3,.09)); g+=w; }
+    L/=g;
+  }else{
+    float a=rau*rau;
+    L=raum(R,rau);
+    if(bohrung>0.) L=mix(L,mix(uRaum*.55,uRaum2*1.15,smoothstep(.25,-.75,R.z))*(.55+.45*smoothstep(-.9,.6,R.y+R.x*.5)),bohrung);
+    for(int i=0;i<4;i++){ float w=.78*wanne(vP,R,i,a*1.15)+.22*wanne(vP,R,i,a*3.2+.02); L+=uLi[i]*w*(i==0?mix(kern,1.,.12):1.); }
+  }
+  aus3+=L*sp*so*fuge;
+  vec3 c=srgb(neutral(aus3*1.0)); c+=(korn-.5)/255.;
+  aus=vec4(c,1.);
+}`;
+/* Alles, was nicht Scheibe ist: der Schatten auf Hohlkehle, Wand und Boden — reines Alpha über dem DOM. */
+const V_GRUND=`void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,.99999,1.);}`;
+const F_GRUND=`out vec4 aus; uniform vec3 uSweep; uniform vec3 uTon; uniform float uKraft; uniform vec2 uAuge;  // Boden, Wand, Kehle; Augenhöhe
+void main(){
+  if(draussen()) discard;
+  vec3 d=normalize(vec3((gl_FragCoord.xy/uFlaeche*2.-1.)/uF,-1.)), o=vec3(0,0,uD); float yb=uSweep.x,zw=uSweep.y,ro=uSweep.z;
+  o.y+=(o.z-uAuge.y)*uAuge.x; d.y+=d.z*uAuge.x;                          // Boden zur Kamera hin geneigt: sonst läge er bei hohen Objekten auf Kante
+  vec3 p,n; float tb=d.y<-1e-4?(yb-o.y)/d.y:1e5, tw=(zw-o.z)/d.z; vec3 pb=o+d*tb,pw=o+d*tw;
+  if(tb<tw&&pb.z>zw+ro){p=pb;n=vec3(0,1,0);} else if(pw.y>yb+ro){p=pw;n=vec3(0,0,1);}
+  else{ vec2 c=vec2(yb+ro,zw+ro), a=d.yz, b=o.yz-c; float A=dot(a,a),B=dot(a,b),C=dot(b,b)-ro*ro; p=o+d*((-B+sqrt(max(B*B-A*C,0.)))/A); n=normalize(vec3(0,c-p.yz)); }
+  vec3 L=normalize(uLc[0]-p); float hell=1., um=1.;
+  for(int i=0;i<uZn;i++){ hell*=1.-deckt(p,L,i,.27); um*=1.-.85*deckt(p,n,i,.9); }
+  float a=1.-mix(1.,hell,.52*uKraft)*mix(1.,um,.80*uKraft);
+  a+=(koernung(gl_FragCoord.xy)-.5)/255.*step(.002,a);
+  aus=vec4(uTon*a,a);
+}`;
+const V_VOR=`void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`;
+/* Einmal beim Start: aus dem Abstandsfeld werden Abstand, Richtung und Weichzeichnung. */
+const F_VOR=`#version 300 es
+precision highp float; uniform sampler2D uQ; out vec4 aus;
+float q(ivec2 p){ivec2 g=textureSize(uQ,0);return texelFetch(uQ,ivec2((p.x+g.x)%g.x,clamp(p.y,0,g.y-1)),0).r;}
+void main(){ivec2 p=ivec2(gl_FragCoord.xy);
+  float m=q(p)*.25+(q(p+ivec2(1,0))+q(p-ivec2(1,0))+q(p+ivec2(0,1))+q(p-ivec2(0,1)))*.125+(q(p+ivec2(1,1))+q(p-ivec2(1,1))+q(p+ivec2(1,-1))+q(p-ivec2(1,-1)))*.0625;
+  vec2 g=vec2(q(p+ivec2(2,0))-q(p-ivec2(2,0))+.5*(q(p+ivec2(2,2))-q(p+ivec2(-2,2))+q(p+ivec2(2,-2))-q(p-ivec2(2,2))),
+             -(q(p+ivec2(0,2))-q(p-ivec2(0,2))+.5*(q(p+ivec2(2,2))-q(p+ivec2(2,-2))+q(p+ivec2(-2,2))-q(p-ivec2(2,2)))));
+  float l=length(g); g=l>.02?g/l*smoothstep(.02,.10,l):vec2(0);
+  float w=0.,s=0.; for(int y=-4;y<=4;y++)for(int x=-4;x<=4;x++){float k=exp(-float(x*x+y*y)*.09);w+=k*step(.5,q(p+ivec2(x,y)*6));s+=k;}
+  aus=vec4(m,g*.5+.5,w/s);}`;
+
+function programm(v,f){
+  const p=gl.createProgram();
+  for(const [t,q] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const s=gl.createShader(t);gl.shaderSource(s,q);gl.compileShader(s);gl.attachShader(p,s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)&&!gl.isContextLost()) throw Error(gl.getShaderInfoLog(s))}
+  gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)||'link');
+  const u={}; for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name.replace('[0]','');u[a]=gl.getUniformLocation(p,a)}
+  return {p,u};
+}
+let pK,pG,pV;
+try{pK=programm(KOPF+V_KOERPER,KOPF_F+F_KOERPER);pG=programm(KOPF+V_GRUND,KOPF_F+F_GRUND);pV=programm('#version 300 es\n'+V_VOR,F_VOR)}
+catch(e){console.warn('Shader:',e.message);return still()}
+
+/* ── Drehkörper ─────────────────────────────────────────────────────────────
+   Ein Profil aus Ecken [r, z, Rundung] wird zu Punkten mit echten Normalen und
+   einer im Profil gerechneten Verschattung (Horizontwinkel links und rechts).  */
+function runde(ecken){
+  const aus=[], n=5, L=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+  for(let i=0;i<ecken.length;i++){
+    const p=ecken[i], v=ecken[i-1], w=ecken[i+1];
+    if(!v||!w){const a=v||p,b=w||p,l=L(a,b);aus.push([p[0],p[1],-(b[1]-a[1])/l,(b[0]-a[0])/l]);continue}
+    const l1=L(v,p),l2=L(p,w),a=[(p[0]-v[0])/l1,(p[1]-v[1])/l1],b=[(w[0]-p[0])/l2,(w[1]-p[1])/l2];
+    const phi=Math.atan2(a[0]*b[1]-a[1]*b[0],a[0]*b[0]+a[1]*b[1]), tan=Math.tan(Math.abs(phi)/2);
+    const s=Math.min(Math.max(p[2]||0,.0012)*tan,l1*.48,l2*.48), f=s/Math.max(tan,1e-5), z=Math.sign(phi), n1=[-a[1],a[0]];
+    const c=[p[0]-a[0]*s+n1[0]*f*z,p[1]-a[1]*s+n1[1]*f*z];
+    for(let k=0;k<=n;k++){const w=phi*k/n,co=Math.cos(w),si=Math.sin(w),m=[n1[0]*co-n1[1]*si,n1[0]*si+n1[1]*co];aus.push([c[0]-m[0]*f*z,c[1]-m[1]*f*z,m[0],m[1]])}
+  }
+  const fein=[aus[0]];                                             // lange Flächen teilen, damit die Verschattung verlaufen kann
+  for(let i=1;i<aus.length;i++){const a=aus[i-1],b=aus[i],l=L(a,b),t=l>3?1:Math.min(12,Math.ceil(l/.035));for(let k=1;k<=t;k++)fein.push(a.map((x,j)=>x+(b[j]-x)*k/t))}
+  return fein.map((p,i)=>{let re=0,li=0;
+    fein.forEach((q,j)=>{if(i===j)return;const dr=q[0]-p[0],dz=q[1]-p[1],l=Math.hypot(dr,dz);if(l<.0015||l>.3)return;
+      const h=(dr*p[2]+dz*p[3])/l, t=dr*p[3]-dz*p[2]; if(h>0){if(t>0)re=Math.max(re,h);else li=Math.max(li,h)}});
+    return [...p,1-.5*(re*re+li*li)]});
+}
+function drehkoerper(profil,teile,seiten){
+  const p=[],n=[],ix=[], m=profil.length;
+  for(const s of seiten) for(let i=0;i<=teile;i++){const w=i/teile*2*Math.PI,c=Math.cos(w),d=Math.sin(w);for(const q of profil){p.push(c,d,q[0],q[1]);n.push(q[2],q[3],s,q[4])}}
+  seiten.forEach((s,k)=>{const o=k*(teile+1)*m;for(let i=0;i<teile;i++)for(let j=0;j<m-1;j++){const a=o+i*m+j,b=a+m;ix.push(...(s<0?[a,b,a+1,b,b+1,a+1]:[a,a+1,b,b,a+1,b+1]))}});
+  const va=gl.createVertexArray(); gl.bindVertexArray(va);
+  [p,n].forEach((d,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,0,0)});
+  const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);gl.bindVertexArray(null);
+  return {va,n:ix.length};
+}
+const LOCH=.112;
+const profilScheibe=runde([[LOCH,-9],[LOCH,-.004,.006],[.150,-.004,.004],[.1545,-.018,.004],[.3640,-.018,.003],[.3650,-.052,.001],[.3745,-.052,.001],[.3765,.000,.012],
+  [.445,.000,.026],[.484,-.045,.030],[.866,-.045,.026],[.900,.000,.024],[1,.000,.042],[1,-9]]);
+const M={
+  scheibe:drehkoerper(profilScheibe,telefon?144:208,[1,-1]),
+  stange:drehkoerper(runde([[.0005,1.797],[.046,1.795,.004],[.052,1.785,.006],[.090,1.785,.002],[.090,1.80,.002],[.1085,1.80,.010],[.1085,0,.002],[.158,0,.014],[.158,-.15,.014],[.0622,-.15],[.0622,-14]]),72,[0]),
+  verschluss:drehkoerper(runde([[.1095,.24],[.150,.262,.012],[.196,.262,.016],[.196,.21,.006],[.178,.20,.008],[.178,.066,.010],[.215,.055,.012],[.215,0,.012],[.1095,0]]),96,[0]),
+  hebel:drehkoerper(runde([[.0005,.36],[.034,.36,.030],[.034,.30,.03],[.022,.24,.05],[.022,.10,.05],[.030,0,.012],[.0005,0]]),32,[0]),
+};
+
+/* ── Texturen ───────────────────────────────────────────────────────────── */
+function textur(einheit,b,h,intern,format,typ,daten,opt={}){
+  const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+einheit);gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,intern,b,h,0,format,typ,daten);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,opt.wiederhole?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,opt.wiederhole===2?gl.REPEAT:gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,opt.stufen?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  const an=opt.stufen&&gl.getExtension('EXT_texture_filter_anisotropic'); if(an) gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,telefon?4:8);
+  return t;
+}
+function narbung(){ // kachelbar: rg = Neigung, b = Höhe fein, a = Wolken
+  const N=256,w=(x)=>(x+N)%N,z=(()=>{let s=77;return()=>(s=(s*16807)%2147483647)/2147483647})();
+  const wisch=(q,r)=>{let a=q;for(let d=0;d<2;d++){const b=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0;for(let k=-r;k<=r;k++)s+=a[d?w(y+k)*N+x:y*N+w(x+k)];b[y*N+x]=s/(2*r+1)}a=b}return a};
+  const norm=a=>{let m=0,v=0;for(const x of a)m+=x;m/=a.length;for(const x of a)v+=(x-m)**2;v=Math.sqrt(v/a.length);return a.map(x=>(x-m)/v)};
+  const weiss=()=>Float32Array.from({length:N*N},z);
+  const f=norm(wisch(wisch(weiss(),1),1)), g=norm(wisch(wisch(weiss(),4),3)), c=norm(wisch(wisch(wisch(weiss(),14),12),9));
+  const h=f.map((x,i)=>x*1+g[i]*.32), d=new Uint8Array(N*N*4), b=x=>klemm(Math.round(x*255),0,255);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;d[i*4]=b(.5+(h[y*N+w(x-1)]-h[y*N+w(x+1)])*.16);d[i*4+1]=b(.5+(h[w(y-1)*N+x]-h[w(y+1)*N+x])*.16);d[i*4+2]=b(.5+h[i]*.17);d[i*4+3]=b(.5+c[i]*.17)}
+  textur(1,N,N,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,d,{wiederhole:2,stufen:1});gl.generateMipmap(gl.TEXTURE_2D);
+}
+narbung();
+{ // Drehprofil als Höhentabelle für den Eigenschatten
+  const n=1024,d=new Float32Array(n);let j=0;const pr=profilScheibe.filter(p=>p[1]>-1);
+  for(let i=0;i<n;i++){const r=.1+.92*(i+.5)/n;if(r<=pr[0][0]||r>=1){d[i]=-.05;continue}while(j<pr.length-2&&pr[j+1][0]<r)j++;const a=pr[j],b=pr[j+1];d[i]=misch(a[1],b[1],klemm((r-a[0])/Math.max(b[0]-a[0],1e-5)))}
+  textur(2,n,1,gl.R16F,gl.RED,gl.FLOAT,d);
+}
+function ringTextur(bild){
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+  gl.activeTexture(gl.TEXTURE3);const q=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,q);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,bild);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  const b=bild.width,h=bild.height, t=textur(0,b,h,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,null,{wiederhole:1,stufen:1});
+  const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  gl.viewport(0,0,b,h);gl.disable(gl.DEPTH_TEST);gl.useProgram(pV.p);gl.uniform1i(pV.u.uQ,3);gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteTexture(q);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);
+}
+
+/* ── Masse des Fensters und der Räume ───────────────────────────────────── */
+const lin=h=>[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});
+const FARBE={schwarz:lin('#1b1c1f'),blau:lin('#3971b7')}, LACK={schwarz:[...lin('#f3f1ec'),1],blau:[...lin('#ffffff'),1]};
+const RAUM=['#f1efe9','#3971b7','#5d626c','#f1efe9','#3971b7'].map(lin);
+const TON=['#1d1a15','#06182f','#000000','#1d1a15','#06182f'].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));   // Schatten bleiben farbig: Streulicht aus dem Raum
+const DICKE={schwarz:.27,blau:.17}, SEIDE=[1,1.5,2.6,1.2,2.1];
+const raeume=$$('.raum'), blaetter=$$('.blatt'), reihe=$('#reihe'), sockel=$('#sockel'), mess=el('div'); mess.style.cssText='position:absolute;visibility:hidden;width:1px;left:0;top:0';
+document.body.append(mess);
+let vw,sv,lv,hoch,zonen=[],anker=null,gelbLage,weissLage,gruenLage,spur={boden:.5,r:.13,x:[]},spurX=null,spurV=0,auf=[0,0,0,0,0,0],preisDa=false,zug=0,R=[],guete=1,dpr=1,rotBahn;
+const festeGuete=+new URLSearchParams(location.search).get('guete')||0;
+function messen(){
+  mess.style.height='100svh';sv=mess.offsetHeight;mess.style.height='100lvh';lv=mess.offsetHeight;vw=H.clientWidth;hoch=vw<700||vw/sv<.8;
+  const gk=$('#h-coach').getBoundingClientRect(), gb=blaetter[3].getBoundingClientRect(); $('#vorn').style.setProperty('--kopf-h',(gk.bottom-gb.top+sv*.012).toFixed(0)+'px');
+  { const k=(gk.bottom-gb.top)/sv+.012, r=hoch?Math.min(vw/sv*.62,(1-k)*.58):.395; gruenLage={r,y:Math.max(hoch?0:.70,k+r)}; }   // die Scheibe beginnt unter der Überschrift
+  let T=0; R=raeume.map((r,i)=>{const c=getComputedStyle(r),z=n=>(parseFloat(c.getPropertyValue(n))||0)/100*sv,h=blaetter[i].offsetHeight,o={T,vor:z('--vor'),stand:z('--stand'),nach:z('--nach'),h};
+    r.style.setProperty('--h',h+'px');T+=o.vor+o.stand+h-lv;return o});
+  /* Ruhelagen: in diesen Strecken stehen beide Räume fest, die Szene darf also für sich zu Ende laufen */
+  zonen=[1,2,3,4].map(i=>{const{T,vor,stand}=R[i],v=T+vor,e=v+stand;return{i,a:T,e,rast:i===3?[[T,T],[v+.6*stand,e]]:[[T,T],[v,e]]}});
+  anker=null;
+  /* Woche: die Oberkante des Plans ist der Boden, auf dem die Scheibe steht */
+  { const b1=blaetter[1].getBoundingClientRect(), sp=$('#spur').getBoundingClientRect(), h=sp.height/sv;
+    const ziele=hoch?$$('#tabs button'):$$('.tag'); spur={boden:(sp.bottom-b1.top)/sv,r:h*.455,x:ziele.map((z,i)=>{const q=z.getBoundingClientRect(),r=sp.height*.455+6;return hoch?misch(r,vw-r,i/6):q.left+q.width/2})}; }
+  { const pb=blaetter[2].getBoundingClientRect(), oben=(($(hoch?'.rechnung':'.satz').getBoundingClientRect().bottom)-pb.top)/sv, unten=($('.mehr').getBoundingClientRect().bottom-$('.mehr details').getBoundingClientRect().height-pb.top)/sv;
+    gelbLage=hoch?{y:(oben+unten)/2+.01,r:klemm((unten-oben)*.40,.09,Math.min(.2,vw/sv*.36))}:{y:.655,r:.265}; }
+  const wh=$('#h-probe').getBoundingClientRect(), wf=$('.probe .fuss').getBoundingClientRect(), wb=blaetter[4].getBoundingClientRect(), frei=(wf.top-wh.bottom)/sv;
+  weissLage=hoch?{y:(wh.bottom+wf.top)/2/sv-wb.top/sv-frei*.02,r:klemm(frei*.42,.09,Math.min(.17,vw/sv*.36))}:{y:.625,r:.275};
+  dpr=Math.min(devicePixelRatio||1,hoch?1.5:1.75);
+  bahnRot(); groesse();
+}
+function groesse(){
+  const f=dpr*(festeGuete||guete),b=Math.round(vw*f),h=Math.round(lv*f);
+  if(lw.width!==b||lw.height!==h){lw.width=b;lw.height=h}
+}
+/* Bildschirmort → Welt: Punkt (x px, y in svh), Halbmesser r wie gesehen, in der Tiefe z */
+const ort=(x,y,r=1,z=0)=>{const k=(D-z)/D;return{x:(x-vw/2)/sv*k,y:(lv/2/sv-y)*k,z,R:r*k}};
+const schirm=o=>{const k=D/(D-o.z);return{x:o.x*k*sv+vw/2,y:lv/2-o.y*k*sv,r:o.R*k*sv}};
+
+/* Glatte Bahn durch Stützstellen [t, …Werte] (Catmull-Rom) */
+function bahn(k,t){
+  let i=0;while(i<k.length-2&&t>k[i+1][0])i++;
+  const a=k[Math.max(i-1,0)],b=k[i],c=k[i+1],d=k[Math.min(i+2,k.length-1)],h=c[0]-b[0],u=klemm((t-b[0])/h);
+  return b.slice(1).map((_,j)=>{j++;const m1=i?(c[j]-a[j])/(c[0]-a[0])*h:c[j]-b[j],m2=i<k.length-2?(d[j]-b[j])/(d[0]-b[0])*h:c[j]-b[j],u2=u*u,u3=u2*u;
+    return(2*u3-3*u2+1)*b[j]+(u3-2*u2+u)*m1+(3*u2-2*u3)*c[j]+(u3-u2)*m2});
+}
+/* Die Bahn der roten Scheibe. Sie wird abgetastet, und aus dem zurückgelegten Weg
+   folgt die Drehung: Weg = Winkel × Halbmesser, sonst glaubt man ihr das Gewicht nicht. */
+function bahnRot(){
+  const n=120,p=[]; let o;
+  if(!hoch){
+    const r=.45,psi=.30,a=ort(vw-Math.max(.37*sv,vw*.235),.505,r);
+    const weg=s=>({x:a.x-Math.cos(psi)*s,y:a.y,z:Math.sin(psi)*s*.9,R:r,gier:psi});
+    let s=1;while(s<9){o=schirm(weg(s));if(o.x+o.r*1.06<-.12*sv)break;s+=.05}
+    for(let i=0;i<=n;i++)p.push(weg(s*i/n));
+  }else{
+    const w=vw/sv, k=[[0,w*.5,1.02,Math.min(.44,w*.92)],[.30,w*.5+.34,.74,.66],[1,-1.02,.58,.90]];
+    for(let i=0;i<=n;i++){const[x,y,r]=bahn(k,i/n);o=ort(x*sv,y,r,0);
+      /* fester Körper, wandernde Kamera: näher statt grösser */
+      const R0=.44,z=D-D*R0/r;p.push({...ort(x*sv,y,1,z),R:R0,gier:.2})}
+  }
+  let w=0;p.forEach((q,i)=>{if(i){const v=p[i-1];w-=((q.x-v.x)*Math.cos(q.gier)-(q.z-v.z)*Math.sin(q.gier))/q.R}q.roll=w});
+  rotBahn=p;
+}
+const aufBahn=(p,t)=>{const x=klemm(t)*(p.length-1),i=Math.min(Math.floor(x),p.length-2),f=x-i,a=p[i],b=p[i+1],o={};for(const k in a)o[k]=misch(a[k],b[k],f);return o};
+
+/* ── Regie: Scrollstand → was steht wo ──────────────────────────────────── */
+const ANFANG=.98;                                                // so steht TROJAN oben
+const neig={x:0,y:0,vx:0,vy:0,zx:0,zy:0}, dreh={w:0,v:0};
+let auftritt=0;                                                   // Weg, den die rote Scheibe beim Öffnen noch vor sich hat
+const achse=g=>({x:Math.sin(g),z:Math.cos(g)});
+const scheibe=(farbe,o,zusatz={})=>({m:M.scheibe,art:0,farbe:FARBE[farbe],lack:LACK[farbe],T:DICKE[farbe],nabe:0,gier:0,nick:0,roll:0,...o,...zusatz});
+const buehneLeer=i=>({raum:i,boden:-3,wand:-.6,kehle:.3,o:[],kraft:1,fenster:null});
+let fass=null;                                                    // Scheibe, die der Zeiger anfassen kann
+
+function regie(S){
+  const p=[0,...R.slice(1).map(r=>r.vor?klemm((S-r.T)/r.vor):0)], halt=R.map(r=>r.stand?klemm((S-r.T-r.vor)/r.stand):0), lauf=R.map(r=>(S-r.T-r.vor-r.stand)/sv);
+  const w=vw/sv, B=[], nx=neig.x, ny=neig.y; let schnitt=null, raum=0; fass=null;
+
+  /* Rot → Blau: die Scheibe rollt durchs Bild, hinter ihr ist der Raum blau. Die Trennlinie
+     läuft immer durch ihre Mitte, also verdeckt von ihr selbst.                             */
+  if(p[1]<1){
+    const t=p[1], e=misch(t,t*t*(1.6-.6*t),.62), o=aufBahn(rotBahn,e), s0=schirm(o);
+    const g=o.gier; o.x+=Math.cos(g)*auftritt; o.z-=Math.sin(g)*auftritt*.62; o.roll-=auftritt/o.R;
+    const f=1-weich(0,.12,t), rot=scheibe('schwarz',o,{gier:g+nx*.10*f,nick:ny*.07*f,roll:o.roll+dreh.w*f+ANFANG,schatten:1-weich(.84,.99,t)});
+    const s=schirm(o), x=t>0?s.x:1e5; raum=s.x<vw*.42&&t>0?1:0;
+    const a={...buehneLeer(0),boden:o.y-o.R,wand:-.24,kehle:.16,kraft:.62,o:[rot]}; B.push(a); fass=f>.5?{o:rot,s}:null;
+    if(x<vw){ a.fenster=[4,x,0,0]; const b=blauRuhe(t,lauf); b.fenster=[3,x,0,0]; b.gast=[rot]; b.teil=a.teil=[(x-vw/2)/sv,0,1]; b.raum2=1;a.raum2=1;b.raum1=0;a.raum1=0; B.push(b); schnitt=[1,'x',x]; }
+    else if(t>0) schnitt=[1,'zu'];
+  }
+  /* Blau: die Woche läuft an der Scheibe vorbei und dreht sie mit, wie ein Riemen das Rad. */
+  else if(p[2]<=0){ raum=1; const b=blauRuhe(1,lauf); B.push(b); if(b.o[0]) fass={o:b.o[0],s:schirm(b.o[0])}; }
+  /* Blau → Gelb: aufgesteckt. Die Kamera ist die Stange und geht durch die Bohrung. */
+  else if(p[2]<1){
+    const t=p[2], b=blauRuhe(1,lauf), ruhe=b.o[0]||scheibe('schwarz',ort(vw+.9*sv,.62,.40,-.3),{gier:-.5}), o={...ruhe};
+    const a=weich(0,.36,t), dR=D-(ruhe.z+ruhe.T*ruhe.R/2), u=klemm((t-.16)/.84);
+    const d=(dR+.05)*Math.exp(-4.5*u*u*(1.55-.55*u))-.05;            // Abstand Auge → Stirnfläche
+    o.z=D-d-o.T*o.R/2; const k=1-a, m=Math.pow(klemm(d/dR),.35);
+    o.x=ruhe.x*k; o.y=ruhe.y*k; o.gier=ruhe.gier*k; o.nick=ruhe.nick*k; o.roll=ruhe.roll-a*.9-t*.5;
+    b.o=[o]; b.boden=misch(b.boden,-3,a); b.kraft=1-weich(.1,.4,t);
+    const lr=LOCH*o.R*D/Math.max(d,1e-3)*sv, s=schirm(o), auf=weich(.10,.24,t);
+    const r=d<.02?1e5:lr*auf*1.03; raum=r>vw*.35?2:1;
+    schnitt=[2,'o',s.x,s.y,r];
+    b.raum1=1;b.raum2=2;
+    if(auf>0){ const g=gelbSzene(0); g.fenster=[1,s.x,s.y,r]; b.fenster=[2,s.x,s.y,r]; b.nurGrund=1; B.push(b,g); } else B.push(b);
+  }
+  /* Gelb: drei Einheiten, drei Scheiben auf der Stange. */
+  else if(p[3]<=0){ raum=2; const g=gelbSzene(lauf[2]); B.push(g); const l=g.o[g.o.length-1]; if(l.art===0) fass={o:l,s:schirm(l)}; }
+  /* Gelb → Grün: fallen gelassen. Beim Aufschlag deckt die Scheibe alles, dahinter ist der Raum grün. */
+  else if(p[3]<1){
+    const t=p[3], r=Math.max(1.18,Math.hypot(w,1)*.5*1.24), z=.45, auf=.40, ziel=gruenRuhe(0);
+    const sprung=(a,b,h)=>{const u=klemm((t-a)/(b-a));return 4*h*u*(1-u)};
+    let y=t<auf?misch(-r-.35,.52,(t/auf)**2):.52-sprung(auf,.60,.13)-sprung(.60,.70,.035);
+    const zur=weich(.68,1,t), o=ort(vw/2,y,r,z), e=ziel.o[0];
+    const g=scheibe('blau',{x:misch(o.x,e.x,zur),y:misch(o.y,e.y,zur),z:misch(z,e.z,zur),R:1},{gier:misch(0,e.gier,zur),nick:misch(0,e.nick,zur),roll:-.35+(t<auf?(auf-t)*.5:0)+zur*.35+e.roll});
+    g.R=Math.exp(misch(Math.log(o.R),Math.log(e.R),zur));
+    if(t<auf){ const b=gelbSzene(lauf[2]); g.schatten=weich(0,.24,t); g.boden=-3; b.drueber=[g]; b.vorn=[g]; B.push(b,{...buehneLeer(2),wand:-1,kraft:.62,gast:[g]});   /* eigener Schattenwurf: er zieht auf, bevor sie da ist */ raum=2; schnitt=[3,'zu']; }
+    else{ B.push({...ziel,o:[g],kraft:zur}); raum=3; }
+  }
+  else if(p[4]<=0){ raum=3; const g=gruenRuhe(halt[3]); B.push(g); fass={o:g.o[0],s:schirm(g.o[0])}; }
+  /* Grün → Weiss: nach vorn, wenden, auf die Stange zu den drei anderen. Verschluss, Klick. */
+  else{
+    const t=p[4], an=.34, z=weissSzene(t,lauf[4]);
+    if(t<an){ const g=gruenRuhe(1), e=g.o[0], u=weich(0,.92,t/an), r=Math.max(1.16,Math.hypot(w,1)*.5*1.22), v=ort(vw/2,.5,r,.5);
+      const o=scheibe('blau',{x:misch(e.x,v.x,u),y:misch(e.y,v.y,u),z:misch(e.z,v.z,u)},{gier:misch(e.gier,0,u),nick:e.nick*(1-u),roll:e.roll-u*.5});
+      o.R=Math.exp(misch(Math.log(e.R),Math.log(v.R),u)); g.o=[o]; g.kraft=1-u; B.push(g); raum=3; schnitt=[4,'zu']; }
+    else{ raum=4; B.push(z); if(t>=1) fass={o:z.o.find(o=>o.art===0),s:schirm(z.o.find(o=>o.art===0))}; }
+  }
+  return {B,schnitt,raum,p,licht:1-2*weich(.25,.95,p[1]),stange:p[4]>0?weich(.40,.90,p[4]):p[2]>0?weich(.30,.70,p[2])*(1-weich(.30,.50,p[3])):0};
+}
+/* Die Scheibe steht auf dem gewählten Tag. Wählt man einen anderen, rollt sie hin: Weg = Winkel × Halbmesser. */
+function blauRuhe(t,lauf){
+  const b=buehneLeer(1), l=Math.max(lauf[1],0), k=1-(1-klemm((t-.42)/.58))**2.6;
+  if(spur.boden-l<-.15||spurX===null) return b;
+  const o=ort(spurX,spur.boden-spur.r-l,spur.r,0), her=(1-k)*(vw/sv*.75+.4); o.x+=her;
+  b.o=[scheibe('schwarz',o,{gier:-.26+neig.x*.10,nick:neig.y*.05,roll:ANFANG-(spurX-spur.x[0])/sv/spur.r-her/spur.r+dreh.w,T:.24})];
+  b.boden=o.y-o.R; b.wand=o.z-.34; b.kehle=.16; b.kraft=.50; return b;
+}
+/* Liegende Stange mit aufgeschobenen Scheiben; s zählt entlang der Hülse vom Anschlag nach aussen */
+function stange(b,o,gier,teile){
+  const a=achse(gier), an=(s)=>({x:o.x+a.x*s*o.R,y:o.y,z:o.z+a.z*s*o.R,R:o.R});
+  b.o.push({m:M.stange,art:1,farbe:[0,0,0],T:0,nabe:0,gier,nick:0,roll:0,...an(0)});
+  let s=0,sitzt=0; for(const [f,weg,roll] of teile){ const T=DICKE[f]; if(weg!==null) b.o.push(scheibe(f,an(s+T/2+weg),{gier,roll,imStapel:weg<.12})); s+=T+.012; if(weg!==null&&weg<.12)sitzt=s+weg; }
+  if(sitzt) b.last=[scheibe('blau',an(sitzt/2),{gier,T:sitzt})];      // ein gemeinsamer Schatten für alles, was ansteht
+  return {an,s};
+}
+const gleiten=(a,b,t)=>1-(1-klemm((t-a)/(b-a)))**2.6;              // anschieben, auslaufen, anstehen
+const gleitweg=u=>(1-(1-(1-klemm(u))**2.6))*7;                       // anschieben, auslaufen, anstehen
+function gelbSzene(l){
+  l=Math.max(l,0);                                                 // solange der Raum steht, steht auch die Stange
+  const b=buehneLeer(2), gier=hoch?-.72:-.88, o=ort(vw*(hoch?.62:.80),gelbLage.y-l,gelbLage.r,-.1);
+  stange(b,o,gier,auf.map((u,i)=>['blau',u>.001?gleitweg(u):null,ANFANG+[.35,0,-.3,.5,.15,0][i]+(i===stufe-1?dreh.w:0)]));
+  b.boden=o.y-o.R; b.wand=-1.5; b.kehle=.6; if(l>1.2) b.o=[]; return b;
+}
+function gruenRuhe(h){
+  const b=buehneLeer(3), o=ort(vw*.5,gruenLage.y,gruenLage.r,-.35);
+  b.o=[scheibe('blau',o,{gier:neig.x*.13-.10,nick:neig.y*.09-.15,roll:ANFANG+dreh.w})];
+  b.boden=o.y-o.R; b.wand=-.75; b.kehle=.3; return b;
+}
+function weissSzene(t,l){
+  l=Math.max(l,0); const b=buehneLeer(4), gier=hoch?-.98:-1.02, o=ort(vw*(hoch?.64:.80),weissLage.y-l,weissLage.r,-.1);
+  const g=weich(.34,.80,t), zu=gleiten(.80,.93,t), klick=klemm((t-.93)/.045), stoss=Math.sin(klemm((t-.93)/.07)*Math.PI)*.006;
+  o.x+=stoss*.6;
+  const r=stange(b,o,gier,[['blau',null]]);
+  const platz=r.s-DICKE.blau/2-.012, e=r.an(platz);
+  if(g<1){ const w=Math.hypot(vw/sv,1)*.5*1.22, v=ort(vw/2,.5,Math.max(1.16,w),.5), d=1-(1-weich(0,.78,g))**1.5, vor=r.an(platz+1.15*(1-weich(.45,1,g))+(1-d)*2);
+    const s=scheibe('blau',{x:misch(v.x,vor.x,d),y:misch(v.y,vor.y,d),z:misch(v.z,vor.z,d)},{gier:gier*weich(0,.7,g),roll:ANFANG-1.4+g*1.4}); s.R=Math.exp(misch(Math.log(v.R),Math.log(o.R),d)); b.o.push(s); }
+  else b.o.push(scheibe('blau',e,{gier,roll:ANFANG+dreh.w}));
+  if(t>.79){
+    const weg=(1-zu)*3.4, c=r.an(r.s+weg+.006); b.o.push({m:M.verschluss,art:2,farbe:[0,0,0],T:0,nabe:0,gier,nick:0,roll:0,...c});
+    const h=r.an(r.s+weg+.13), w=klick<1?misch(1.35,0,klick*klick):0;   // Hebel: steht ab, schnappt an
+    const a=achse(gier); b.o.push({m:M.hebel,art:2,farbe:[0,0,0],T:0,nabe:0,roll:0,x:h.x,y:h.y+.178*o.R,z:h.z,R:o.R,gier:gier,nick:-Math.PI/2+(Math.PI/2)*(1-w/1.35)*.98});
+  }
+  b.boden=o.y-o.R; b.wand=-1.7; b.kehle=.7; if(l>1.15) b.o=[]; return b;
+}
+
+/* ── Zeichnen ───────────────────────────────────────────────────────────── */
+/* Lichtwannen: Hauptlicht oben rechts vorn, Streiflicht links, Oberlicht, dazu ein hoher
+   Streifen rechts — unter dem laufen die Buchstaben durch, wenn die Scheibe rollt */
+let LICHT=[], lichtSeite=9, lichtStange=9;
+function leuchten(l,s=0){                                             // l: 1 = Hauptlicht rechts, −1 = links; es wandert, während die rote Scheibe rollt
+  if(l===lichtSeite&&s===lichtStange) return; lichtSeite=l; lichtStange=s;
+  const n=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const w=(c,ziel,hw,hh,i)=>{const d=n(c.map((v,k)=>v-ziel[k])),ax=n(x([0,1,.001],d)),ay=x(d,ax);return{c,ax:ax.map(v=>-v),ay,h:[hw,hh],i}};
+  LICHT=[w([1.2*l,1.6,1.8],[0,0,-.1],.80,.55,8.6),w([-2.5*l,.35,.75],[0,0,-.2],.16,1.5,8.*l*l),w([.1,2.7,-.35],[0,0,0],1.7,.55,3.2),w([misch(2.15*l,-2.5,s),misch(.25,.55,s),misch(1.75,.12,s)],[.6*s,.1,0],misch(.24,.55,s),1.25,misch(4.6,6.4,s))];
+}
+const drehM=(y,p,r)=>{const a=Math.cos(y),b=Math.sin(y),c=Math.cos(p),d=Math.sin(p),e=Math.cos(r),f=Math.sin(r);   // Ry·Rx·Rz, spaltenweise
+  return[a*e+b*d*f,c*f,-b*e+a*d*f,-a*f+b*d*e,c*e,b*f+a*d*e,b*c,-d,a*c]};
+function kopfUniforms(u,b,zyl){
+  const f=lw.width/vw, asp=vw/sv;
+  gl.uniform2f(u.uFlaeche,lw.width,lw.height);gl.uniform1f(u.uD,D);gl.uniform2f(u.uF,2*D/asp,2*D/(lv/sv));
+  if(u.uRaum){gl.uniform3fv(u.uRaum,RAUM[b.raum1??b.raum]);gl.uniform3fv(u.uRaum2,RAUM[b.raum2??b.raum])} if(u.uTeil)gl.uniform3fv(u.uTeil,b.teil||[0,0,0]);
+  gl.uniform4f(u.uFen,...(b.fenster?[b.fenster[0],b.fenster[1]*f,lw.height-b.fenster[2]*f,b.fenster[3]*f]:[0,0,0,0]));
+  if(u.uBoden)gl.uniform1f(u.uBoden,b.boden);
+  gl.uniform1i(u.uZn,zyl.length); if(zyl.length){gl.uniform3fv(u.uZp,zyl.flatMap(z=>z.p));gl.uniform3fv(u.uZa,zyl.flatMap(z=>z.a));gl.uniform3fv(u.uZr,zyl.flatMap(z=>z.r))}
+  gl.uniform3fv(u.uLc,LICHT.flatMap(l=>l.c));
+  if(u.uLx){gl.uniform3fv(u.uLx,LICHT.flatMap(l=>l.ax));gl.uniform3fv(u.uLy,LICHT.flatMap(l=>l.ay));gl.uniform2fv(u.uLh,LICHT.flatMap(l=>l.h));gl.uniform1fv(u.uLi,LICHT.map(l=>l.i))}
+}
+const zylinder=o=>{const m=drehM(o.gier,o.nick,o.roll),a=[m[6],m[7],m[8]];
+  if(o.m===M.scheibe) return{p:[o.x,o.y,o.z],a,r:[o.R*.995,o.R*o.T/2,o.schatten??1]};
+  if(o.m===M.stange) return{p:[o.x+a[0]*.9*o.R,o.y,o.z+a[2]*.9*o.R],a,r:[o.R*.108,o.R*.9,1]};
+  if(o.m===M.verschluss) return{p:[o.x+a[0]*.13*o.R,o.y,o.z+a[2]*.13*o.R],a,r:[o.R*.195,o.R*.13,1]};
+  return null};
+function zeichne(szene){
+  leuchten(szene.licht,szene.stange||0);
+  gl.viewport(0,0,lw.width,lw.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
+  for(const b of szene.B){
+    const dinge=[...b.o,...(b.vorn||[])], alle=[...b.o,...(b.gast||b.drueber||[])], z=alle.map(o=>[o,zylinder(o)]).filter(x=>x[1]).slice(0,8), zyl=z.map(x=>x[1]);
+    gl.useProgram(pK.p); const u=pK.u; kopfUniforms(u,b.nurGrund?{...b,fenster:null}:b,zyl);
+    if(b.fenster&&b.fenster[0]>=3) gl.uniform4f(u.uFen,0,0,0,0);
+    gl.uniform1f(u.uSeide,SEIDE[b.raum]);gl.uniform1i(u.uRing,0);gl.uniform1i(u.uKorn,1);gl.uniform1i(u.uProfil,2);gl.uniform1i(u.uProben,telefon?7:11);
+    dinge.sort((a,c)=>c.z-a.z).forEach(o=>{
+      gl.uniformMatrix3fv(u.uM,false,drehM(o.gier,o.nick,o.roll));gl.uniform3f(u.uO,o.x,o.y,o.z);gl.uniform1f(u.uR,o.R);gl.uniform1f(u.uBoden,o.boden??b.boden);gl.uniform1f(u.uT,o.T);
+      gl.uniform3fv(u.uFarbe,o.farbe);gl.uniform4fv(u.uLack,o.lack||[0,0,0,0]);gl.uniform1i(u.uArt,o.art);gl.uniform1i(u.uNabe,o.nabe);gl.uniform1i(u.uSelbst,z.findIndex(x=>x[0]===o));
+      gl.bindVertexArray(o.m.va);gl.drawElements(gl.TRIANGLES,o.m.n,gl.UNSIGNED_INT,0);
+    });
+  }
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  for(const b of szene.B){
+    const zyl=[...(b.last||[]),...b.o.filter(o=>!o.imStapel),...(b.gast||[])].map(zylinder).filter(Boolean).slice(0,8); if(!zyl.length||b.kraft<.01) continue;
+    gl.useProgram(pG.p);kopfUniforms(pG.u,b,zyl);gl.uniform3f(pG.u.uSweep,b.boden,b.wand,b.kehle);gl.uniform1f(pG.u.uKraft,b.kraft);
+    const z0=(b.o[0]||{z:0}).z; gl.uniform2f(pG.u.uAuge,Math.max(0,(.42+b.boden)/(D-z0)),z0);
+    gl.uniform3fv(pG.u.uTon,TON[b.raum]);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+}
+/* Dasselbe Bild auf der Seite: Räume freilegen, verdecken, Kopffarbe setzen */
+let letzterRaum=-1, letztesY=0, auf_=false;
+function seite(z,S){
+  const n=z.schnitt;
+  blaetter.forEach((b,i)=>{
+    const r=R[i], auf=i===0||z.p[i]>0, vorbei=i<4&&z.p[i+1]>=1; let c='', weg=!auf||vorbei;
+    if(n&&n[0]===i){ const o=b.getBoundingClientRect(); if(n[1]==='x') c=`inset(0 0 0 ${Math.max(n[2],0).toFixed(1)}px)`; else if(n[1]==='zu') weg=true; else c=`circle(${n[4].toFixed(1)}px at ${n[2].toFixed(1)}px ${(n[3]-o.top).toFixed(1)}px)`; }
+    if(b._c!==c){b.style.clipPath=c;b._c=c} if(b._w!==weg){b.classList.toggle('verdeckt',weg);b._w=weg}
+  });
+  const g=R[3], v=$('#vorn'), da=z.p[3]>=.7&&z.p[4]<.3; if(v._d!==da){v.classList.toggle('verdeckt',!da);v._d=da}
+    /* Die Coaches kommen hinter dem Sockel hoch und stehen dann ganz; bevor die Scheibe nach vorn kommt, treten sie ab */
+  if(da){ const h=klemm((S-g.T-g.vor*.78)/(g.vor*.22+g.stand*.6)), ab=weich(0,.27,z.p[4]), y=(1-h)**2.4*80+ab*95, q=(1-weich(0,.6,h))*108+ab*108;
+    reihe.style.transform=y>.01?`translateY(${y.toFixed(2)}svh)`:''; sockel.style.transform=q>.01?`translateY(${q.toFixed(1)}%)`:''; }
+  const rr=R[z.raum], imLauf=scrollY-(rr.T+rr.vor+rr.stand)>sv*.015, hoch2=scrollY<letztesY-1; if(Math.abs(scrollY-letztesY)>1){auf_=hoch2;letztesY=scrollY}
+  const mitten=z.p[2]>.1&&z.p[2]<.97||z.p[3]>.08&&z.p[3]<.72||z.p[4]>.05&&z.p[4]<.55;      // Stahl füllt das Bild: der Kopf hätte keinen Kontrast
+  const k=mitten?'weg':!imLauf?'':auf_?'fest':'weg'; if(H.dataset.kopf!==k)H.dataset.kopf=k;
+  if(z.raum!==letzterRaum){letzterRaum=z.raum;H.dataset.raum=z.raum;H.style.backgroundColor=['#f1efe9','#3971b7','#0d0e10','#f1efe9','#000000'][z.raum];
+    $('meta[name=theme-color]').content=['#f1efe9','#3971b7','#0d0e10','#f1efe9','#3971b7'][z.raum]}
+}
+
+/* ── Takt ───────────────────────────────────────────────────────────────────
+   Hält jemand mitten in einem Übergang an, rollt die Scheibe von selbst zu Ende. Ein
+   Zwanzigstel des Weges genügt, damit schon die erste Raste eines Mausrads den Raum
+   wechselt; nur ein versehentliches Antippen schaukelt zurück. Steht die Szene dann,
+   holt der Scrollstand sie ein (einholen). Beide Stände zeigen dasselbe Bild, man sieht
+   davon nichts, aber die nächste Raste bewegt wieder etwas.                              */
+let S=scrollY, vS=0, Y=scrollY, laeuft=false, vorher=0, start=0, bereit=false, ruhe=0, zeitSumme=0, zeitZahl=0;
+let zuletzt=0, letzt=scrollY, richtung=1, finger=false, zugAb=0;
+function abbild(y){
+  if(!anker) return y; const {z,y0,s0}=anker;
+  if(y<=z.a||y>=z.e){anker=null;return y}
+  return y>y0?s0+(y-y0)*(z.e-s0)/(z.e-y0):z.a+(y-z.a)*(s0-z.a)/(y0-z.a);
+}
+function ruhelage(z,s,sprung,y=s){
+  for(let i=0;i<z.rast.length;i++){ const [von,bis]=z.rast[i]; if(s<=bis&&s>=von) return s;
+    if(s<von){const a=z.rast[i-1][1]; return ((richtung>0?Math.max(s,y):Math.min(s,y))-a)/(von-a)>(richtung>0?.05:.95)?von:a} }
+  return s;
+}
+function takt(jetzt){
+  if(!bereit||document.hidden){laeuft=false;return}
+  const lang=Math.min((jetzt-vorher)/1000,.5)||.016, dt=Math.min(lang,.25); vorher=jetzt;
+  const y=Math.max(scrollY,0), sprung=Math.abs(y-letzt)>1.5*sv; if(y!==letzt){richtung=y>letzt?1:-1;letzt=y}
+  const rast=sprung||!finger&&jetzt-zuletzt>150;
+  let ziel=abbild(y);
+  if(rast){ const z=zonen.find(z=>y>z.a&&y<z.e); if(z){ const r=ruhelage(z,ziel,sprung,y); if(Math.abs(r-ziel)>.5){anker={z,y0:y,s0:r,weiter:(r-ziel)*richtung>0};ziel=r} } }
+  if(sprung){S=ziel;vS=0;Y=y}
+  else{ const k=anker&&rast?7:17, x=S-ziel, t=(vS+k*x)*lang, e=Math.exp(-k*lang); S=ziel+(x+t)*e; vS=(vS-k*t)*e; Y+=(y-Y)*(1-Math.exp(-lang*11)); }
+  if(Math.abs(ziel-S)<.25&&Math.abs(vS)<2){S=ziel;vS=0} if(Math.abs(y-Y)<.25)Y=y;
+  if(anker&&anker.weiter&&rast&&!finger&&S===ziel&&Math.abs(y-S)>1){   // einholen
+    scrollTo({top:richtung>0?Math.ceil(S):Math.floor(S),behavior:'instant'}); letzt=Math.max(scrollY,0); zugAb+=(Y-letzt)/sv; S=Y=letzt; vS=0; anker=null }
+  zug=(Y-S)/sv+zugAb;
+  /* Auftritt: rollt mit gleichmässiger Verzögerung ein und wippt aus */
+  if(start){ const t=(jetzt-start)/1000, T=1.55; auftritt=t<T?1.75*(1-t/T)**2:-.016*Math.sin((t-T)*7.5)*Math.exp(-(t-T)*3.4); if(t>T+1.6||S>sv*.25){start=0;auftritt=0} }
+  /* Neigung: gedämpfte Feder, die Scheibe ist schwer */
+  for(let i=0,h=dt/4;i<4;i++){neig.vx+=((neig.zx-neig.x)*38-neig.vx*8)*h;neig.x+=neig.vx*h;neig.vy+=((neig.zy-neig.y)*38-neig.vy*8)*h;neig.y+=neig.vy*h}
+  /* Schwung: läuft mit Lagerreibung aus */
+  if(!griff){dreh.v*=Math.exp(-dt*.75);dreh.v-=Math.sign(dreh.v)*Math.min(Math.abs(dreh.v),dt*.22);dreh.w+=dreh.v*dt}
+  const unruhig=rollen(dt)+auflegen(dt);
+  const z=regie(S); zeichne(z); seite(z,S); preisDa=z.raum===2&&(z.p[2]>.93||z.p[2]>=1);
+  const still=!unruhig&&S===ziel&&Y===y&&(rast||finger)&&!start&&!griff&&Math.abs(dreh.v)<.002&&Math.abs(neig.zx-neig.x)+Math.abs(neig.zy-neig.y)+Math.abs(neig.vx)+Math.abs(neig.vy)<.002;
+  ruhe=still?ruhe+1:0;
+  if(!festeGuete&&!still&&dt<.2){ zeitSumme+=dt;zeitZahl++; if(zeitZahl>=24){const m=zeitSumme/zeitZahl;zeitSumme=zeitZahl=0;
+    const n=m>.0215?Math.max(guete*.84,.5):m<.0135&&guete<1?Math.min(guete*1.08,1):guete; if(n!==guete){guete=n;groesse()} } }
+  if(ruhe<2) requestAnimationFrame(takt); else{laeuft=false;zeitSumme=zeitZahl=0}
+}
+/* Zum gewählten Tag rollen: gedämpfte Feder, schwer genug, dass man ihr das Gewicht glaubt */
+function rollen(dt){
+  const ziel=spur.x[tagWahl]; if(ziel==null) return 0; if(spurX===null){spurX=ziel;return 1}
+  for(let i=0,h=dt/4;i<4;i++){spurV+=((ziel-spurX)*46-spurV*11.5)*h;spurX+=spurV*h}
+  if(Math.abs(ziel-spurX)<.2&&Math.abs(spurV)<2){spurX=ziel;spurV=0;return 0} return 1;
+}
+/* Eine nach der anderen auflegen, in umgekehrter Folge wieder herunter */
+function auflegen(dt){
+  let n=0; if(!preisDa&&!auf[0]) return 0;
+  for(let i=0;i<6;i++){ const soll=i<stufe?1:0; if(auf[i]===soll) continue; n=1;
+    if(soll){ if(!i||auf[i-1]>.34) auf[i]=Math.min(1,auf[i]+dt/.72) } else if(i===5||auf[i+1]<.62) auf[i]=Math.max(0,auf[i]-dt/.5) }
+  return n;
+}
+function weck(){ if(!laeuft&&bereit&&!document.hidden){laeuft=true;ruhe=0;vorher=performance.now()-16;requestAnimationFrame(takt)} }
+addEventListener('scroll',()=>{zuletzt=performance.now();weck()},{passive:true});
+addEventListener('touchstart',()=>{finger=true},{passive:true});
+for(const n of ['touchend','touchcancel']) addEventListener(n,e=>{if(!e.touches.length){finger=false;zuletzt=performance.now();weck()}},{passive:true});
+/* Aufgeklappte Preise liegen unter der Kante: nach dem Klick dorthin gehen, wie bei einem Sprungziel */
+$('.mehr details').addEventListener('toggle',e=>{ if(!e.target.open) return; messen(); const o=R[2]; const oben=$('.mehr summary').getBoundingClientRect().top-blaetter[2].getBoundingClientRect().top; scrollTo({top:o.T+o.vor+o.stand+klemm(oben-sv*.05,0,o.h-lv),behavior:'smooth'}) });
+document.addEventListener('visibilitychange',weck);
+let alt=[0,0]; addEventListener('resize',()=>{ if(H.clientWidth!==alt[0]||Math.abs(innerHeight-alt[1])>140||!telefon){alt=[H.clientWidth,innerHeight];messen();weck()} });
+new ResizeObserver(()=>{messen();weck()}).observe(document.body);
+wach=()=>{messen();weck()};
+
+/* Zeiger: neigt; auf der Scheibe gezogen, dreht er sie, losgelassen läuft sie aus */
+let griff=null, gesehen=0;
+const winkel=e=>Math.atan2(fass.s.y-e.clientY,e.clientX-fass.s.x);
+addEventListener('pointermove',e=>{
+  if(!bereit||!gesehen++) return;                                   // das erste Ereignis meldet nur, wo der Zeiger liegt
+  if(!telefon||griff){neig.zx=(e.clientX/vw-.5)*2;neig.zy=(e.clientY/innerHeight-.5)*2}
+  if(griff&&fass){const w=winkel(e);let d=w-griff.w;d-=Math.round(d/(2*Math.PI))*2*Math.PI;const t=Math.max(e.timeStamp-griff.t,1)/1000;dreh.w+=d;griff.v=misch(griff.v,d/t,.35);griff.w=w;griff.t=e.timeStamp}
+  weck();
+},{passive:true});
+addEventListener('pointerdown',e=>{
+  if(!fass||e.button||e.target.closest('a,button,summary,h1,h2,h3,p,dl,table,figure,label,dialog')) return;
+  if(Math.hypot(e.clientX-fass.s.x,e.clientY-fass.s.y)>fass.s.r) return;
+  if(e.pointerType==='mouse') e.preventDefault();
+  griff={w:winkel(e),t:e.timeStamp,v:0};dreh.v=0;weck();
+});
+for(const n of ['pointerup','pointercancel']) addEventListener(n,e=>{if(griff){dreh.v=e.timeStamp-griff.t<90?klemm(griff.v,-14,14):0;griff=null}if(telefon){neig.zx=neig.zy=0}weck()});
+document.documentElement.addEventListener('pointerleave',()=>{neig.zx=neig.zy=0;weck()});
+
+/* Tastatur: Verdeckte Räume liegen geometrisch schon im Bild, der Browser scrollt also nicht von selbst hin. */
+addEventListener('focusin',e=>{
+  const r=e.target.closest?.('.raum'); if(!r||!e.target.matches(':focus-visible')) return;
+  const i=raeume.indexOf(r),o=R[i],b=blaetter[i],y=e.target.getBoundingClientRect().top-b.getBoundingClientRect().top;
+  const z=o.T+o.vor+klemm(o.stand+y-sv*.45,i&&y<sv*.8?o.stand:0,1e6);
+  const jetzt=scrollY, von=o.T+o.vor-1, bis=o.T+o.vor+o.stand+o.h-lv+1, l=e.target.getBoundingClientRect();
+  if(jetzt<von||jetzt>bis||l.top<70||l.bottom>sv) scrollTo({top:z,behavior:'instant'});
+});
+
+lw.addEventListener('webglcontextlost',e=>{e.preventDefault();bereit=false;const i=Math.max(letzterRaum,0);still();raeume[i].scrollIntoView()});
+const bild=new Image();
+bild.onload=()=>{
+  if(gl.isContextLost()) return; ringTextur(bild); messen(); S=Y=letzt=scrollY; { const z=zonen.find(z=>S>z.a&&S<z.e), r=z?ruhelage(z,S,true):S; if(r!==S){anker={z,y0:S,s0:r};S=r} } alt=[H.clientWidth,innerHeight];
+  if(S<sv*.2) {start=performance.now();auftritt=1.75}
+  bereit=true; const z=regie(S); zeichne(z); seite(z,S); H.dataset.bereit=''; weck();
+};
+bild.onerror=still; bild.src='../assets/scheibe-ii/ring.webp';
+})();
+</script>
+</body>
+</html>

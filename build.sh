@@ -95,6 +95,8 @@ SEITEN = {
     'trojan-ZA-wandbild.src.html': 'wandbild',
     'trojan-ZB-kante.src.html':    'kante',
     'trojan-ZC-kurse.src.html':    'kurse',
+    # elfte Runde: die Idee von scheibe in den drei Farben und der Schrift der Marke
+    'trojan-W2-scheibe.src.html':  'scheibe-ii',
 }
 
 nur = set(sys.argv[1:])
